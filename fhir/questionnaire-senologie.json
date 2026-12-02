@@ -1,0 +1,29 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "sortie-senologie",
+  "url": "https://example.org/fhir/Questionnaire/sortie-senologie",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Lettre de sortie en sénologie",
+  "subjectType": ["Patient"],
+  "item": [
+    {
+      "linkId": "prescription",
+      "text": "Prescription de sortie",
+      "type": "group",
+      "repeats": true,
+      "item": [
+        {
+          "linkId": "produit",
+          "text": "Produit prescrit",
+          "type": "string"
+        },
+        {
+          "linkId": "duree-jours",
+          "text": "Durée en jours",
+          "type": "integer"
+        }
+      ]
+    }
+  ]
+}
