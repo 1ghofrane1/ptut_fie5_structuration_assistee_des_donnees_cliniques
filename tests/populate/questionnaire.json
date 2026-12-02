@@ -1,0 +1,101 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "sortie-senologie",
+  "url": "https://example.org/fhir/Questionnaire/sortie-senologie",
+  "version": "0.2.0",
+  "status": "draft",
+  "title": "Lettre de sortie en sénologie",
+  "subjectType": [
+    "Patient"
+  ],
+  "item": [
+    {
+      "linkId": "prescription",
+      "text": "Prescription de sortie",
+      "type": "group",
+      "repeats": true,
+      "item": [
+        {
+          "linkId": "produit",
+          "text": "Produit prescrit",
+          "type": "string",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.medication.ofType(CodeableConcept).text"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "duree-jours",
+          "text": "Durée en jours",
+          "type": "integer",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and code='d').value.first().toString().toInteger()"
+              }
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemPopulationContext",
+          "valueExpression": {
+            "name": "rx",
+            "language": "text/fhirpath",
+            "expression": "%brouillon.entry.resource.ofType(MedicationRequest)"
+          }
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext",
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/contexte-poc",
+            "code": "brouillon"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Bundle"
+        },
+        {
+          "url": "description",
+          "valueString": "Document de sortie fictif transmis en mémoire."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext",
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        },
+        {
+          "url": "description",
+          "valueString": "Patiente fictive du document."
+        }
+      ]
+    }
+  ]
+}
