@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "sortie-senologie",
   "url": "https://example.org/fhir/Questionnaire/sortie-senologie",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "title": "Lettre de sortie en sénologie",
   "subjectType": [
@@ -27,18 +27,96 @@
                 "expression": "%rx.medication.ofType(CodeableConcept).text"
               }
             }
-          ]
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.medicationCodeableConcept.text"
         },
         {
           "linkId": "duree-jours",
           "text": "Durée en jours",
-          "type": "integer",
+          "type": "quantity",
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
               "valueExpression": {
                 "language": "text/fhirpath",
-                "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and code='d').value.first().toString().toInteger()"
+                "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and code='d').first()"
+              }
+            }
+          ],
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.dosageInstruction.timing.repeat.boundsDuration"
+        },
+        {
+          "linkId": "rx-id",
+          "type": "string",
+          "text": "Identifiant de la prescription",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.id",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.id"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "rx-subject",
+          "type": "reference",
+          "text": "Patiente de la prescription",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.subject",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.subject"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "rx-status",
+          "type": "string",
+          "text": "Statut de la prescription",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.status",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.status"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "rx-intent",
+          "type": "string",
+          "text": "Intention de la prescription",
+          "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.intent",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
+              "valueExpression": {
+                "language": "text/fhirpath",
+                "expression": "%rx.intent"
               }
             }
           ]
@@ -52,8 +130,13 @@
             "language": "text/fhirpath",
             "expression": "%brouillon.entry.resource.ofType(MedicationRequest)"
           }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext",
+          "valueCode": "MedicationRequest"
         }
-      ]
+      ],
+      "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest"
     }
   ],
   "extension": [

@@ -1,0 +1,144 @@
+{
+    "resourceType":  "Bundle",
+    "type":  "document",
+    "identifier":  {
+                       "system":  "https://example.org/fhir/documents",
+                       "value":  "sortie-3b959dcc-7dc8-4990-9ddd-41053de88b6d"
+                   },
+    "timestamp":  "2026-12-03T00:05:17.7237898+00:00",
+    "entry":  [
+                  {
+                      "fullUrl":  "urn:uuid:3b959dcc-7dc8-4990-9ddd-41053de88b6d",
+                      "resource":  {
+                                       "resourceType":  "Composition",
+                                       "id":  "3b959dcc-7dc8-4990-9ddd-41053de88b6d",
+                                       "status":  "final",
+                                       "type":  {
+                                                    "text":  "Lettre de sortie"
+                                                },
+                                       "subject":  {
+                                                       "reference":  "http://localhost:8090/fhir/Patient/patiente-demo"
+                                                   },
+                                       "date":  "2026-12-03T00:05:17.7237898+00:00",
+                                       "author":  [
+                                                      {
+                                                          "reference":  "http://localhost:8090/fhir/Practitioner/demo"
+                                                      }
+                                                  ],
+                                       "title":  "Lettre de sortie fictive - section prescriptions",
+                                       "section":  [
+                                                       {
+                                                           "title":  "Prescriptions",
+                                                           "entry":  [
+                                                                         {
+                                                                             "reference":  "http://localhost:8090/fhir/MedicationRequest/produit-a"
+                                                                         },
+                                                                         {
+                                                                             "reference":  "http://localhost:8090/fhir/MedicationRequest/produit-b"
+                                                                         }
+                                                                     ],
+                                                           "text":  {
+                                                                        "status":  "generated",
+                                                                        "div":  "\u003cdiv xmlns=\"http://www.w3.org/1999/xhtml\"\u003e\u003cul\u003e\u003cli\u003eProduit A : 2 jour(s)\u003c/li\u003e\u003cli\u003eProduit B : 3 jour(s)\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e"
+                                                                    }
+                                                       }
+                                                   ]
+                                   }
+                  },
+                  {
+                      "fullUrl":  "http://localhost:8090/fhir/Patient/patiente-demo",
+                      "resource":  {
+                                       "resourceType":  "Patient",
+                                       "id":  "patiente-demo",
+                                       "name":  [
+                                                    {
+                                                        "family":  "Martin",
+                                                        "given":  [
+                                                                      "Camille"
+                                                                  ]
+                                                    }
+                                                ]
+                                   }
+                  },
+                  {
+                      "fullUrl":  "http://localhost:8090/fhir/Practitioner/demo",
+                      "resource":  {
+                                       "resourceType":  "Practitioner",
+                                       "id":  "demo",
+                                       "name":  [
+                                                    {
+                                                        "text":  "Médecin de démonstration"
+                                                    }
+                                                ]
+                                   }
+                  },
+                  {
+                      "fullUrl":  "http://localhost:8090/fhir/MedicationRequest/produit-a",
+                      "resource":  {
+                                       "resourceType":  "MedicationRequest",
+                                       "id":  "produit-a",
+                                       "meta":  {
+                                                    "profile":  [
+                                                                    "http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1"
+                                                                ]
+                                                },
+                                       "status":  "draft",
+                                       "intent":  "order",
+                                       "medicationCodeableConcept":  {
+                                                                         "text":  "Produit A"
+                                                                     },
+                                       "subject":  {
+                                                       "reference":  "http://localhost:8090/fhir/Patient/patiente-demo"
+                                                   },
+                                       "dosageInstruction":  [
+                                                                 {
+                                                                     "timing":  {
+                                                                                    "repeat":  {
+                                                                                                   "boundsDuration":  {
+                                                                                                                          "value":  2,
+                                                                                                                          "unit":  "jours",
+                                                                                                                          "system":  "http://unitsofmeasure.org",
+                                                                                                                          "code":  "d"
+                                                                                                                      }
+                                                                                               }
+                                                                                }
+                                                                 }
+                                                             ]
+                                   }
+                  },
+                  {
+                      "fullUrl":  "http://localhost:8090/fhir/MedicationRequest/produit-b",
+                      "resource":  {
+                                       "resourceType":  "MedicationRequest",
+                                       "id":  "produit-b",
+                                       "meta":  {
+                                                    "profile":  [
+                                                                    "http://hl7.org/fhir/StructureDefinition/MedicationRequest|4.0.1"
+                                                                ]
+                                                },
+                                       "status":  "draft",
+                                       "intent":  "order",
+                                       "medicationCodeableConcept":  {
+                                                                         "text":  "Produit B"
+                                                                     },
+                                       "subject":  {
+                                                       "reference":  "http://localhost:8090/fhir/Patient/patiente-demo"
+                                                   },
+                                       "dosageInstruction":  [
+                                                                 {
+                                                                     "timing":  {
+                                                                                    "repeat":  {
+                                                                                                   "boundsDuration":  {
+                                                                                                                          "value":  3,
+                                                                                                                          "unit":  "jours",
+                                                                                                                          "system":  "http://unitsofmeasure.org",
+                                                                                                                          "code":  "d"
+                                                                                                                      }
+                                                                                               }
+                                                                                }
+                                                                 }
+                                                             ]
+                                   }
+                  }
+              ]
+}

@@ -33,7 +33,7 @@ $groups = @($qr.item | Where-Object { $_.linkId -eq 'prescription' })
 $rows = @(foreach ($group in $groups) {
     $name = @($group.item | Where-Object { $_.linkId -eq 'produit' } | ForEach-Object { $_.answer } | Where-Object { $null -ne $_ })
     $days = @($group.item | Where-Object { $_.linkId -eq 'duree-jours' } | ForEach-Object { $_.answer } | Where-Object { $null -ne $_ })
-    [pscustomobject]@{Produit=$name.valueString; Jours=$days.valueInteger; NbProduits=$name.Count; NbDurees=$days.Count}
+    [pscustomobject]@{Produit=$name.valueString; Jours=$days.valueQuantity.value; NbProduits=$name.Count; NbDurees=$days.Count}
 })
 $rows | Format-Table Produit,Jours | Out-Host
 $a = @($rows | Where-Object { $_.Produit -ceq 'Produit A' -and $_.NbProduits -eq 1 -and $_.NbDurees -eq 1 -and $_.Jours -eq 2 })

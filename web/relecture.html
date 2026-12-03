@@ -33,7 +33,9 @@ function update(){
 async function load(){
  byId('retry').hidden=true;form.hidden=true;byId('notice').className='';byId('notice').textContent='Chargement du questionnaire dans HAPI…';
  try{
-  const [q,b]=await Promise.all(['questionnaire','brouillon'].map(n=>json('../tests/populate/'+n+'.json')));
+  const depuisDictee = new URLSearchParams(location.search).get('source') === 'dictee';
+  const brouillonUrl = depuisDictee ? '../tests/dictee/brouillon-genere.json' : '../tests/populate/brouillon.json';
+  const [q,b]=await Promise.all([json('../tests/populate/questionnaire.json'),json(brouillonUrl,{cache:'no-store'})]);
   const patient=b.entry.map(e=>e.resource).find(r=>r.resourceType==='Patient');
   if(!patient)throw Error('Patiente absente du brouillon.');
   const ref='Patient/'+patient.id;
@@ -52,7 +54,7 @@ async function load(){
    const duration=g.item.find(i=>i.linkId==='duree-jours');
    if(!name||!duration)throw Error('Une ligne de prescription est incomplète dans la réponse du moteur.');
    const row=byId('lines').insertRow(), label=document.createElement('th');label.scope='row';label.textContent=name;row.append(label);
-   const input=document.createElement('input');input.type='number';input.min='1';input.max='2147483647';input.step='1';input.required=true;input.placeholder='À compléter';input.setAttribute('aria-label','Durée en jours pour '+name);input.value=duration.answer?.[0]?.valueInteger??'';input.oninput=update;row.insertCell().append(input);fields.push({index,input});
+   const input=document.createElement('input');input.type='number';input.min='1';input.max='2147483647';input.step='1';input.required=true;input.placeholder='À compléter';input.setAttribute('aria-label','Durée en jours pour '+name);input.value=duration.answer?.[0]?.valueQuantity?.value??'';input.oninput=update;row.insertCell().append(input);fields.push({index,input});
   });
   if(!fields.length)throw Error('HAPI n’a renvoyé aucune prescription.');
   form.hidden=false;update();
@@ -63,8 +65,8 @@ form.onsubmit=e=>{
  reviewed=structuredClone(original);
  for(const {index,input} of fields){
   const target=reviewed.item[index].item.find(i=>i.linkId==='duree-jours');
-  if(target.answer?.[0]?.valueInteger!==input.valueAsNumber){
-   target.answer=[{valueInteger:input.valueAsNumber}];
+  if(target.answer?.[0]?.valueQuantity?.value!==input.valueAsNumber){
+   target.answer=[{valueQuantity:{value:input.valueAsNumber, unit:'jours', system:'http://unitsofmeasure.org', code:'d'}}];
    if(target.extension){target.extension=target.extension.filter(e=>e.url!=='http://hl7.org/fhir/StructureDefinition/questionnaireresponse-author');if(!target.extension.length)delete target.extension}
   }
   input.readOnly=true;
