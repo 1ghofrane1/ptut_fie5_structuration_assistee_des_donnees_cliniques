@@ -28,5 +28,18 @@ def transcrire():
     return jsonify(texte=texte)
 
 
+@app.post("/structurer")
+def proposer_rubriques():
+    from structuration import structurer
+    texte = request.form.get("texte", "").strip()
+    if not texte:
+        return jsonify(erreur="La transcription est vide."), 400
+    try:
+        return jsonify(structurer(texte))
+    except (OSError, ValueError, KeyError, TypeError) as erreur:
+        app.logger.warning("Extraction indisponible : %s", type(erreur).__name__)
+        return jsonify(erreur="Extraction indisponible. Vérifiez que Qwen est lancé dans Ollama."), 503
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=8001)

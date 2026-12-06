@@ -2,7 +2,9 @@ hapi:
   fhir:
     supported_resource_types:
       - ActivityDefinition
+      - Bundle
       - CodeSystem
+      - Composition
       - Library
       - Measure
       - OperationDefinition
@@ -14,7 +16,17 @@ hapi:
       - Subscription
       - ValueSet
 
-    ### This flag when enabled to true, will avail evaluate measure operations from CR Module.
-    ### Flag is false by default, can be passed as command line argument to override.
+    implementationguides:
+      eu-base:
+        name: hl7.fhir.eu.base
+        version: "2.0.1"
+        packageUrl: "https://packages.fhir.org/hl7.fhir.eu.base/2.0.1"
+        installMode: STORE_AND_INSTALL
+      hdr:
+        name: hl7.fhir.eu.hdr
+        version: "1.0.0"
+        packageUrl: "https://packages.fhir.org/hl7.fhir.eu.hdr/1.0.0"
+        installMode: STORE_AND_INSTALL
+
     cr:
       enabled: true

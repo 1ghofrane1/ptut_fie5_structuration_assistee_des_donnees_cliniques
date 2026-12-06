@@ -249,8 +249,27 @@ function makeBundle(extraits=null){
  qa.push({linkId:'ligne-'+i,text:r.name,item:child});
  }
  if(qa.length){const qr=record({resourceType:'QuestionnaireResponse',status:'completed',subject,encounter,author,item:qa});sec.push({title:'Trace de la relecture médicale',code:local('relecture','Relecture clinique'),text:narrative('Le formulaire associé conserve les propositions initiales et les décisions de relecture.'),entry:[qr]})}
- const comp=record({resourceType:'Composition',status:'final',type:loinc('34105-7','Lettre de liaison à la sortie'),author:[author],custodian:org,encounter,subject,date:stay.written,title:'Lettre de liaison à la sortie',section:sec});entry.unshift(entry.pop());
- record({resourceType:'Provenance',target:[comp],recorded:stamp,activity:{text:'Validation médicale simulée après relecture'},agent:[{who:author}]});
+const comp = record({
+  resourceType: 'Composition',
+  status: 'final',
+  type: {
+    coding: [{
+      system: 'http://loinc.org',
+      code: '34105-7',
+      display: 'Hospital Discharge Summary'
+    }],
+    text: 'Lettre de liaison à la sortie'
+  },
+  author: [author],
+  custodian: org,
+  encounter,
+  subject,
+  date: stay.written,
+  title: 'Lettre de liaison à la sortie',
+  section: sec
+});
+
+entry.unshift(entry.pop()); record({resourceType:'Provenance',target:[comp],recorded:stamp,activity:{text:'Validation médicale simulée après relecture'},agent:[{who:author}]});
  return {resourceType:'Bundle',language:'fr',identifier:{system:'urn:example:centre-demo:lettre',value:crypto.randomUUID()},type:'document',timestamp:stamp,entry};
 }
 
@@ -298,7 +317,7 @@ function fixGroup(id){opened=id;render();const pane=$('#detail-'+id);(pane.query
 function groupFor(r){return groups.find(g=>g.pick(r))}
 function setVal(i,j,v,el){const r=rows[i];if(r.med){r.value[j]=v;el.setAttribute('aria-invalid',String((j===0&&!v.trim()||j===4&&!jours(v))))}else{r.value=v;if(clinical.has(r.name)){r.meaning=unsure(v)?'Information incertaine':isNeg(v)?'Absence explicite':'';const sel=$('#meaning'+i);if(sel)sel.value=r.meaning;if(r.name==='Allergies'){r.coding=null;$('#chosen'+i).textContent='Aucune substance sélectionnée.';$('#lookup'+i).value=''}}}r.done=false;touch(groupFor(r))}
 function setMeaning(i,v){rows[i].meaning=v;rows[i].done=false;touch(groupFor(rows[i]))}
-function source(r){return '<details class="source"><summary>Phrase dictée</summary><blockquote>'+safe(r.source||'Aucune mention dans la dictée.')+'</blockquote></details>'}
+function source(r){return (r.sourceLarge ? '<p>Vérifier cette proposition dans la dictée originale.</p>' : '')+'<details class="source"><summary>Phrase dictée</summary><blockquote>'+safe(r.source||'Aucune mention dans la dictée.')+'</blockquote></details>'}
 function editor(g){return entries(g).map(({r,i})=>{if(r.deleted)return '<article>'+safe(r.name)+' · retiré '+btn('Rétablir','delRow('+i+',false)')+'</article>';
  const text=r.med?'<div class="druggrid">'+medKeys.map((k,j)=>(r.med&&![0,4].includes(j)&&!r.initial[j]&&!r.value[j])?'':'<label>'+k+'<input autocomplete="off" aria-invalid="'+((j===0&&!r.value[0].trim()||j===4&&!jours(r.value[4])))+'" value="'+safe(r.value[j])+'" oninput="setVal('+i+','+j+',this.value,this)"></label>').join('')+'</div>':'<label>Contenu proposé<textarea rows="2" oninput="setVal('+i+',null,this.value,this)">'+safe(r.value)+'</textarea></label>';
  const disp=clinical.has(r.name)?'<label>Interprétation<select id="meaning'+i+'" onchange="setMeaning('+i+',this.value)">'+['','Présence confirmée','Absence explicite','Information incertaine'].map(x=>'<option value="'+safe(x)+'" '+(r.meaning===x?'selected':'')+'>'+safe(x||'Non renseignée')+'</option>').join('')+'</select></label>':'';
@@ -393,7 +412,71 @@ function jours(texte) {
 }
 const quantite = n => ({value:n, unit:'jours', system:codeSystemJours, code:'d'});
 const reponseItem = (g,id) => g.item?.find(i => i.linkId === id)?.answer?.[0];
-function preparerLignes() {
+async function proposerPassages(texte) {
+  const reponse = await fetch('http://127.0.0.1:8001/structurer', {
+    method: 'POST', body: new URLSearchParams({texte}),
+    signal: AbortSignal.timeout(190000)
+  }).catch(() => { throw Error("Le service de structuration ne répond pas sur le port 8001."); });
+  const resultat = await reponse.json();
+  if (!reponse.ok) throw Error(resultat.erreur || "La structuration a échoué.");
+  repartirPropositions(texte, resultat);
+}
+
+function repartirPropositions(texte, resultat) {
+  // Chaque fragment conserve les mots dictés. Une proposition de Qwen peut
+  // être reformulée : elle ne sert jamais à effacer un fragment par ressemblance.
+  const fragments = texte.split(/\n+|[;!?]+\s*|[.,]\s+|\s+à la sortie\s*[:,]?\s+(?=produit\b)|\s+et\s+(?=produit\b)/iu)
+    .map(s => s.trim()).filter(Boolean);
+  const normaliser = s => s.toLocaleLowerCase('fr').replace(/[’']/g, "'")
+    .replace(/[.,;:!?]+$/, '').replace(/\s+/g, ' ').trim();
+  const utilises = new Set();
+  const synthese = rows.find(r => r.name === 'Synthèse du séjour');
+  const passagesSejour = [];
+  const chiffres = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'];
+
+  for (const rx of resultat.prescriptions) {
+    if (!rx.produit || !texte.toLowerCase().includes(rx.produit.toLowerCase())) continue;
+    const duree = Number.isInteger(rx.duree_jours) && rx.duree_jours > 0 ? rx.duree_jours : null;
+    const valeur = [rx.produit, '', rx.rythme || '', '', duree ? duree + ' jours' : '', ''];
+    // Ne retirer de la relecture que les fragments entièrement représentés
+    // par le produit, le rythme et la durée de cette prescription.
+    const expressions = new Set();
+    for (const n of [String(duree), chiffres[duree]].filter(Boolean)) {
+      const delai = duree ? 'pendant ' + n + (duree === 1 ? ' jour' : ' jours') : '';
+      for (const ordre of [[rx.rythme, delai], [delai, rx.rythme]]) {
+        expressions.add(normaliser([rx.produit, ...ordre].filter(Boolean).join(' ')));
+      }
+    }
+    const index = fragments.findIndex((f,i) => !utilises.has(i) && expressions.has(normaliser(f)));
+    if (index >= 0) utilises.add(index);
+    const citationExacte = rx.source && texte.includes(rx.source) &&
+      rx.source.toLowerCase().includes(rx.produit.toLowerCase());
+    const source = index >= 0 ? fragments[index] : citationExacte ? rx.source : texte;
+    rows.push({name:'Prescription', med:true, source, value:valeur, initial:[...valeur],
+      done:false, sourceLarge:index < 0 && !citationExacte});
+  }
+
+  fragments.forEach((fragment, i) => {
+    if (utilises.has(i)) return;
+    const f = normaliser(fragment);
+    const extraitPropose = resultat.synthese && texte.includes(resultat.synthese) &&
+      normaliser(resultat.synthese).includes(f);
+    const sejourExplicite = /^(?:(?:les )?suites (?:post)?opératoires (?:ont été |sont )?simples|(?:la patiente (?:rentre|retourne) à domicile|retour à domicile)(?: aujourd'hui| ce jour)?)$/u.test(f);
+    if (extraitPropose || sejourExplicite) {
+      passagesSejour.push(fragment);
+      utilises.add(i);
+    }
+  });
+  if (passagesSejour.length) {
+    const extrait = passagesSejour.join('\n');
+    synthese.source = [synthese.source, extrait].filter(Boolean).join('\n');
+    synthese.value = [synthese.value, extrait].filter(Boolean).join('\n');
+    synthese.initial = synthese.value;
+  }
+  const reste = fragments.filter((_,i) => !utilises.has(i)).join('\n');
+  if (reste) rows.push({name:'Passage libre', source:texte, value:reste, initial:reste, done:false});
+}
+async function preparerLignes() {
   buildRows();
   const libres = [];
   for (const ligne of transcript.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)) {
@@ -415,10 +498,7 @@ function preparerLignes() {
       else libres.push(phrase);
     }
   }
-  if (libres.length) {
-    const valeur=libres.join('\n');
-    rows.push({name:'Passage libre',value:valeur,initial:valeur,source:valeur,done:false});
-  }
+  if (libres.length) await proposerPassages(libres.join('\n'));
   // Une dictée limitée aux prescriptions ouvre directement sa seule carte utile.
   if (!rows.some(r=>!r.med && r.name!=='Passage libre' && r.source)) rows=rows.filter(r=>r.med||r.source);
   for (const r of rows) {
@@ -482,7 +562,7 @@ async function prepare() {
   if(micSession||!transcript.trim())return;
   if(rows){go(2);return;}
   await enCours('Préparation de la relecture…',async()=>{
-    try {preparerLignes();reponseSDC=connecte?await peupler():null;}
+    try {await preparerLignes();reponseSDC=connecte?await peupler():null;}
     catch(e){rows=null;reponseSDC=null;throw e;}
     go(2);
   });
@@ -531,8 +611,27 @@ async function deposer(){
       const outcome=await fhir('/'+type+'/$validate?profile='+encodeURIComponent(profil+'|1.0.0'),resource);
       if(outcome.resourceType!=='OperationOutcome'||!outcome.issue?.length||outcome.issue.some(i=>i.code==='not-supported'||i.code==='not-found'))throw Error('Contrôle HDR non confirmé. Dépôt suspendu.');
     }
-    const saved=await fhir('/Bundle',bundle,{headers:{Accept:'application/fhir+json','Content-Type':'application/fhir+json',Prefer:'return=representation','If-None-Exist':'identifier='+encodeURIComponent(bundle.identifier.system+'|'+bundle.identifier.value)}});
-    if(saved.resourceType!=='Bundle'||!saved.id||saved.identifier?.value!==bundle.identifier.value)throw Error('HAPI n’a pas confirmé le dépôt de cette lettre.');
+    const identifier = bundle.identifier;
+    const condition = 'identifier=' + encodeURIComponent(identifier.system + '|' + identifier.value);
+    const transaction = {
+      resourceType: 'Bundle',
+      type: 'transaction',
+      entry: [{
+        resource: bundle,
+        request: {method: 'POST', url: 'Bundle', ifNoneExist: condition}
+      }]
+    };
+    const result = await fhir('', transaction);
+    const response = result.entry?.[0]?.response;
+    const match = response?.location?.match(/(?:^|\/)Bundle\/([A-Za-z0-9.-]+)(?:\/_history\/[A-Za-z0-9.-]+)?$/);
+    if (result.type !== 'transaction-response' || !/^20[01]\b/.test(response?.status || '') || !match) {
+      throw Error("HAPI n’a pas confirmé le dépôt de la lettre.");
+    }
+    const saved = await fhir('/Bundle/' + encodeURIComponent(match[1]));
+    if (saved.resourceType !== 'Bundle' || saved.type !== 'document' ||
+        saved.identifier?.system !== identifier.system || saved.identifier?.value !== identifier.value) {
+      throw Error("La lettre relue dans HAPI ne correspond pas au document approuvé.");
+    }
     depot={document:bundle,id:saved.id};render();
   });
 }
