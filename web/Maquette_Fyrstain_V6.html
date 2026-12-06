@@ -13,7 +13,7 @@
 </style></head><body>
 <header class="logo"><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true">∿</span>Fyrstain <span class="subbrand">Lettre de liaison</span></div><span class="demo">Démonstration · patiente fictive</span></div></header>
 <div id="etat-service" hidden role="status" aria-live="polite"></div>
-<main class="wrap"><nav id="steps" class="steps" aria-label="Étapes de la lettre de sortie"></nav><div id="context"></div><section id="view"></section><div class="footer"><details id="techinfo"><summary>Fonctionnement de la maquette</summary><p>Le cas est fictif. En mode HAPI, les prescriptions passent par $populate et $extract. Les autres rubriques sont relues localement. Le contrôle HDR précède le dépôt. La transcription automatique reste à raccorder.</p><label>Jeu de valeurs des substances sur HAPI (URL canonique)<input type="url" placeholder="URL fournie par le projet" onchange="valeurTerminologie=this.value.trim()"></label></details><button class="ghost" id="reset">Recommencer le cas</button></div><span aria-live="polite" class="sr-only" id="announce"></span></main>
+<main class="wrap"><nav id="steps" class="steps" aria-label="Étapes de la lettre de sortie"></nav><div id="context"></div><section id="view"></section><div class="footer"><details id="techinfo"><summary>Fonctionnement de la maquette</summary><p>Le cas est fictif. En mode HAPI, les prescriptions passent par $populate et $extract. Les autres rubriques sont relues localement. Le contrôle HDR précède le dépôt. Les fichiers audio importés et les dictées au micro sont transcrits par le serveur local.</p><label>Jeu de valeurs des substances sur HAPI (URL canonique)<input type="url" placeholder="URL fournie par le projet" onchange="valeurTerminologie=this.value.trim()"></label></details><button class="ghost" id="reset">Recommencer le cas</button></div><span aria-live="polite" class="sr-only" id="announce"></span></main>
 <script>
 
 'use strict';
@@ -80,14 +80,56 @@ async function startMic(){
  if(!chunks.length){render();micMessage('Aucun son enregistré. Réessayez la dictée.');return}
  const blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});
  replaceAudio(blob,'Ma dictée au micro');
- micMessage('Dictée enregistrée. Écoutez-la puis saisissez la transcription ci-dessous.');
  };
  rec.onerror=()=>{if(micSession===current){closeMic();render();micMessage('L’enregistrement a été interrompu. Vous pouvez réessayer.')}};
  rec.start();render();
  }catch(e){if(micSession!==current)return;closeMic();render();micMessage(e.name==='NotAllowedError'?'Accès au micro refusé. Autorisez-le dans le navigateur ou importez un audio.':'Micro indisponible. Vérifiez votre périphérique ou importez un audio.')}
 }
 function stopMic(){if(micSession?.recorder?.state==='recording'){micSession.recorder.stop();$('#mic').disabled=true}}
-function replaceAudio(blob,name){if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(blob);audioName=name;changeText('');render()}
+async function replaceAudio(blob, name) {
+  if (audioURL) URL.revokeObjectURL(audioURL);
+  audioURL = URL.createObjectURL(blob);
+  audioName = name;
+  changeText('');
+  render();
+
+  const champ = $('#dict');
+  let saisieManuelle = false;
+  champ.addEventListener('input', () => { saisieManuelle = true; }, { once: true });
+  micMessage('Transcription en cours…');
+
+  const formulaire = new FormData();
+  formulaire.append('audio', blob, name);
+
+  try {
+    const reponse = await fetch('http://127.0.0.1:8001/transcrire', {
+      method: 'POST',
+      body: formulaire
+    });
+
+    if (reponse.status === 413) throw new Error('Le fichier dépasse 25 Mo.');
+    const resultat = await reponse.json();
+    if (!reponse.ok) throw new Error(resultat.erreur || 'Transcription impossible.');
+
+    // Si la personne a changé d’audio ou quitté l’écran, ignorer cette réponse.
+    if (!champ.isConnected) return;
+    if (saisieManuelle) {
+      micMessage('Transcription terminée. Votre saisie a été conservée.');
+      return;
+    }
+
+    const texte = (resultat.texte || '').trim();
+    champ.value = texte;
+    changeText(texte);
+    micMessage(texte ? 'Transcription prête à relire.' : 'Aucune parole reconnue.');
+  } catch (erreur) {
+    if (!champ.isConnected) return;
+    const message = erreur instanceof TypeError
+      ? 'Serveur audio inaccessible. Vérifiez le terminal Flask.'
+      : erreur.message;
+    micMessage(message + ' Vous pouvez saisir le texte manuellement.');
+  }
+}
 function loadAudio(file){if(file&&!micSession&&canReplace())replaceAudio(file,file.name)}
 function printValue(r){return r.med?medKeys.map((k,j)=>r.value[j]?k+' : '+(j===4&&jours(r.value[j])?jours(r.value[j])+' jour(s)':r.value[j]):'').filter(Boolean).join(' · '):r.value.trim()||'Non renseigné'}
 const clinical=new Set(['Allergies','Traitement habituel','Événement indésirable','Portage BMR ou BHRe','Produits sanguins','Dispositif implantable']);
@@ -206,7 +248,7 @@ function makeBundle(extraits=null){
  if(item.length)child.push({linkId:'champ-'+j,text:label,item});}
  qa.push({linkId:'ligne-'+i,text:r.name,item:child});
  }
- if(qa.length){const qr=record({resourceType:'QuestionnaireResponse',status:'completed',subject,encounter,author,item:qa});sec.push({title:'Relecture des risques et antécédents',code:local('relecture','Relecture clinique'),text:narrative('Interprétations confirmées par section.'),entry:[qr]})}
+ if(qa.length){const qr=record({resourceType:'QuestionnaireResponse',status:'completed',subject,encounter,author,item:qa});sec.push({title:'Trace de la relecture médicale',code:local('relecture','Relecture clinique'),text:narrative('Le formulaire associé conserve les propositions initiales et les décisions de relecture.'),entry:[qr]})}
  const comp=record({resourceType:'Composition',status:'final',type:loinc('34105-7','Lettre de liaison à la sortie'),author:[author],custodian:org,encounter,subject,date:stay.written,title:'Lettre de liaison à la sortie',section:sec});entry.unshift(entry.pop());
  record({resourceType:'Provenance',target:[comp],recorded:stamp,activity:{text:'Validation médicale simulée après relecture'},agent:[{who:author}]});
  return {resourceType:'Bundle',language:'fr',identifier:{system:'urn:example:centre-demo:lettre',value:crypto.randomUUID()},type:'document',timestamp:stamp,entry};
@@ -330,7 +372,7 @@ function showDictation(){
  '<details class="mode"><summary>'+ (connecte?'Moteur SDC · HAPI local':'Mode démonstration · calcul local')+'</summary><label>Préremplissage des prescriptions <select onchange="changerMode(this.value===\'hapi\')"><option value="local" '+(!connecte?'selected':'')+'>Démonstration locale</option><option value="hapi" '+(connecte?'selected':'')+'>HAPI local · port 8090</option></select></label></details>'+
 
  '<div class="dict-grid"><section class="panel audio-panel"><h2>Enregistrement</h2><div class="sound"><p>'+safe(audioName||'Exemple de sénologie')+'</p><audio id="player" aria-label="Écouter la dictée" controls preload="metadata" src="'+(audioURL||sampleAudio)+'"></audio></div><div class="tools"><button id="mic" class="button" onclick="'+(live?'stopMic()':'startMic()')+'">'+(live?'Arrêter la dictée':'Dicter au micro')+'</button><button type="button" class="edit-link" onclick="this.nextElementSibling.click()" '+(live?'disabled':'')+'>Importer un audio</button><input hidden id="audioFile" type="file" accept="audio/*" onchange="loadAudio(this.files[0])" '+(live?'disabled':'')+'></div><p id="micMessage" role="status">'+(live?'Enregistrement en cours…':'')+'</p></section>'+
- '<section class="panel text-panel"><h2><label for="dict">Transcription</label></h2><p class="caption">'+(audioURL?'Saisissez ou collez le texte de cet audio. La transcription automatique reste à raccorder.':'Le texte de la dictée d’exemple est prêt à être relu.')+'</p><textarea id="dict" rows="8" '+(live?'disabled ':'')+'oninput="changeText(this.value)">'+safe(transcript)+'</textarea><button class="button primary" id="prepare" onclick="prepare()" '+(!transcript.trim()||live?'disabled':'')+'>Préparer la relecture</button></section></div>';
+ '<section class="panel text-panel"><h2><label for="dict">Transcription</label></h2><p class="caption">'+(audioURL?'Relisez la transcription en écoutant l’audio et corrigez-la si nécessaire.':'Le texte de la dictée d’exemple est prêt à être relu.')+'</p><textarea id="dict" rows="8" '+(live?'disabled ':'')+'oninput="changeText(this.value)">'+safe(transcript)+'</textarea><button class="button primary" id="prepare" onclick="prepare()" '+(!transcript.trim()||live?'disabled':'')+'>Préparer la relecture</button></section></div>';
 }
 
 
@@ -358,10 +400,19 @@ function preparerLignes() {
     const rubrique=ligne.includes(':')?ligne.split(':',1)[0].trim().toLowerCase():'';
     if (/^prescription\s*:/i.test(ligne) || sectionDefs.some(([nom]) => rubrique===nom.toLowerCase())) continue;
     for (const phrase of ligne.split(/(?<=\.)\s+(?=[A-ZÀ-Ü])/u)) {
-      const m = /^produit ([ab])(?: pendant ([1-9]\d*) jours?)?\.?$/i.exec(phrase);
-      if (!m) { libres.push(phrase); continue; }
-      const valeur=['Produit '+m[1].toUpperCase(),'','','',m[2]?m[2]+' jours':'',''];
-      rows.push({name:'Prescription',med:true,source:phrase,value:valeur,initial:[...valeur],done:false});
+      const durees = ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+      const produits = phrase.split(/,\s*(?=produit\s+[ab]\b)/i);
+      const propositions = produits.map(source => {
+        const match = /^produit ([ab])(?: pendant ([1-9]\d*|[a-z]+) jours?)?\.?$/i.exec(source.trim());
+        if (!match) return null;
+        const mot = match[2]?.toLowerCase();
+        const nombre = mot && (/^\d+$/.test(mot) ? Number(mot) : durees.indexOf(mot) + 1);
+        if (mot && !nombre) return null;
+        const valeur = ['Produit ' + match[1].toUpperCase(), '', '', '', nombre ? nombre + ' jours' : '', ''];
+        return {name:'Prescription', med:true, source, value:valeur, initial:[...valeur], done:false};
+      });
+      if (propositions.every(Boolean)) rows.push(...propositions);
+      else libres.push(phrase);
     }
   }
   if (libres.length) {
