@@ -1,8 +1,12 @@
 import json
+import re
 from urllib.request import Request, urlopen
 
-TEXTE = "Les suites opératoires ont été simples, la patiente rentre à domicile aujourd'hui à la sortie produit A pendant 7 jours et produit B le soir."
-
+TEXTE = (
+    "Les suites opératoires ont été simples. "
+    "La patiente signale une possible allergie au produit C, à confirmer. "
+    "À la sortie, produit A pendant 7 jours."
+)
 def objet(champs):
     return {"type": "object", "properties": champs, "required": list(champs),
             "additionalProperties": False}
@@ -14,41 +18,142 @@ prescription = objet({
     "rythme": {"type": ["string", "null"]},
     "source": texte,
 })
-schema = objet({
-    "synthese": {"type": ["string", "null"]},
-    "prescriptions": {"type": "array", "items": prescription},
+schema_classement = objet({
+    "rubriques": {
+        "type": "array",
+        "items": {
+            "type": "string",
+            "enum": ["synthese", "allergie", "prescription", "a_relire"],
+        },
+    }
 })
 
-def structurer(transcription):
-    consigne = (
-        "Extrais uniquement les faits explicites de la dictée. "
-        "Dans synthese, recopie les propositions sur les suites opératoires et le retour à domicile, même sans intitulé. Utilise null seulement si aucun élément de séjour. "
-        "Pour chaque prescription, copie le produit, son rythme si indiqué et "
-        "dans source uniquement le court extrait continu consacré à ce produit, du nom du produit à sa dernière précision. Convertis les jours en entier. "
-        "Une durée ou un rythme non dicté vaut null. Ne transfère aucune valeur "
-        "entre produits. Sans prescription, renvoie une liste vide."
-    )
+schema_prescriptions = objet({
+    "prescriptions": {"type": "array", "items": prescription}
+})
+
+
+def demander_qwen(consigne, contenu, format_sortie):
     corps = {
-        "model": "qwen2.5:3b", "stream": False, "format": schema,
+        "model": "qwen2.5:3b",
+        "stream": False,
+        "format": format_sortie,
         "options": {"temperature": 0, "num_ctx": 2048},
         "messages": [
             {"role": "system", "content": consigne},
-            {"role": "user", "content": transcription},
+            {"role": "user", "content": contenu},
         ],
     }
-    requete = Request("http://127.0.0.1:11434/api/chat",
-                      data=json.dumps(corps).encode(),
-                      headers={"Content-Type": "application/json"})
+    requete = Request(
+        "http://127.0.0.1:11434/api/chat",
+        data=json.dumps(corps).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
     with urlopen(requete, timeout=180) as reponse:
-        proposition = json.loads(json.load(reponse)["message"]["content"])
-    alertes = []
-    if not proposition["synthese"] or proposition["synthese"] not in transcription:
-        alertes.append("Synthèse absente ou reformulée : relire la dictée.")
-    for ligne in proposition["prescriptions"]:
-        if not ligne["source"] or ligne["source"] not in transcription:
-            alertes.append(f"{ligne['produit']} : citation source à vérifier.")
-    proposition["alertes"] = alertes
-    return proposition
+        return json.loads(json.load(reponse)["message"]["content"])
+
+
+JOURS = "un deux trois quatre cinq six sept huit neuf dix".split()
+DUREE = r"(?P<nombre>[1-9]\d*|" + "|".join(JOURS) + r")\s+jours?"
+RX_DEMO = re.compile(
+    r"(?:à la sortie\s*[:,]?\s*)?(?P<produit>produit (?:fictif )?[a-z])"
+    r"(?:\s+(?P<rythme>le matin|le soir|à midi))?(?:\s+pendant\s+" + DUREE + r")?[.!]?",
+    re.I,
+)
+
+
+def passages_dictee(texte):
+    # Conserver les virgules internes, notamment « possible, à confirmer ».
+    frontiere = (
+        r"(?<=[.!?])\s+|[;\n]+|"
+        r"\s+(?=à la sortie\s*[:,]?\s+produit\b)|"
+        r"(?:,\s*|\s+et\s+)(?=produit\s+(?:fictif\s+)?[a-z]\b)|"
+        r"(?:,\s*|\s+)(?=(?:il y a |la patiente (?:signale|rapporte) )"
+        r"(?:un[e]? )?(?:doute|possible allergie|allergie)\b)"
+    )
+    passages = []
+    for phrase in re.split(r"(?<=[.!?])\s+|[;\n]+", texte):
+        # Une coordination après une négation ou une allergie peut se
+        # rapporter à la même mention (« allergie au produit A et produit B »).
+        debut = 0
+        for limite in re.finditer(frontiere, phrase, re.I):
+            precedent = phrase[debut:limite.start()]
+            if precedent.strip().casefold() == "à la sortie":
+                continue
+            if re.search(r"\b(allerg\w*|sans|aucun\w*|pas|arrêt\w*|suspend\w*)\b", precedent, re.I):
+                continue
+            if precedent.strip():
+                passages.append(precedent.strip())
+            debut = limite.end()
+        if phrase[debut:].strip():
+            passages.append(phrase[debut:].strip())
+    return passages
+
+
+def structurer(transcription):
+    resultat = {"synthese": None, "allergies": [], "prescriptions": [],
+                "a_relire": [], "alertes": []}
+    synthese = []
+    libres = []
+    for passage in passages_dictee(transcription):
+        if re.fullmatch(
+            r"(?:les )?suites (?:post)?opératoires (?:ont été |sont )?simples"
+            r"(?:[, ]+la patiente (?:rentre|retourne) à domicile(?: aujourd['’]hui| ce jour)?)?[.!]?",
+            passage, re.I,
+        ):
+            synthese.append(passage)
+            continue
+        match = RX_DEMO.fullmatch(passage)
+        if match:
+            nombre = match["nombre"]
+            duree = None
+            if nombre:
+                duree = int(nombre) if nombre.isdigit() else JOURS.index(nombre.lower()) + 1
+            resultat["prescriptions"].append({
+                "produit": match["produit"], "rythme": match["rythme"],
+                "duree_jours": duree, "source": passage,
+            })
+        else:
+            libres.append(passage)
+
+    if libres:
+        classement = demander_qwen(
+            "Pour chaque extrait, donne une rubrique dans le même ordre. "
+            "synthese : suites opératoires ou retour à domicile. "
+            "allergie : mention, doute ou négation d'allergie. "
+            "prescription : traitement prescrit. a_relire : ambigu ou autre.",
+            json.dumps(libres, ensure_ascii=False), schema_classement,
+        )
+        rubriques = classement.get("rubriques", [])
+        if len(rubriques) != len(libres):
+            rubriques = ["a_relire"] * len(libres)
+        for passage, rubrique in zip(libres, rubriques):
+            allergie = re.search(r"\ballerg\w*", passage, re.I)
+            if allergie and re.search(r"\b(prescri\w*|pendant|suites|sortie)\b", passage, re.I):
+                rubrique = "a_relire"
+            elif allergie:
+                rubrique = "allergie"
+            if rubrique == "allergie":
+                resultat["allergies"].append(passage)
+            elif rubrique == "synthese":
+                synthese.append(passage)
+            elif rubrique == "prescription":
+                extraction = demander_qwen(
+                    "Extrais uniquement les produits prescrits. Copie leur nom et "
+                    "leur citation exacte. Rythme et durée absents valent null.",
+                    passage, schema_prescriptions,
+                )
+                for rx in extraction["prescriptions"]:
+                    nom, source = rx["produit"].strip(), rx["source"].strip()
+                    if len(nom) > 1 and source in passage and nom.casefold() in source.casefold():
+                        resultat["prescriptions"].append(rx)
+                # Garder le contexte des posologies libres pour le médecin.
+                resultat["a_relire"].append(passage)
+            else:
+                resultat["a_relire"].append(passage)
+    resultat["synthese"] = "\n".join(synthese) or None
+    return resultat
+
 
 if __name__ == "__main__":
     print("Extraction de la dictée fictive en cours...", flush=True)

@@ -134,7 +134,7 @@ function loadAudio(file){if(file&&!micSession&&canReplace())replaceAudio(file,fi
 function printValue(r){return r.med?medKeys.map((k,j)=>r.value[j]?k+' : '+(j===4&&jours(r.value[j])?jours(r.value[j])+' jour(s)':r.value[j]):'').filter(Boolean).join(' · '):r.value.trim()||'Non renseigné'}
 const clinical=new Set(['Allergies','Traitement habituel','Événement indésirable','Portage BMR ou BHRe','Produits sanguins','Dispositif implantable']);
 const isNeg=s=>/\b(?:aucun\w*|sans|pas de|pas d[’']|absence de|ne .* pas)\b/i.test(s);
-const unsure=s=>/possible|suspect|incertain|à confirmer|peut-être|\?/i.test(s);
+const unsure=s=>/possible|suspect|incertain|doute|à confirmer|peut-être|\?/i.test(s);
 const nowDay=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 let stay,removed,bundle,tech=false;
 const initialStay=()=>({start:'2026-11-24',end:'2026-11-24',written:'2026-11-24',dest:'Domicile',author:'Dr Léa Morel',gp:'Dr Noé Petit',hand:false,send:false});
@@ -231,7 +231,7 @@ function makeBundle(extraits=null){
  }else if(clinical.has(r.name)){
  const meaning=r.value.trim()?r.meaning:'Non renseigné';
  qa.push({linkId:slug(r.name),text:r.name,item:[{linkId:slug(r.name)+'-etat',answer:[{valueString:meaning}]},...(r.value.trim()?[{linkId:slug(r.name)+'-valeur',answer:[{valueString:r.value}]}]:[])]});
- if(r.value.trim()&&['Présence confirmée','Information incertaine'].includes(meaning)&&r.name==='Allergies')section.entry=[record({resourceType:'AllergyIntolerance',patient:subject,code:{text:r.coding?.label||r.value,...(r.coding?{coding:[{system:r.coding.system,code:r.coding.code,display:r.coding.display}]}:{})},verificationStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification',code:meaning==='Information incertaine'?'unconfirmed':'confirmed'}]}})];
+ if(r.value.trim()&&['Présence confirmée','Information incertaine'].includes(meaning)&&r.name==='Allergies')section.entry=[record({resourceType:'AllergyIntolerance',clinicalStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical',code:'active'}]},patient:subject,code:{text:r.coding?.label||r.value,...(r.coding?{coding:[{system:r.coding.system,code:r.coding.code,display:r.coding.display}]}:{})},verificationStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification',code:meaning==='Information incertaine'?'unconfirmed':'confirmed'}]}})];
  if(r.value.trim()&&meaning==='Présence confirmée'&&r.name==='Traitement habituel')section.entry=[record({resourceType:'MedicationStatement',subject,status:'active',medicationCodeableConcept:{text:r.value}})];
  }
  const meds=r.med&&sec.find(s=>s.title==='Prescriptions de sortie');
@@ -423,81 +423,39 @@ async function proposerPassages(texte) {
 }
 
 function repartirPropositions(texte, resultat) {
-  // Chaque fragment conserve les mots dictés. Une proposition de Qwen peut
-  // être reformulée : elle ne sert jamais à effacer un fragment par ressemblance.
-  const fragments = texte.split(/\n+|[;!?]+\s*|[.,]\s+|\s+à la sortie\s*[:,]?\s+(?=produit\b)|\s+et\s+(?=produit\b)/iu)
-    .map(s => s.trim()).filter(Boolean);
-  const normaliser = s => s.toLocaleLowerCase('fr').replace(/[’']/g, "'")
-    .replace(/[.,;:!?]+$/, '').replace(/\s+/g, ' ').trim();
-  const utilises = new Set();
-  const synthese = rows.find(r => r.name === 'Synthèse du séjour');
-  const passagesSejour = [];
-  const chiffres = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'];
-
-  for (const rx of resultat.prescriptions) {
-    if (!rx.produit || !texte.toLowerCase().includes(rx.produit.toLowerCase())) continue;
-    const duree = Number.isInteger(rx.duree_jours) && rx.duree_jours > 0 ? rx.duree_jours : null;
-    const valeur = [rx.produit, '', rx.rythme || '', '', duree ? duree + ' jours' : '', ''];
-    // Ne retirer de la relecture que les fragments entièrement représentés
-    // par le produit, le rythme et la durée de cette prescription.
-    const expressions = new Set();
-    for (const n of [String(duree), chiffres[duree]].filter(Boolean)) {
-      const delai = duree ? 'pendant ' + n + (duree === 1 ? ' jour' : ' jours') : '';
-      for (const ordre of [[rx.rythme, delai], [delai, rx.rythme]]) {
-        expressions.add(normaliser([rx.produit, ...ordre].filter(Boolean).join(' ')));
-      }
-    }
-    const index = fragments.findIndex((f,i) => !utilises.has(i) && expressions.has(normaliser(f)));
-    if (index >= 0) utilises.add(index);
-    const citationExacte = rx.source && texte.includes(rx.source) &&
-      rx.source.toLowerCase().includes(rx.produit.toLowerCase());
-    const source = index >= 0 ? fragments[index] : citationExacte ? rx.source : texte;
-    rows.push({name:'Prescription', med:true, source, value:valeur, initial:[...valeur],
-      done:false, sourceLarge:index < 0 && !citationExacte});
+  if (!Array.isArray(resultat.a_relire)) {
+    throw Error('Redémarrez le serveur audio pour charger le worker de structuration mis à jour.');
   }
-
-  fragments.forEach((fragment, i) => {
-    if (utilises.has(i)) return;
-    const f = normaliser(fragment);
-    const extraitPropose = resultat.synthese && texte.includes(resultat.synthese) &&
-      normaliser(resultat.synthese).includes(f);
-    const sejourExplicite = /^(?:(?:les )?suites (?:post)?opératoires (?:ont été |sont )?simples|(?:la patiente (?:rentre|retourne) à domicile|retour à domicile)(?: aujourd'hui| ce jour)?)$/u.test(f);
-    if (extraitPropose || sejourExplicite) {
-      passagesSejour.push(fragment);
-      utilises.add(i);
-    }
-  });
-  if (passagesSejour.length) {
-    const extrait = passagesSejour.join('\n');
-    synthese.source = [synthese.source, extrait].filter(Boolean).join('\n');
-    synthese.value = [synthese.value, extrait].filter(Boolean).join('\n');
+  const reste = [...resultat.a_relire];
+  const synthese = rows.find(r => r.name === 'Synthèse du séjour');
+  if (resultat.synthese) {
+    synthese.source = [synthese.source, resultat.synthese].filter(Boolean).join('\n');
+    synthese.value = [synthese.value, resultat.synthese].filter(Boolean).join('\n');
     synthese.initial = synthese.value;
   }
-  const reste = fragments.filter((_,i) => !utilises.has(i)).join('\n');
-  if (reste) rows.push({name:'Passage libre', source:texte, value:reste, initial:reste, done:false});
+  const allergie = rows.find(r => r.name === 'Allergies');
+  for (const extrait of resultat.allergies) {
+    if (allergie.source) reste.push(extrait);
+    else Object.assign(allergie, {source:extrait, value:extrait, initial:extrait});
+  }
+  for (const rx of resultat.prescriptions) {
+    const valeur = [rx.produit, '', rx.rythme || '', '',
+      rx.duree_jours ? rx.duree_jours + ' jours' : '', ''];
+    rows.push({name:'Prescription', med:true, source:rx.source, value:valeur,
+      initial:[...valeur], done:false});
+  }
+  if (reste.length) {
+    const valeur = reste.join('\n');
+    rows.push({name:'Passage libre', source:valeur, value:valeur, initial:valeur, done:false});
+  }
 }
 async function preparerLignes() {
   buildRows();
-  const libres = [];
-  for (const ligne of transcript.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)) {
-    const rubrique=ligne.includes(':')?ligne.split(':',1)[0].trim().toLowerCase():'';
-    if (/^prescription\s*:/i.test(ligne) || sectionDefs.some(([nom]) => rubrique===nom.toLowerCase())) continue;
-    for (const phrase of ligne.split(/(?<=\.)\s+(?=[A-ZÀ-Ü])/u)) {
-      const durees = ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
-      const produits = phrase.split(/,\s*(?=produit\s+[ab]\b)/i);
-      const propositions = produits.map(source => {
-        const match = /^produit ([ab])(?: pendant ([1-9]\d*|[a-z]+) jours?)?\.?$/i.exec(source.trim());
-        if (!match) return null;
-        const mot = match[2]?.toLowerCase();
-        const nombre = mot && (/^\d+$/.test(mot) ? Number(mot) : durees.indexOf(mot) + 1);
-        if (mot && !nombre) return null;
-        const valeur = ['Produit ' + match[1].toUpperCase(), '', '', '', nombre ? nombre + ' jours' : '', ''];
-        return {name:'Prescription', med:true, source, value:valeur, initial:[...valeur], done:false};
-      });
-      if (propositions.every(Boolean)) rows.push(...propositions);
-      else libres.push(phrase);
-    }
-  }
+  const libres = transcript.split(/\r?\n/).map(ligne => ligne.trim()).filter(ligne => {
+    if (!ligne || /^prescription\s*:/i.test(ligne)) return false;
+    const rubrique = ligne.includes(':') ? ligne.split(':', 1)[0].trim().toLowerCase() : '';
+    return !sectionDefs.some(([nom]) => rubrique === nom.toLowerCase());
+  });
   if (libres.length) await proposerPassages(libres.join('\n'));
   // Une dictée limitée aux prescriptions ouvre directement sa seule carte utile.
   if (!rows.some(r=>!r.med && r.name!=='Passage libre' && r.source)) rows=rows.filter(r=>r.med||r.source);
