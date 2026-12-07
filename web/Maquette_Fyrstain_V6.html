@@ -423,7 +423,7 @@ async function proposerPassages(texte) {
 }
 
 function repartirPropositions(texte, resultat) {
-  if (!Array.isArray(resultat.a_relire)) {
+  if (!Array.isArray(resultat.a_relire) || !resultat.champs || Array.isArray(resultat.champs)) {
     throw Error('Redémarrez le serveur audio pour charger le worker de structuration mis à jour.');
   }
   const reste = [...resultat.a_relire];
@@ -437,6 +437,21 @@ function repartirPropositions(texte, resultat) {
   for (const extrait of resultat.allergies) {
     if (allergie.source) reste.push(extrait);
     else Object.assign(allergie, {source:extrait, value:extrait, initial:extrait});
+  }
+  for (const [nom, extraits] of Object.entries(resultat.champs || {})) {
+    const ligne = rows.find(r => r.name === nom);
+    if (!ligne || !Array.isArray(extraits)) {
+      reste.push(...(Array.isArray(extraits) ? extraits : []));
+      continue;
+    }
+    for (const extrait of extraits) {
+      if (typeof extrait !== 'string' || !texte.includes(extrait)) continue;
+      // Une deuxième affirmation clinique peut contredire la première.
+      if (clinical.has(nom) && ligne.source) { reste.push(extrait); continue; }
+      ligne.source = [ligne.source, extrait].filter(Boolean).join('\n');
+      ligne.value = [ligne.value, extrait].filter(Boolean).join('\n');
+      ligne.initial = ligne.value;
+    }
   }
   for (const rx of resultat.prescriptions) {
     const valeur = [rx.produit, '', rx.rythme || '', '',

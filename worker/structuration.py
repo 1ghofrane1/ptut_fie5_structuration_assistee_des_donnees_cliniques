@@ -23,10 +23,53 @@ schema_classement = objet({
         "type": "array",
         "items": {
             "type": "string",
-            "enum": ["synthese", "allergie", "prescription", "a_relire"],
+            "enum": ["synthese", "allergie", "prescription", "a_relire",
+                     "motif", "actes_examens", "traitement_habituel",
+                     "planification_soins", "surveillance_contacts",
+                     "evenement_indesirable", "portage_bmr_bhre",
+                     "produits_sanguins", "dispositif_implantable"],
         },
     }
 })
+
+CHAMPS = {
+    "motif": "Motif",
+    "actes_examens": "Actes et examens",
+    "traitement_habituel": "Traitement habituel",
+    "planification_soins": "Planification des soins",
+    "surveillance_contacts": "Surveillance et contacts",
+    "evenement_indesirable": "Événement indésirable",
+    "portage_bmr_bhre": "Portage BMR ou BHRe",
+    "produits_sanguins": "Produits sanguins",
+    "dispositif_implantable": "Dispositif implantable",
+}
+
+# Les indices explicites l'emportent sur le classement du modèle. Une phrase
+# qui touche plusieurs rubriques reste à relire au lieu d'être dupliquée.
+INDICES = {
+    "synthese": r"\b(?:suites (?:post)?opératoires|rentre à domicile|retour à domicile|douleur (?:est )?contrôlée)\b",
+    "motif": r"\b(?:motif|lésion|tumeur)\b",
+    "actes_examens": r"\b(?:tumorectomie|intervention réalisée|anatomopatholog\w*|examen\w*)\b",
+    "traitement_habituel": r"\b(?:habituellement|traitement habituel|traitement de fond)\b",
+    "planification_soins": r"\b(?:pansement|consultation|rendez-vous|suivi prévu)\b",
+    "surveillance_contacts": r"\b(?:en cas de|joindre|contacter le service|numéro de contact)\b",
+    "evenement_indesirable": r"\b(?:événement indésirable|incident)\b",
+    "portage_bmr_bhre": r"\b(?:BMR|BHRe|portage)\b",
+    "produits_sanguins": r"\b(?:produit\w* sanguin\w*|transfusion)\b",
+    "dispositif_implantable": r"\b(?:dispositif implantable|implant\w*|prothèse)\b",
+}
+
+
+def rubrique_explicite(passage):
+    if re.match(r"\s*je dicte\b", passage, re.I):
+        return "a_relire"
+    if re.search(r"\ballerg\w*", passage, re.I):
+        return "allergie"
+    indices = [nom for nom, motif in INDICES.items()
+               if re.search(motif, passage, re.I)]
+    if len(indices) > 1:
+        return "a_relire"
+    return indices[0] if indices else None
 
 schema_prescriptions = objet({
     "prescriptions": {"type": "array", "items": prescription}
@@ -92,7 +135,7 @@ def passages_dictee(texte):
 
 def structurer(transcription):
     resultat = {"synthese": None, "allergies": [], "prescriptions": [],
-                "a_relire": [], "alertes": []}
+                "champs": {}, "a_relire": [], "alertes": []}
     synthese = []
     libres = []
     for passage in passages_dictee(transcription):
@@ -119,24 +162,33 @@ def structurer(transcription):
     if libres:
         classement = demander_qwen(
             "Pour chaque extrait, donne une rubrique dans le même ordre. "
-            "synthese : suites opératoires ou retour à domicile. "
-            "allergie : mention, doute ou négation d'allergie. "
-            "prescription : traitement prescrit. a_relire : ambigu ou autre.",
+            "synthese : suites opératoires ou retour à domicile ; "
+            "allergie : mention, doute ou négation d'allergie ; "
+            "prescription : traitement prescrit à la sortie. "
+            "Les autres rubriques correspondent exactement à leur nom : motif, actes_examens, "
+            "traitement_habituel, planification_soins, surveillance_contacts, "
+            "evenement_indesirable, portage_bmr_bhre, produits_sanguins, "
+            "dispositif_implantable. Utilise a_relire pour une phrase ambiguë, "
+            "qui mélange plusieurs rubriques ou ne concerne pas ces rubriques. "
+            "N'assimile jamais un traitement habituel à une prescription de sortie.",
             json.dumps(libres, ensure_ascii=False), schema_classement,
         )
         rubriques = classement.get("rubriques", [])
         if len(rubriques) != len(libres):
             rubriques = ["a_relire"] * len(libres)
         for passage, rubrique in zip(libres, rubriques):
+            explicite = rubrique_explicite(passage)
+            if explicite:
+                rubrique = explicite
             allergie = re.search(r"\ballerg\w*", passage, re.I)
             if allergie and re.search(r"\b(prescri\w*|pendant|suites|sortie)\b", passage, re.I):
                 rubrique = "a_relire"
-            elif allergie:
-                rubrique = "allergie"
             if rubrique == "allergie":
                 resultat["allergies"].append(passage)
             elif rubrique == "synthese":
                 synthese.append(passage)
+            elif rubrique in CHAMPS:
+                resultat["champs"].setdefault(CHAMPS[rubrique], []).append(passage)
             elif rubrique == "prescription":
                 extraction = demander_qwen(
                     "Extrais uniquement les produits prescrits. Copie leur nom et "

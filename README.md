@@ -47,6 +47,18 @@ Les avertissements ne sont pas un échec du dépôt, mais doivent rester visible
 
 **Essai négatif :** conformément au [document technique, §9](03_document_technique_v6.pdf), une copie en mémoire du Bundle a été soumise à `Bundle/$validate` avec la référence de la section Allergies remplacée par une UUID absente. HAPI a retourné une erreur : `Can't find 'urn:uuid:00000000-0000-0000-0000-000000000000' in the bundle (Section Entry)`. Le document approuvé et le Bundle enregistré n’ont pas été modifiés. Il reste à vérifier dans la maquette que ce diagnostic bloque effectivement le dépôt avant l’envoi de la transaction.
 
+### Dictée naturelle : correction après le fichier `(14)`
+
+Le fichier téléchargé `lettre-sortie-senologie-demo (14).json` montrait une limite de l’extraction précédente : des phrases dictées pour le motif, les actes, le traitement habituel, les soins et les risques restaient dans la synthèse ou dans « Passage libre », tandis que les sections correspondantes étaient « Non renseigné ». Le worker classe désormais ces passages dans les rubriques de relecture, sans reformuler la phrase source. Une phrase qui touche plusieurs rubriques reste à relire. La maquette transfère les propositions dans les lignes correspondantes et exige une relecture médicale avant la lettre finale, conformément aux écrans E2 à E4 du [document technique, §5](03_document_technique_v6.pdf).
+
+Après une modification de `worker/structuration.py`, **redémarrer le serveur audio** dans son terminal avec `Ctrl+C`, puis :
+
+```powershell
+.\.venv-audio\Scripts\python.exe .\worker\serveur_audio.py
+```
+
+Actualiser ensuite la page et recommencer le cas. Le serveur Flask déjà lancé ne recharge pas automatiquement le worker. Sur la dictée complète de démonstration, les onze rubriques cliniques sont maintenant renseignées, l’allergie reste incertaine et les durées A/B restent 7/6 jours. La phrase d’introduction « Je dicte la lettre de sortie… » reste dans « Passages à relire » car elle ne décrit pas une rubrique clinique ; le praticien peut la retirer après lecture. Sur la dictée incomplète, aucune allergie n’est proposée et la durée de B reste vide. Ces deux cas ont été vérifiés avec le worker et l’assemblage du Bundle ; la validation HAPI du nouveau Bundle donne **0 erreur** pour la Composition et le Bundle. Un nouvel essai dans le navigateur, avec le serveur redémarré et le moteur SDC, reste nécessaire pour confirmer le parcours complet.
+
 ### Dépannage du préremplissage
 
 Si la maquette affiche `No profile found for definition: http://hl7.org/fhir/StructureDefinition/MedicationRequest`, laisser les deux serveurs ouverts. Dans un troisième terminal PowerShell, depuis la racine du dépôt, exécuter le contrôle seul.
