@@ -1,7 +1,7 @@
 # Projet tutoré FIE5 — De la dictée à la lettre de sortie FHIR
 ## Lancer le POC Fyrstain sous Windows
 
-Cette procédure permet de relancer le projet après un redémarrage du PC. Le conteneur Docker `ptut-fhir` et l’environnement Python `.venv-audio` doivent déjà être installés.
+Cette procédure permet de relancer le projet après un redémarrage du PC. Le conteneur Docker `ptut-fhir`, l’environnement Python `.venv-audio` et Ollama doivent déjà être installés. Le worker utilise maintenant `qwen2.5:7b` ; installer ce modèle une fois avec `ollama pull qwen2.5:7b`.
 
 Ouvrir **Docker Desktop** et attendre que le moteur soit prêt. Ouvrir ensuite le dépôt dans **VS Code**. Exécuter les commandes ci-dessous dans deux terminaux **PowerShell**, depuis la racine du dépôt.
 
@@ -35,6 +35,35 @@ Attendre le message `Running on http://127.0.0.1:8001`. Garder les deux terminau
 5. Vérifier les deux durées, cliquer sur **Approuver la lettre**, puis sur **Télécharger la lettre FHIR**. Le fichier JSON téléchargé contient un `Bundle` de type `document`.
 6. Pour tester aussi le dépôt sur le serveur, cliquer sur **Contrôler et déposer dans HAPI**. Vérifier que la maquette confirme le dépôt et affiche l’identifiant du Bundle enregistré.
 
+### 4. Recette manuelle du modèle 7B avec une dictée naturelle
+
+Cette recette vérifie **l'interface et le parcours audio**, au-delà des tests automatisés. Elle utilise des données fictives et le fichier local `test 5.m4a` si celui-ci est disponible. Suivre les étapes dans l'ordre et relever le résultat de chacune avant de poursuivre, comme prévu pour les écrans E2 à E4 du [document technique, §5](03_document_technique_v6.pdf).
+
+1. **Charger le worker courant.** Dans le terminal du serveur audio, faire `Ctrl+C`, puis lancer :
+
+   ```powershell
+   $env:FYRSTAIN_OLLAMA_MODEL = 'qwen2.5:7b'
+   .\.venv-audio\Scripts\python.exe .\worker\serveur_audio.py
+   ```
+
+   Résultat attendu : `Running on http://127.0.0.1:8001`. Actualiser ensuite la maquette. Si Ollama répond « model not found », lancer `ollama pull qwen2.5:7b`, puis redémarrer le serveur audio. Le serveur déjà ouvert ne recharge pas le code modifié.
+
+2. **Importer l'audio et relire Whisper.** À l'étape **Dictée**, cliquer sur **Importer un audio** et choisir `test 5.m4a`. Écouter l'audio et corriger le texte affiché avant **Préparer la relecture**. Vérifier en particulier « tumorectomie », « pansement », les noms des produits D/F/H et la phrase « une allergie est possible, cela reste à confirmer ». Ces mots sont ceux proposés lors de l'essai local ; seule l'écoute permet d'établir ce qui a réellement été dicté. Conserver une copie de la transcription brute et de la version corrigée pour l'évaluation prévue dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf).
+
+3. **Contrôler les propositions.** Après **Préparer la relecture**, attendre la fin de la structuration. Résultat attendu pour cet audio : une tumorectomie et un résultat d'analyse en attente dans **Actes et examens** ; le pansement et la consultation dans **Planification des soins** ; une allergie au produit H interprétée comme **incertaine** ; deux prescriptions distinctes, **D = 5 jours** et **F = durée vide**. La durée vide de F doit empêcher la validation de la section Prescriptions. Si une information clinique se trouve dans **Passage libre**, la classer ou la corriger avant approbation ; noter l'écart pour améliorer le corpus de test.
+
+4. **Effectuer la relecture médicale.** Vérifier les informations fictives du séjour, notamment les dates préremplies, qui ne proviennent pas de cet audio. Pour une simulation uniquement, un praticien peut décider et saisir **3 jours pour F** : noter explicitement que c'est une correction ajoutée, et non une durée dictée. Sans décision sur F, laisser la lettre non approuvée. Valider chaque section, ouvrir **Relire la lettre**, puis contrôler le texte avant **Approuver la lettre**.
+
+5. **Vérifier l'export et HAPI.** Cliquer sur **Télécharger la lettre FHIR** et ouvrir le *nouveau* JSON dans VS Code. Chercher `AllergyIntolerance` : `clinicalStatus.coding[0].code` doit être `active` et `verificationStatus.coding[0].code` doit être `unconfirmed`. Chercher les deux `MedicationRequest` : la durée de D doit être `5` jours et celle de F la valeur décidée à l'étape 4. Vérifier que `Bundle.type` vaut `document` et que la première entrée est une `Composition`. Cliquer ensuite sur **Contrôler et déposer dans HAPI** : le contrôle HDR doit afficher **0 erreur** avant le dépôt ; noter les avertissements et l'identifiant reçu. Cliquer sur **Rouvrir la lettre enregistrée** et comparer les mêmes trois ressources au JSON téléchargé. Les avertissements ne doivent pas être présentés comme une conformité complète au profil HDR.
+
+6. **Tester une autre formulation.** Repartir d'une nouvelle session dans la maquette. Dans la zone **Transcription**, saisir ou coller le texte fictif suivant, puis cliquer sur **Préparer la relecture** :
+
+   > Avant l'intervention, elle prenait déjà le produit X chaque matin. Au départ, elle devra prendre le produit Y chaque soir durant quatre jours.
+
+   Résultat attendu : **Traitement habituel = produit X** et **prescription de sortie = produit Y, 4 jours**. Le produit X ne doit pas devenir une prescription. Pour tester une allergie formulée autrement, reprendre une nouvelle session avec « La patiente rapporte une éruption après le produit Z, sans certitude sur le lien. » : elle doit être proposée dans **Allergies** avec une interprétation **incertaine**. Ces phrases figurent dans `tests/dictee/cas_generalisation.json` ; elles sont des régressions connues, pas une mesure de généralisation sur des dictées inédites.
+
+Si une étape échoue, noter le texte exact de l'entrée, la transcription affichée, les propositions, les corrections du praticien et le message d'erreur. Distinguer une erreur de transcription, de structuration, de relecture ou de validation FHIR avant de modifier le modèle. Aucun succès sur ce seul audio ne prouve la généralisation clinique ; le protocole de mesures est dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf).
+
 ### État vérifié du POC (7 décembre 2026)
 
 Les PDF du dossier décrivent le périmètre et le protocole de recette : [note de cadrage, §4 et §12](00_note_de_cadrage_v4.pdf), [état de l’art, §3.4, §5 et §6.5](01_etat_de_l_art_v6.pdf), [analyse de l’existant, §3.8](02_analyse_de_l_existant_v6.pdf) et [document technique, §6 à §9](03_document_technique_v6.pdf). Leur état d’avancement est celui de leur rédaction ; les résultats ci-dessous ont été obtenus ensuite. La note de cadrage exclut explicitement la conformité complète aux guides FR Core et HL7 Europe : HDR est une cible de comparaison, pas une conformité revendiquée.
@@ -61,7 +90,45 @@ Actualiser ensuite la page et recommencer le cas. Le serveur Flask déjà lancé
 
 Le nouvel essai dans le navigateur est documenté par `lettre-sortie-senologie-demo (15).json` : les onze rubriques sont renseignées, l'allergie possible conserve `verificationStatus = unconfirmed`, et les prescriptions A/B portent 7/6 jours. Le Bundle a été retrouvé sur HAPI local comme `Bundle/1141`. Le contrôle HDR 1.0.0 donne **0 erreur**, avec 17 avertissements pour la Composition et 35 pour le Bundle. La phrase d'introduction a été **acceptée** dans « Passage libre » ; pour la recette, il faut la retirer ou expliciter son rôle avant approbation. Ces identifiants et nombres d'avertissements décrivent cette instance locale, pas une garantie de conformité sur un autre serveur.
 
-Pour finaliser le périmètre défini dans la [note de cadrage, §4 et §12](00_note_de_cadrage_v4.pdf) et le [document technique, §2, §5, §7 à §11](03_document_technique_v6.pdf), les principaux travaux restants sont : enregistrer l'audio et la transcription relue en `DocumentReference` ; préciser avec le commanditaire les rubriques à faire passer par SDC (actuellement les prescriptions utilisent `$populate` et `$extract`, les autres rubriques sont relues localement) ; tester le codage d'une vraie substance avec un serveur de terminologie ; évaluer plusieurs cas fictifs avec les métriques prévues dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf) ; et documenter les avertissements HDR sans changer artificiellement la classe ambulatoire du séjour. Le codage du traitement habituel doit aussi distinguer le produit du reste de la phrase de posologie avant de revendiquer une donnée médicamenteuse réellement structurée.
+Pour finaliser le périmètre défini dans la [note de cadrage, §4 et §12](00_note_de_cadrage_v4.pdf) et le [document technique, §2, §5, §7 à §11](03_document_technique_v6.pdf), les principaux travaux restants sont : enregistrer l'audio et la transcription relue en `DocumentReference` ; préciser avec le commanditaire les rubriques à faire passer par SDC (actuellement les prescriptions utilisent `$populate` et `$extract`, les autres rubriques sont relues localement) ; tester le codage d'une vraie substance avec un serveur de terminologie ; évaluer plusieurs cas fictifs avec les métriques prévues dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf) ; et documenter les avertissements HDR sans changer artificiellement la classe ambulatoire du séjour. Le traitement habituel reste une section narrative, comme dans le tableau du [document technique, §6](03_document_technique_v6.pdf) : produire un `MedicationStatement` demanderait de faire relire séparément le produit et sa posologie.
+
+### Extraction de dictées moins scénarisées
+
+Le worker utilise `qwen2.5:7b` dans Ollama (modèle préentraîné, **sans nouvel entraînement**). Les passages cliniques évidents gardent un aiguillage direct ; pour les formulations inconnues ou mêlant plusieurs idées, Qwen renvoie une liste de faits `{rubrique, citation}` au format JSON. Une phrase peut donc alimenter plusieurs rubriques. Le worker n'accepte qu'une citation copiée exactement de la transcription ; si le modèle ne trouve rien de fiable, le passage reste à relire. Une question ciblée recherche les réactions à une substance même sans le mot « allergie ». La prescription fait l'objet d'une extraction séparée : produit, dose, rythme, voie, durée et condition. Le produit doit figurer dans la source ; une durée non démontrée reste vide. Si une citation d'allergie omet un doute ou une négation présents dans la phrase, la phrase complète est signalée à relire. Le praticien confirme toujours les propositions, conformément au [document technique, §5 et §9](03_document_technique_v6.pdf).
+
+Le modèle peut être remplacé pour une comparaison sans changer le code : définir `FYRSTAIN_OLLAMA_MODEL` avant de lancer le serveur ou les tests. Exemple : `$env:FYRSTAIN_OLLAMA_MODEL = 'qwen2.5:3b'`. Sur les six reformulations de `tests/dictee/cas_generalisation.json`, la version actuelle a satisfait **6/6** attentes avec `qwen2.5:7b` et **5/6** avec `qwen2.5:3b`. Ces cas ont servi à corriger le pipeline : ce sont désormais des régressions, **pas** un jeu de validation indépendant. Ils justifient un essai du modèle plus grand dans ce POC, pas une mesure de précision clinique. Le modèle 7B consomme davantage de mémoire et prend plus de temps. Pour reproduire la comparaison :
+
+```powershell
+python .\tests\evaluer_structuration_ollama.py .\tests\dictee\cas_generalisation.json
+```
+
+Un essai varié a extrait « paracétamol », « 1 g », « trois fois par jour », « par voie orale » et « cinq jours » d'une prescription dictée ; une allergie dite « probable » est restée `unconfirmed` dans le Bundle. Une phrase mêlant biopsie, soin infirmier et consigne d'appel a été répartie entre actes, planification et surveillance. La Composition et le Bundle ainsi assemblés ont passé `$validate` sur HAPI local sans erreur. Les régressions déterministes se lancent avec :
+
+```powershell
+$env:PYTHONDONTWRITEBYTECODE = '1'
+python -m unittest discover -s tests -p 'test_structuration.py' -v
+```
+
+Ces contrôles ne prouvent pas la précision générale de Qwen sur des dictées médicales variées. Un jeu de cas plus large et les mesures de précision, rappel, valeurs inventées et temps de correction restent à produire selon l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf). Redémarrer le serveur audio après toute modification du worker, puis refaire une relecture dans le navigateur avant de déposer une nouvelle lettre.
+
+Un corpus de onze entrées fictives est disponible dans `tests/dictee/cas_structuration.json` : cas complet, durée manquante, médicament libre, allergie probable ou niée, traitement habituel, phrase mêlant plusieurs rubriques, deux médicaments partageant une durée ambiguë, absence de mention d'allergie et transcription de `test 5.m4a`. Pour le rejouer avec le vrai Qwen local :
+
+```powershell
+$env:PYTHONDONTWRITEBYTECODE = '1'
+python .\tests\evaluer_structuration_ollama.py
+node .\tests\test_fhir_allergies.mjs
+node .\tests\valider_bundle_audio_5.mjs
+```
+
+Sur l'instance locale, les **11 cas sur 11** ont satisfait les attentes inscrites dans le corpus, et les **6 cas FHIR et de relecture** du test Node sont passés. Le contrôle de la maquette confirme qu'une durée manquante ou ambiguë bloque l'approbation ; une allergie probable ou sans certitude devient `unconfirmed`. La phrase explicite « Aucune allergie connue » produit, après relecture, une `AllergyIntolerance` codée SNOMED CT `716186003` avec `verificationStatus = confirmed`, suivant l'[exemple FHIR R4 « No Known Allergy »](https://www.hl7.org/fhir/R4/allergyintolerance-nka.json.html) cité dans le [document technique, §6](03_document_technique_v6.pdf). Une absence de mention ne produit aucune ressource d'allergie ; une négation limitée à une substance n'est pas assimilée à « aucune allergie connue ». Les Bundles construits avant le cas audio (allergie probable, allergie niée, médicament libre, aucune allergie connue) ont passé les validations HAPI `Composition/$validate` et `Bundle/$validate` contre HDR 1.0.0 avec **0 erreur**. Les avertissements terminologiques et de récit demeurent. Ce corpus est une première recette technique, pas encore l'évaluation clinique et statistique prévue dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf).
+
+### Correctif après `test 5.m4a` et l'export `(16)`
+
+L'export `(16)` plaçait le résultat anatomopathologique en traitement habituel, ne créait aucune prescription et marquait `confirmed` une réaction au produit H alors que la dictée disait « possible, à confirmer ». Le worker reconnaît maintenant « je lui prescris » ou « je lui prescrit » après « à la sortie », sépare les produits fictifs coordonnés et attribue cinq jours uniquement au produit D ; la durée du produit F reste vide. La phrase sur le résultat de la pièce opératoire va dans « Actes et examens », et la consultation dans « Planification des soins ». La maquette réunit les deux phrases d'allergie avant de fixer le statut `unconfirmed`, et bloque l'approbation d'un passage libre contenant une prescription, une allergie ou un résultat clinique non classé. Le `code.text` de l'allergie prend « produit H » tandis que le récit conserve les phrases complètes. Un court vocabulaire de sénologie est fourni à Whisper ; sur cet audio, la nouvelle transcription propose « pansement » au lieu de « poncement ». La transcription reste à vérifier par écoute : ce vocabulaire n'est pas une preuve de fidélité à l'audio.
+
+Le test automatisé `valider_bundle_audio_5.mjs` demande Ollama et HAPI local. Il repart de la transcription de ce cas, appelle le vrai worker et assemble le document avec la maquette. Il **simule** une correction médicale de la durée F à trois jours, uniquement pour rendre le Bundle testable. Sur HAPI local, `Composition/$validate` a répondu avec **0 erreur et 16 avertissements**, `Bundle/$validate` avec **0 erreur et 32 avertissements** ; le contrôle de dépôt de la maquette autoriserait ce Bundle. Aucun dépôt n'a été effectué par ce test.
+
+Après ces modifications, redémarrer `worker/serveur_audio.py`, actualiser la maquette et **réimporter l'audio**. L'ancien fichier `(16)` ne change pas. Le nouveau parcours complet dans le navigateur, la correction médicale de la durée F, le dépôt et la récupération du Bundle restent à effectuer. Le contrôle attendu est : deux `MedicationRequest`, D à cinq jours, F à la durée décidée lors de la relecture, et `AllergyIntolerance.verificationStatus = unconfirmed`. La date du séjour et l'identité restent des données fictives préremplies dans cette maquette ; les vérifier avant toute lettre de recette. Ce contrôle correspond à la relecture et à la validation décrites dans le [document technique, §5 et §9](03_document_technique_v6.pdf).
 
 ### Dépannage du préremplissage
 

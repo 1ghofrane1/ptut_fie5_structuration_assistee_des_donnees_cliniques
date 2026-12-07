@@ -19,7 +19,10 @@ def transcrire():
         return jsonify(erreur="Aucun fichier audio reçu."), 400
 
     try:
-        segments, _ = modele.transcribe(audio.stream, language="fr")
+        segments, _ = modele.transcribe(
+            audio.stream, language="fr",
+            initial_prompt="Vocabulaire de sénologie : tumorectomie, anatomopathologie, pansement, cicatrice, consultation.",
+        )
         texte = " ".join(segment.text.strip() for segment in segments)
     except Exception:
         app.logger.exception("Échec de la transcription")

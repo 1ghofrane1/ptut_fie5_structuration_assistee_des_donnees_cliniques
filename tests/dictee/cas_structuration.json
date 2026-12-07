@@ -1,0 +1,72 @@
+[
+  {
+    "nom": "complet",
+    "texte": "Le motif était une lésion du sein gauche. Une tumorectomie gauche a été réalisée. Les suites opératoires ont été simples. La patiente signale une possible allergie au produit C, à confirmer. Elle prend habituellement le produit D chaque matin. Aucun événement indésirable. Aucun portage BMR ou BHRe. Aucun produit sanguin administré. Aucun dispositif implantable posé. Une infirmière refera le pansement dans deux jours. Consultation de sénologie dans une semaine. En cas de fièvre, joindre le service. À la sortie, produit A pendant sept jours. Produit B pendant six jours.",
+    "champs": ["Motif", "Actes et examens", "Traitement habituel", "Événement indésirable", "Portage BMR ou BHRe", "Produits sanguins", "Dispositif implantable", "Planification des soins", "Surveillance et contacts"],
+    "synthese": true,
+    "allergies": 1,
+    "prescriptions": [["produit A", 7], ["Produit B", 6]],
+    "a_relire": 0
+  },
+  {
+    "nom": "duree_absente",
+    "texte": "Les suites opératoires ont été simples. À la sortie, produit A pendant cinq jours. Produit B.",
+    "champs": [], "synthese": true, "allergies": 0,
+    "prescriptions": [["produit A", 5], ["Produit B", null]], "a_relire": 0
+  },
+  {
+    "nom": "prescription_libre",
+    "texte": "À la sortie, paracétamol 1 g par voie orale trois fois par jour pendant cinq jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["paracétamol", 5]], "a_relire": 0
+  },
+  {
+    "nom": "allergie_probable",
+    "texte": "La patiente rapporte une allergie probable à la pénicilline. Une biopsie du sein a été réalisée.",
+    "champs": ["Actes et examens"], "synthese": false, "allergies": 1,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "allergie_niee",
+    "texte": "Aucune allergie connue. Aucun événement indésirable pendant le séjour.",
+    "champs": ["Événement indésirable"], "synthese": false, "allergies": 1,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "traitement_habituel",
+    "texte": "Elle prend habituellement du lévothyrox chaque matin. Aucun traitement prescrit à la sortie.",
+    "champs": ["Traitement habituel"], "synthese": false, "allergies": 0,
+    "prescriptions": [], "a_relire": 1
+  },
+  {
+    "nom": "phrase_mixte",
+    "texte": "Une biopsie du sein a été réalisée, les suites sont simples et une infirmière passera demain et la patiente doit appeler si elle a de la fièvre.",
+    "champs": ["Actes et examens", "Planification des soins", "Surveillance et contacts"],
+    "synthese": true, "allergies": 0, "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "ordonnance_libre",
+    "texte": "Je prescris du doliprane 1 g si douleur pendant trois jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["doliprane", 3]], "a_relire": 0
+  },
+  {
+    "nom": "deux_medicaments_ambigus",
+    "texte": "Je prescris paracétamol et ibuprofène pendant cinq jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["paracétamol", null], ["ibuprofène", null]], "a_relire": 1
+  },
+  {
+    "nom": "absence_sans_mention",
+    "texte": "Retour à domicile après une biopsie du sein. Le rendez-vous de contrôle reste à fixer.",
+    "champs": ["Planification des soins"], "synthese": false, "allergies": 0,
+    "prescriptions": [], "a_relire": 1
+  },
+  {
+    "nom": "audio_test_5",
+    "texte": "Madame Martin, hospitalisée pour une tumorectomie du sein gauche, l'intervention s'est déroulée sans difficulté. Ce matin, la cicatrice est propre et la patiente rentre à domicile. Le résultat de l'analyse de la pièce opératoire est encore en attente. A la sortie, je lui prescrit le produit d, le matin pendant cinq jours, et le produit f, le soir. Madame Martin me signale qu'elle aurait déjà présenté une réaction au produit h. Une allergie est possible, cela reste à confirmer. Une infirmière passera demain pour le pansement. Je reverrai Madame Martin en consultation dans une semaine pour contrôler la cicatrice et lui expliquer le résultat de l'analyse.",
+    "champs": ["Actes et examens", "Planification des soins"],
+    "synthese": true, "allergies": 2,
+    "prescriptions": [["produit D", 5], ["produit F", null]], "a_relire": 0
+  }
+]

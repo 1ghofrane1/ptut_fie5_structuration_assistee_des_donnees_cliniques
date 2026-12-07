@@ -1,0 +1,38 @@
+[
+  {
+    "nom": "retrait_et_retour",
+    "texte": "On a enlevé la masse du sein gauche. Elle peut rentrer chez elle, les suites sont tranquilles.",
+    "champs": ["Actes et examens"], "synthese": true, "allergies": 0,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "reaction_indirecte",
+    "texte": "La patiente rapporte une éruption après le produit Z, sans certitude sur le lien.",
+    "champs": [], "synthese": false, "allergies": 1,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "avant_et_apres",
+    "texte": "Avant l'intervention, elle prenait déjà le produit X chaque matin. Au départ, elle devra prendre le produit Y chaque soir durant quatre jours.",
+    "champs": ["Traitement habituel"], "synthese": false, "allergies": 0,
+    "prescriptions": [["produit Y", 4]], "a_relire": 0
+  },
+  {
+    "nom": "analyse_en_attente",
+    "texte": "La biopsie est partie au laboratoire et le résultat n'est toujours pas disponible.",
+    "champs": ["Actes et examens"], "synthese": false, "allergies": 0,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "consigne_reformulee",
+    "texte": "Si elle a de la fièvre ou que la plaie saigne, elle contacte l'unité de sénologie.",
+    "champs": ["Surveillance et contacts"], "synthese": false, "allergies": 0,
+    "prescriptions": [], "a_relire": 0
+  },
+  {
+    "nom": "transfusion_reformulee",
+    "texte": "Aucun culot globulaire n'a été administré pendant ce séjour.",
+    "champs": ["Produits sanguins"], "synthese": false, "allergies": 0,
+    "prescriptions": [], "a_relire": 0
+  }
+]
