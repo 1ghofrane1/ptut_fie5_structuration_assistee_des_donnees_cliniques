@@ -134,8 +134,8 @@ function loadAudio(file){if(file&&!micSession&&canReplace())replaceAudio(file,fi
 function printValue(r){return r.med?medKeys.map((k,j)=>r.value[j]?k+' : '+(j===4&&jours(r.value[j])?jours(r.value[j])+' jour(s)':r.value[j]):'').filter(Boolean).join(' · '):r.value.trim()||'Non renseigné'}
 const clinical=new Set(['Allergies','Traitement habituel','Événement indésirable','Portage BMR ou BHRe','Produits sanguins','Dispositif implantable']);
 const isNeg=s=>/\b(?:aucun\w*|sans|pas de|pas d[’']|absence de|ne .* pas)\b/i.test(s);
-const unsure=s=>/possible|probable|suspect|incertain|doute|éventuel|sans certitude|à confirmer|à vérifier|peut-être|\baurait\b|\bsemblerait\b|\?/i.test(s);
-const passageCliniqueLibre=s=>/\b(?:prescri\w*|prescription|ordonnance|traitement de sortie|produit\s+(?:fictif\s+)?[a-z]\b|allerg\w*|réaction\s+au|à confirmer|résultat\s+de\s+l['’]analyse|pièce opératoire)\b/i.test(s);
+const unsure=s=>/possible|probable|suspect|incertain|doute|éventuel|sans certitude|à confirmer|à vérifier|peut-être|\baurait\b|\bsemblerait\b|\bnon confirm|\bne sait (?:plus )?(?:pas )?si\b|\bne peut pas confirmer\b|\?/i.test(s);
+const passageCliniqueLibre=s=>/\b(?:prescri\w*|prescription|ordonnance|traitement de sortie|produit\s+(?:fictif\s+)?[a-z]\b|allerg\w*|réaction\s+au|à confirmer|résultat\s+de\s+l['’]analyse|pièce opératoire)\b|\b(?:comprim[ée]s?|g[ée]lules?|sachets?|ampoules?|posologie|\d+\s*(?:mg|g|ml))(?=\W|$)/i.test(s);
 const noKnownAllergy=s=>/^\s*(?:aucune allergie(?:s)?(?: connue(?:s)?)?|pas d[’']allergie(?:s)?(?: connue(?:s)?)?|sans allergie(?:s)?(?: connue(?:s)?)?)[.!]?\s*$/i.test(s);
 const nowDay=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 let stay,removed,bundle,tech=false;

@@ -75,6 +75,14 @@ def rubrique_explicite(passage):
 schema_prescriptions = objet({
     "prescriptions": {"type": "array", "items": prescription}
 })
+schema_lien_prescription = objet({
+    "relation": {"type": "string", "enum": ["meme_prescription", "ambigu", "sans_lien"]},
+    "dose": {"type": ["string", "null"]},
+    "rythme": {"type": ["string", "null"]},
+    "voie": {"type": ["string", "null"]},
+    "duree": {"type": ["string", "null"]},
+    "condition": {"type": ["string", "null"]},
+})
 
 
 def demander_qwen(consigne, contenu, format_sortie):
@@ -157,6 +165,11 @@ def confirmer_allergie(citation):
 
 JOURS = "un deux trois quatre cinq six sept huit neuf dix".split()
 DUREE = r"(?P<nombre>[1-9]\d*|" + "|".join(JOURS) + r")\s+jours?"
+DOSE = re.compile(
+    r"\b(?:\d+(?:[,.]\d+)?|un|une|deux|trois|quatre|cinq)\s+"
+    r"(?:comprimés?|gélules?|sachets?|ampoules?|grammes?|milligrammes?|mg|g|ml)\b",
+    re.I,
+)
 RX_DEMO = re.compile(
     r"(?:[àa] la sortie\s*[:,]?\s*)?(?:le\s+)?(?P<produit>produit (?:fictif )?[a-z])"
     r"(?:\s*,?\s*(?P<rythme>le matin|le soir|à midi))?"
@@ -296,6 +309,93 @@ def extraire_prescriptions_libres(passage):
     return retenues, a_relire
 
 
+def completer_prescriptions_contextuelles(transcription, resultat):
+    """Relier un passage voisin à une prescription, avec preuve textuelle et abstention.
+
+    Le premier passage reste la source du produit ; les suivants ne peuvent fournir que
+    ses attributs. Une autre prescription proche ou un lien incertain bloque l'ajout.
+    """
+    passages = passages_dictee(transcription)
+    positions = []
+    curseur = 0
+    for passage in passages:
+        debut = transcription.find(passage, curseur)
+        if debut < 0:
+            return
+        positions.append((debut, debut + len(passage)))
+        curseur = debut + len(passage)
+
+    sources_initiales = {id(rx): rx["source"] for rx in resultat["prescriptions"]}
+    for rx in resultat["prescriptions"]:
+        if all(rx.get(champ) for champ in ("dose", "rythme", "voie", "duree_jours", "condition")):
+            continue
+        indices = [i for i, passage in enumerate(passages)
+                   if passage == sources_initiales[id(rx)]]
+        if len(indices) != 1:
+            continue
+        i = indices[0]
+        voisins = []
+        for j in range(i + 1, min(i + 4, len(passages))):
+            if passages[j] not in resultat["a_relire"]:
+                break
+            voisins.append(j)
+        if not voisins:
+            continue
+        # Une prescription voisine rend une reprise anaphorique trop incertaine.
+        if any(autre is not rx and sources_initiales[id(autre)] in passages[max(0, i - 2):voisins[-1] + 1]
+               for autre in resultat["prescriptions"]):
+            continue
+        debut, fin = positions[i][0], positions[voisins[-1]][1]
+        contexte = transcription[debut:fin]
+        suite = transcription[positions[voisins[0]][0]:fin]
+        reponse = demander_qwen(
+            "Tu vérifies si les phrases APRÈS une prescription décrivent les prises de CE médicament. "
+            "Réponds meme_prescription uniquement si le lien est explicite ou non ambigu. "
+            "Un pronom comme « le », « en » ou « ce traitement » peut désigner le dernier "
+            "médicament prescrit lorsqu'il n'y a qu'un seul candidat. "
+            "S'il y a plusieurs médicaments possibles, réponds ambigu. Sinon réponds sans_lien. "
+            "Pour meme_prescription, copie exactement les extraits qui donnent dose, rythme, "
+            "voie, durée et condition. N'infère rien ; les champs absents valent null. "
+            "La durée doit citer aussi son unité et son éventuelle préposition. "
+            "N'extrais aucun attribut d'un autre médicament ou d'une autre rubrique.",
+            json.dumps({"prescription": rx["source"], "suite": suite}, ensure_ascii=False),
+            schema_lien_prescription,
+        )
+        if not isinstance(reponse, dict) or reponse.get("relation") != "meme_prescription":
+            continue
+        preuves = {}
+        for champ in ("dose", "rythme", "voie", "duree", "condition"):
+            valeur = reponse.get(champ)
+            if isinstance(valeur, str) and valeur.strip() and valeur.strip() in suite:
+                preuves[champ] = valeur.strip()
+        # Le modèle décide du rattachement ; les valeurs explicites se relisent dans
+        # la dictée, même si sa citation JSON omet « pendant » ou la dose.
+        dose = DOSE.search(suite)
+        if dose and "dose" not in preuves:
+            preuves["dose"] = dose.group()
+        rythme = re.search(r"\b(?:chaque matin|chaque soir|le matin|le soir|à midi|"
+                           r"\w+ fois par jour|matin et soir)\b", suite, re.I)
+        if rythme and "rythme" not in preuves:
+            preuves["rythme"] = rythme.group()
+        duree = duree_dictee(suite)
+        if re.search(DUREE, suite, re.I) and duree is None:
+            continue
+        if not preuves and duree is None:
+            continue
+        for champ in ("dose", "rythme", "voie", "condition"):
+            if champ in preuves and not rx.get(champ):
+                rx[champ] = preuves[champ]
+        if duree is not None and rx["duree_jours"] is None:
+            rx["duree_jours"] = duree
+        rx["source"] = contexte
+        autre_rubrique = (re.search(INDICE_ALLERGIE, suite, re.I)
+                          or any(re.search(motif, suite, re.I) for motif in INDICES.values()))
+        if not autre_rubrique:
+            for j in voisins:
+                if passages[j] in resultat["a_relire"]:
+                    resultat["a_relire"].remove(passages[j])
+
+
 def structurer(transcription):
     resultat = {"synthese": None, "allergies": [], "prescriptions": [],
                 "champs": {}, "a_relire": [], "alertes": []}
@@ -385,6 +485,7 @@ def structurer(transcription):
                     resultat["a_relire"].append(citation)
     resultat["a_relire"] = list(dict.fromkeys(resultat["a_relire"]))
     resultat["synthese"] = "\n".join(synthese) or None
+    completer_prescriptions_contextuelles(transcription, resultat)
     return resultat
 
 

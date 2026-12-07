@@ -27,6 +27,10 @@ def verifier(cas, resultat):
     attendues = [(nom.casefold(), jours) for nom, jours in cas["prescriptions"]]
     if prescriptions != attendues:
         erreurs.append(f"prescriptions : {prescriptions}")
+    for rx, details in zip(resultat["prescriptions"], cas.get("details_prescriptions", [])):
+        for champ, attendu in details.items():
+            if rx.get(champ) != attendu:
+                erreurs.append(f"{rx['produit']} : {champ}={rx.get(champ)!r}, attendu {attendu!r}")
     if len(resultat["a_relire"]) != cas["a_relire"]:
         erreurs.append(f"à relire : {len(resultat['a_relire'])}")
     sources = (resultat["allergies"] + resultat["a_relire"]

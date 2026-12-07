@@ -150,6 +150,50 @@ class StructurationTests(unittest.TestCase):
             resultat = structuration.structurer(texte)
         self.assertEqual(resultat["synthese"], texte)
 
+    def test_lien_entre_phrases_avec_preuves(self):
+        texte = "Je prescris le produit A. Un comprimé le soir pendant trois jours."
+        resultat = {"prescriptions": [{"produit": "produit A", "source": "Je prescris le produit A.",
+                                      "dose": None, "rythme": None, "voie": None,
+                                      "duree_jours": None, "condition": None}],
+                    "a_relire": ["Un comprimé le soir pendant trois jours."]}
+        reponse = {"relation": "meme_prescription", "dose": "Un comprimé",
+                   "rythme": "le soir", "voie": None, "duree": "pendant trois jours",
+                   "condition": None}
+        with patch.object(structuration, "demander_qwen", return_value=reponse):
+            structuration.completer_prescriptions_contextuelles(texte, resultat)
+        rx = resultat["prescriptions"][0]
+        self.assertEqual((rx["dose"], rx["rythme"], rx["duree_jours"]),
+                         ("Un comprimé", "le soir", 3))
+        self.assertEqual(rx["source"], texte)
+        self.assertEqual(resultat["a_relire"], [])
+
+    def test_lien_ambigu_reste_a_relire(self):
+        texte = "Je prescris le produit A et le produit B. Deux comprimés le soir pendant trois jours."
+        resultat = {"prescriptions": [
+            {"produit": nom, "source": "Je prescris le produit A et le produit B.",
+             "dose": None, "rythme": None, "voie": None, "duree_jours": None,
+             "condition": None} for nom in ("produit A", "produit B")],
+            "a_relire": ["Deux comprimés le soir pendant trois jours."]}
+        with patch.object(structuration, "demander_qwen", side_effect=AssertionError("Lien ambigu")):
+            structuration.completer_prescriptions_contextuelles(texte, resultat)
+        self.assertTrue(all(rx["duree_jours"] is None for rx in resultat["prescriptions"]))
+        self.assertEqual(resultat["a_relire"], ["Deux comprimés le soir pendant trois jours."])
+
+    def test_preuve_inventee_ne_complete_pas_la_prescription(self):
+        texte = "Je prescris le produit A. Un comprimé le soir."
+        resultat = {"prescriptions": [{"produit": "produit A", "source": "Je prescris le produit A.",
+                                      "dose": None, "rythme": None, "voie": None,
+                                      "duree_jours": None, "condition": None}],
+                    "a_relire": ["Un comprimé le soir."]}
+        reponse = {"relation": "meme_prescription", "dose": "deux comprimés",
+                   "rythme": None, "voie": None, "duree": "pendant cinq jours",
+                   "condition": None}
+        with patch.object(structuration, "demander_qwen", return_value=reponse):
+            structuration.completer_prescriptions_contextuelles(texte, resultat)
+        self.assertIsNone(resultat["prescriptions"][0]["duree_jours"])
+        self.assertEqual(resultat["prescriptions"][0]["dose"], "Un comprimé")
+        self.assertEqual(resultat["a_relire"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

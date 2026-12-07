@@ -1,0 +1,34 @@
+[
+  {
+    "nom": "prise_sur_phrase_suivante",
+    "texte": "Je prescris le produit A. Un comprimé le soir pendant trois jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["produit A", 3]], "a_relire": 0,
+    "details_prescriptions": [{"dose": "Un comprimé", "rythme": "le soir", "source": "Je prescris le produit A. Un comprimé le soir pendant trois jours."}]
+  },
+  {
+    "nom": "reformulation_avec_voie",
+    "texte": "À la sortie, je prescris du paracétamol. Elle en prendra 1 g par voie orale chaque matin durant cinq jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["paracétamol", 5]], "a_relire": 0
+  },
+  {
+    "nom": "deux_produits_lien_incertain",
+    "texte": "Je prescris le produit A et le produit B. Deux comprimés le soir pendant trois jours.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["produit A", null], ["produit B", null]], "a_relire": 1
+  },
+  {
+    "nom": "aucune_duree_dictee",
+    "texte": "Je prescris le produit A. Elle le prendra le soir.",
+    "champs": [], "synthese": false, "allergies": 0,
+    "prescriptions": [["produit A", null]], "a_relire": 0
+  },
+  {
+    "nom": "dictee_martin_complete",
+    "texte": "Madame Martin a été hospitalisée pour une tumorectomie du sein droit. Je l'ai revue ce matin avant sa sortie. La cicatrice est propre et elle peut rentrer chez elle cet après-midi. Le résultat de l'analyse de la pièce opératoire est encore en attente. En reprenant ces antécédents avec elle, la patiente me dit qu'elle a déjà eu des plaques rouges après la prise du produit B. Elle ne sait plus si une allergie avait été confirmée. Pour la sortie, je lui prescrit le produit A. Un comprimé le soir pendant trois jours. L'infirmière passera à domicile demain pour refaire le pansement. Madame Martin a déjà rendez-vous en consultation dans dix jours. Nous ferons le point sur la cicatrice et sur le résultat de l'analyse, à ce moment-là.",
+    "champs": ["Actes et examens", "Planification des soins"], "synthese": true,
+    "allergies": 2, "prescriptions": [["produit A", 3]], "a_relire": 0,
+    "details_prescriptions": [{"dose": "Un comprimé", "rythme": "le soir", "source": "Pour la sortie, je lui prescrit le produit A. Un comprimé le soir pendant trois jours."}]
+  }
+]
