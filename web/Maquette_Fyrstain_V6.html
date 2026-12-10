@@ -296,7 +296,7 @@ const entries=g=>rows.map((r,i)=>({r,i})).filter(x=>g.pick(x.r));
 const activeGroups=()=>groups.filter(g=>entries(g).length||g.id==='rx');
 const groupDone=g=>entries(g).length?entries(g).every(({r})=>r.done):emptyRx;
 let emptyRx=false;
-const ready=()=>!!rows&&activeGroups().every(groupDone);
+const ready=()=>!!rows&&rows.some(r=>r.name==='Synthèse du séjour'&&!r.deleted&&r.value.trim())&&activeGroups().every(groupDone);
 const notify=t=>{$('#announce').textContent=t};
 function formatDate(s){return s?s.split('-').reverse().join('/'):'—'}
 function heading(t,desc=''){return '<div class="section-head"><h1 id="title" tabindex="-1">'+t+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div>'}
@@ -312,7 +312,7 @@ function confirmPatient(){if(issues().length)return;confirmed=true;go(1)}
 function stayForm(){return '<details class="box" id="stayEditor"><summary>Modifier les informations du séjour</summary><div class="inputs">'+Object.entries(stayLabels).map(([k,label])=>'<label>'+safe(label)+'<input type="'+(['start','end','written'].includes(k)?'date':'text')+'" value="'+safe(stay[k])+'" data-stay="'+k+'" onchange="updateStay(this.dataset.stay,this.value)"></label>').join('')+'</div></details>'}
 function updateStay(k,v){const open=$('#stayEditor')?.open,del=$('#delivery')?.open;stay[k]=v;valid=false;bundle=null;if(page===0)confirmed=false;render();if(open)$('#stayEditor').open=true;if(del&&$('#delivery'))$('#delivery').open=true;document.querySelector('[data-stay="'+k+'"]')?.focus()}
 function render(){document.body.dataset.page=page;nav();$('#context').innerHTML=page?'<div class="context"><strong>Camille Martin</strong><span>Née Durand · 18/05/1972</span><span>IPP 0000421 · Centre Démo</span><span>Sortie '+formatDate(stay.end)+'</span></div>':'';$('#view').innerHTML=page===0?identityView():page===1?showDictation():page===2?review():page===3?letter():evaluation()}
-function blockers(r){if(r.deleted)return [];if(r.med)return [!r.value[0].trim()?'Produit':'',!jours(r.value[4])?'Durée':''].filter(Boolean);if(r.name==='Passage libre'&&passageCliniqueLibre(r.value))return ['Classer cette information clinique avant approbation'];if(!clinical.has(r.name)||!r.value.trim())return [];if(!r.meaning)return ['Interprétation'];if((unsure(r.value)&&r.meaning!=='Information incertaine')||(isNeg(r.value)&&!unsure(r.value)&&r.meaning!=='Absence explicite'))return ['Vérifier le texte et l’interprétation'];return []}
+function blockers(r){if(r.name==='Synthèse du séjour'&&!r.value.trim())return ['Synthèse du séjour requise pour le profil HDR'];if(r.deleted)return [];if(r.med)return [!r.value[0].trim()?'Produit':'',!jours(r.value[4])?'Durée':''].filter(Boolean);if(r.name==='Passage libre'&&passageCliniqueLibre(r.value))return ['Classer cette information clinique avant approbation'];if(!clinical.has(r.name)||!r.value.trim())return [];if(!r.meaning)return ['Interprétation'];if((unsure(r.value)&&r.meaning!=='Information incertaine')||(isNeg(r.value)&&!unsure(r.value)&&r.meaning!=='Absence explicite'))return ['Vérifier le texte et l’interprétation'];return []}
 function alerts(g){return entries(g).filter(({r})=>!r.done&&!r.deleted&&(blockers(r).length||r.name==='Allergies'&&r.meaning==='Information incertaine'||r.name==='Passage libre')).length}
 function summary(g){const list=entries(g).map(x=>x.r).filter(r=>!r.deleted);if(!list.length)return g.id==='rx'?'Aucune prescription renseignée.':'Toutes les propositions ont été retirées.';
  if(g.id==='rx')return list.map(r=>(r.value[0]||'Produit non renseigné')+' · '+[r.value[1],r.value[2],r.value[3],r.value[4]||'durée à compléter',r.value[5]].filter(Boolean).join(' · ')).join('\n');
@@ -329,9 +329,9 @@ function source(r){return (r.sourceLarge ? '<p>Vérifier cette proposition dans 
 function editor(g){return entries(g).map(({r,i})=>{if(r.deleted)return '<article>'+safe(r.name)+' · retiré '+btn('Rétablir','delRow('+i+',false)')+'</article>';
  const text=r.med?'<div class="druggrid">'+medKeys.map((k,j)=>(r.med&&![0,4].includes(j)&&!r.initial[j]&&!r.value[j])?'':'<label>'+k+'<input autocomplete="off" aria-invalid="'+((j===0&&!r.value[0].trim()||j===4&&!jours(r.value[4])))+'" value="'+safe(r.value[j])+'" oninput="setVal('+i+','+j+',this.value,this)"></label>').join('')+'</div>':'<label>Contenu proposé<textarea rows="2" oninput="setVal('+i+',null,this.value,this)">'+safe(r.value)+'</textarea></label>';
  const disp=clinical.has(r.name)?'<label>Interprétation<select id="meaning'+i+'" onchange="setMeaning('+i+',this.value)">'+['','Présence confirmée','Absence explicite','Information incertaine'].map(x=>'<option value="'+safe(x)+'" '+(r.meaning===x?'selected':'')+'>'+safe(x||'Non renseignée')+'</option>').join('')+'</select></label>':'';
- return '<article><h3>'+safe(r.med?r.value[0]||'Prescription ajoutée':r.name)+'</h3>'+text+disp+(r.name==='Allergies'?lookup(i,r):'')+source(r)+'<button class="ghost" onclick="delRow('+i+',true)">Retirer de la lettre</button></article>'
+ return '<article><h3>'+safe(r.med?r.value[0]||'Prescription ajoutée':r.name)+'</h3>'+text+(r.name==='Synthèse du séjour'&&!r.value.trim()?'<p class="note">Cette synthèse est requise par le profil HDR. Renseignez uniquement des faits vérifiés pour ce cas fictif.</p>':'')+disp+(r.name==='Allergies'?lookup(i,r):'')+source(r)+(r.name==='Synthèse du séjour'?'':'<button class="ghost" onclick="delRow('+i+',true)">Retirer de la lettre</button>')+'</article>'
  }).join('')+(g.id==='rx'?btn('Ajouter une prescription','addMed()'):'')+'<div class="endbar">'+btn('Valider cette section','approveGroup(\''+g.id+'\')',false,true)+'</div>'}
-function delRow(i,v){const r=rows[i];r.deleted=v;r.done=false;valid=false;bundle=null;render();$('#edit-'+groupFor(r).id).focus({preventScroll:true})}
+function delRow(i,v){const r=rows[i];if(r.name==='Synthèse du séjour')return;r.deleted=v;r.done=false;valid=false;bundle=null;render();$('#edit-'+groupFor(r).id).focus({preventScroll:true})}
 function addMed(){rows.push({rxId:'rx-'+crypto.randomUUID(),name:'Prescription',med:true,added:true,value:medKeys.map(()=>''),initial:medKeys.map(()=>''),done:false,source:''});emptyRx=false;valid=false;bundle=null;opened='rx';render();$('#detail-rx article:last-of-type input')?.focus()}
 function lookup(i,r){return '<label>Rechercher une substance par nom<input id="lookup'+i+'" autocomplete="off" placeholder="Ex. pénicilline" oninput="searchCode('+i+',this.value)"></label><div class="code-results" id="codes'+i+'"></div><small id="chosen'+i+'">'+safe(r.coding?'Substance sélectionnée : '+r.coding.label+'.':'Aucune substance sélectionnée.')+'</small>'}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -481,8 +481,9 @@ async function preparerLignes() {
     return !sectionDefs.some(([nom]) => rubrique === nom.toLowerCase());
   });
   if (libres.length) await proposerPassages(libres.join('\n'));
-  // Une dictée limitée aux prescriptions ouvre directement sa seule carte utile.
+  // Ne garder que les rubriques utiles, puis demander la synthèse obligatoire pour HDR.
   if (!rows.some(r=>!r.med && r.name!=='Passage libre' && r.source)) rows=rows.filter(r=>r.med||r.source);
+  if (!rows.some(r=>r.name==='Synthèse du séjour')) rows.push({name:'Synthèse du séjour',source:'',initial:'',value:'',done:false});
   for (const r of rows) {
     if(r.med) r.rxId='rx-'+crypto.randomUUID();
     r.meaning = r.med||!clinical.has(r.name)||!r.value ? '' : unsure(r.value)?'Information incertaine':isNeg(r.value)?'Absence explicite':'';
