@@ -1,0 +1,26 @@
+{
+  "document": 54,
+  "entree": "9e09be5b30dc338600050f60b664e3d9b32b12c23c1c1b5505afa8d28d90216a",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+  "secondes": 12.47,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:41:04.8477125Z",
+    "response": " ```json\n{\n  \"motif\": \"Changement de prothèse bilatérale\",\n  \"cote\": \"bilatéral\",\n  \"allergies\": null,\n  \"conclusion\": \"Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\n      \"nom\": \"PARACETAMOL\",\n      \"dose\": \"1000 mg\",\n      \"rythme\": \"par voie orale\",\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"contention mammaire\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": \"jusqu'à cicatrisation complète\",\n      \"condition\": null\n    },\n    {\n      \"nom\": \"soins infirmiers post-opératoires\",\n      \"dose\": null,\n      \"rythme\": \"tous les 48h\",\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 12471257700,
+    "load_duration": 8946800,
+    "prompt_eval_count": 1023,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 326658000,
+    "eval_count": 281,
+    "eval_duration": 12062429000
+  }
+}

@@ -1,0 +1,13 @@
+﻿modele;mode;cas;conformes;limite;f1;f1_rx
+qwen2.5:7b;chat;12;10;0;0.6514;0.5556
+qwen2.5:7b;raw;12;10;0;0.6953;0.6434
+qwen2.5:3b;chat;12;7;0;0.3653;0.3151
+qwen2.5:3b;raw;12;8;0;0.3925;0.2556
+fyrstain-partages:0.6b;chat;12;0;12;0.0;0.0
+fyrstain-partages:0.6b;raw;12;0;0;0.0;0.0
+fyrstain-partages:1.7b;chat;12;0;12;0.0;0.0
+fyrstain-partages:1.7b;raw;12;1;1;0.0305;0.0
+fyrstain-partages:4b;chat;12;3;0;0.3515;0.3434
+fyrstain-partages:4b;raw;12;1;0;0.1324;0.1282
+fyrstain-partages:8b;chat;12;0;1;0.0;0.0
+fyrstain-partages:8b;raw;12;0;0;0.0;0.0

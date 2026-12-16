@@ -1,0 +1,406 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:1.7b",
+    "digest": "febf4b8883a890c32bc4801379b84cd4148f9d0f93d057c9b42019f0ad3c20a5",
+    "details": {
+      "parent_model": "partages-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "2.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    },
+    "protocole": "8205d45e804c83b9ea63d4352a31d0a2151d4f5edd2ba7afe76dce49d312a95e"
+  },
+  "cas": [
+    {
+      "id": "reaction",
+      "corrects": 0,
+      "manquants": [
+        [
+          "Allergies",
+          "après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien"
+        ]
+      ],
+      "inattendus": [
+        [
+          "Traitement habituel",
+          "après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {
+          "Traitement habituel": [
+            "Après la prise du produit K, elle décrit des plaques rouges sans certitude sur le lien."
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.949
+    },
+    {
+      "id": "evolution",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": "La douleur a diminué et elle peut rentrer chez elle ce soir.",
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.494
+    },
+    {
+      "id": "suivi",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {
+          "Planification des soins": [
+            "Elle reviendra voir le chirurgien dans quinze jours."
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.658
+    },
+    {
+      "id": "appel",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {
+          "Surveillance et contacts": [
+            "Si la plaie se remet à saigner, elle appelle le service."
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.556
+    },
+    {
+      "id": "absence",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [
+          "Elle n’a jamais eu de réaction aux médicaments."
+        ],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 0,
+      "json_valides": 0,
+      "secondes": 0.002
+    },
+    {
+      "id": "habituel",
+      "corrects": 0,
+      "manquants": [
+        [
+          "Traitement habituel",
+          "avant son admission, elle prenait déjà le produit z le matin"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "produit z"
+        ],
+        [
+          "rythme",
+          "produit z",
+          "matin"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Avant son admission, elle prenait déjà le produit Z le matin.",
+            "produit": "produit Z",
+            "duree_jours": null,
+            "dose": null,
+            "rythme": "matin",
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 3,
+      "json_valides": 3,
+      "secondes": 1.702
+    },
+    {
+      "id": "rx",
+      "corrects": 2,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Je prescris du paracétamol pendant quatre jours.",
+            "produit": "paracétamol",
+            "duree_jours": 4,
+            "dose": null,
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.13
+    },
+    {
+      "id": "deux",
+      "corrects": 3,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Je prescris paracétamol et ibuprofène pendant quatre jours.",
+            "produit": "paracétamol",
+            "duree_jours": null,
+            "dose": null,
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          },
+          {
+            "source": "Je prescris paracétamol et ibuprofène pendant quatre jours.",
+            "produit": "ibuprofène",
+            "duree_jours": null,
+            "dose": null,
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [
+          "Je prescris paracétamol et ibuprofène pendant quatre jours."
+        ],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 2.572
+    },
+    {
+      "id": "lien",
+      "corrects": 1,
+      "manquants": [
+        [
+          "dose",
+          "produit p",
+          "un comprimé"
+        ],
+        [
+          "rythme",
+          "produit p",
+          "chaque soir"
+        ],
+        [
+          "duree_texte",
+          "produit p",
+          "2 semaines"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "un comprimé"
+        ],
+        [
+          "dose",
+          "un comprimé",
+          "un comprimé"
+        ],
+        [
+          "rythme",
+          "un comprimé",
+          "chaque soir"
+        ],
+        [
+          "duree_texte",
+          "un comprimé",
+          "2 semaines"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Je prescris le produit P.",
+            "produit": "produit P",
+            "duree_jours": null,
+            "dose": null,
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          },
+          {
+            "source": "Un comprimé chaque soir pendant deux semaines.",
+            "produit": "un comprimé",
+            "duree_jours": null,
+            "dose": "Un comprimé",
+            "rythme": "chaque soir",
+            "voie": null,
+            "condition": null,
+            "duree_texte": "2 semaines"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 4,
+      "json_valides": 4,
+      "secondes": 2.846
+    },
+    {
+      "id": "duree_absente",
+      "corrects": 1,
+      "manquants": [
+        [
+          "rythme",
+          "produit l",
+          "le soir"
+        ]
+      ],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Je prescris le produit L le soir.",
+            "produit": "produit L",
+            "duree_jours": null,
+            "dose": null,
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.17
+    },
+    {
+      "id": "incertitude",
+      "corrects": 0,
+      "manquants": [
+        [
+          "Allergies",
+          "la patiente rapporte une éruption après le produit v, le lien reste incertain"
+        ]
+      ],
+      "inattendus": [
+        [
+          "À relire",
+          "la patiente rapporte une éruption après le produit v, le lien reste incertain"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [
+          "La patiente rapporte une éruption après le produit V, le lien reste incertain."
+        ],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.541
+    },
+    {
+      "id": "contexte",
+      "corrects": 1,
+      "manquants": [
+        [
+          "Synthèse du séjour",
+          "elle peut rentrer chez elle cet après-midi"
+        ]
+      ],
+      "inattendus": [
+        [
+          "À relire",
+          "elle peut rentrer chez elle cet après-midi"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {
+          "Actes et examens": [
+            "Une exérèse a été réalisée."
+          ]
+        },
+        "a_relire": [
+          "Elle peut rentrer chez elle cet après-midi."
+        ],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.476
+    }
+  ]
+}

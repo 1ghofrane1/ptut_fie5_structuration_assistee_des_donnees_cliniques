@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 165,
+  "entree": "4a69569b499c9a4fab121331566b799ef47926c2fea5d939abacac378895b4f8",
+  "secondes": 3.331,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:20:20.2744869Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\":\"tumorectomie UQI sein gauche et curage axillaire\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Tumorectomie avec curage axillaire, RAD à J3\",\"controle\":null,\"prescriptions\":[{\"nom\":\"PARACETAMOL\",\"dose\":\"1g/6h\",\"rythme\":null,\"duree\":null,\"condition\":\"si < 20cc/j\"},{\"nom\":\"Soins IDE\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":\"tous les 2 jours\"},{\"nom\":\"Retrait du redon\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":\"si < 20cc/j\"},{\"nom\":\"Retrait de la boucle du surjet\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":\"J15 si non tombée\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3329673200,
+    "load_duration": 6409100,
+    "prompt_eval_count": 1309,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 290864000,
+    "eval_count": 210,
+    "eval_duration": 3004942000
+  }
+}

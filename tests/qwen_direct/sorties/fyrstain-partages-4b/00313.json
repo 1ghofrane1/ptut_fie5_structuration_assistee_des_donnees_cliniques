@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:4b",
+    "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 313,
+  "entree": "e4bd3d7b7aaebf3017d706982aadb351bf1df8d1f24f1747ef564e2aedcf07ce",
+  "secondes": 19.477,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:39:48.8009786Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\":\"Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.\",\"controle\":\"11/12/2025\",\"prescriptions\":[{\"nom\":\"PARACÉTAMOL\",\"dose\":\"1 g\",\"rythme\":\"×3/j si douleur\",\"duree\":null,\"condition\":null},{\"nom\":\"AMLODIPINE\",\"dose\":\"5 mg\",\"rythme\":null,\"duree\":\"j\",\"condition\":null},{\"nom\":\"PERINDOPRIL\",\"dose\":\"4 mg\",\"rythme\":null,\"duree\":\"j\",\"condition\":null},{\"nom\":\"Collyre oculaire habituel\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null},{\"nom\":\"Soins de pansement par IDE à domicile\",\"dose\":null,\"rythme\":null,\"duree\":\"toutes les 48h jusqu'à cicatrisation complète\",\"condition\":null},{\"nom\":\"Mobilisation douce de l'épaule gauche\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 19476108400,
+    "load_duration": 11385100,
+    "prompt_eval_count": 1996,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 1027102000,
+    "eval_count": 341,
+    "eval_duration": 18307216000
+  }
+}

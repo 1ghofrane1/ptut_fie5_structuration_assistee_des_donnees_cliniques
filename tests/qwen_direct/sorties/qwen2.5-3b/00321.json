@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 321,
+  "entree": "0e6b148377173c31652935530552682bbd67f99f7717902ef4f793d8d117c7c9",
+  "secondes": 5.709,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:20:36.6614279Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\":\"Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée.\",\"controle\":\"15/10/2025\",\"prescriptions\":[{\"nom\":\"Paracétamol\",\"dose\":\"1 g ×3/j\",\"rythme\":\"si douleur\",\"duree\":null,\"condition\":\"pendant 5 jours si douleur\"},{\"nom\":\"Renutryl\",\"dose\":\"2 flacons/j\",\"rythme\":\"pendant 1 mois\",\"duree\":null,\"condition\":null},{\"nom\":\"Alendronate\",\"dose\":\"70 mg/sem\",\"rythme\":\"pendant 1 mois\",\"duree\":null,\"condition\":null},{\"nom\":\"Vitamine D3\",\"dose\":\"80 000 UI/mois\",\"rythme\":\"pendant 1 mois\",\"duree\":null,\"condition\":null},{\"nom\":\"Tardyferon\",\"dose\":\"50 mg\",\"rythme\":\"1 cp/j\",\"duree\":null,\"condition\":\"pendant 3 mois\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5707208300,
+    "load_duration": 5278200,
+    "prompt_eval_count": 2504,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 769752000,
+    "eval_count": 339,
+    "eval_duration": 4905333000
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 113,
+  "entree": "9ca9cbd593d78f94527edf78c43c79d29b865b45f60e94d08df302d0dc3dc9be",
+  "secondes": 4.362,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:21:15.1835649Z",
+    "message": {
+      "role": "assistant",
+      "content": "To the complete report of the hospitalization, extract the information of the discharge from the surgery. Only answer with a valid JSON object, without comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for absent fields. The values are strings, except for prescriptions which are a list.\nmotif : copy exactly the line of the hospitalization reason after the two-points.\ncote : \"left\", \"right\" or \"bilateral\" only if the side of the intervention is explicitly mentioned in the reason or conclusion. Otherwise null.\nallergies : copy the line dedicated to the allergy, including the word Allergie or Allergies, without the space. If only a common rubric exists between the antecedents and allergies, return null.\nconclusion : copy only the first line of the content of the conclusion, without the title, even if it contains several phrases.\ncontrole : date in the format JJ/MM/AAAA of the postoperative consultation or the surgical control after discharge. Otherwise null.\nprescriptions : only list the named products in the discharge treatment, including nutrition supplements. Exclude classes without a named product, medical and medical devices. Separate the products even if they are on the same line.\nEach product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name alone, the dosage with its unit, the frequency as it is written (including the maximum mentions and abbreviations), the duration with unit without \"pendant\" or the date of the end alone, and the condition starting with \"if\". If the dosage and the number of doses are indicated, keep the dosage in dose and the prescription of the dose in rythme. Do not invent any value and do not calculate the durations.\n<compte rendu>\nHospitalization report of Gynecology\n\nMadame Madeleine Dubillot, 77 years old, is hospitalized in the Gynecology service from 07/09 to 11/09/2025.\n\nHospitalization reason: change of prosthesis of the right breast\n\nMedical history, surgical history, family history, allergies\n\n- Medical: hypertension, hypercholesterolemia, overweight (IMC 28)\n\n- Surgical: PTH right 2022, cataract, appendicectomy in childhood\n\n- Obstetric: G3P2 2 AVB\n\n- Gynecological: invasive carcinoma type non-specific of the right breast, RH+, HER2-, IP 35%, treated by total mastectomy with RMI by retropectorally placed prosthesis + hormonal therapy.\n\n- No allergy\n\nLifestyle: living with her husband, house with two floors, 2 children in the region and present, autonomous in daily life\n\nTreatment at the entrance\n\nAmlodipine, Atorvastatin, Letrozole\n\nHistory of the disease\n\nPatiente of 77 years old with a right breast prosthesis (reconstruction post cancer). Retraction of the right breast. Indication of change of prosthesis + capsulectomy.\n\nEvolution in the service\n\n- No complication per operation (CF CRO)\n\n- Simple postoperative outcomes with ablation of redon on 11/09/2025\n\n- Cicatrice clean, presence of ecchymosis, absence of hematoma or desunion\n\n- Return to home authorized on 11/09/2025\n\nTreatment of discharge\n\nLOVENOX 400"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4349994200,
+    "load_duration": 6332700,
+    "prompt_eval_count": 1140,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 63433000,
+    "eval_count": 768,
+    "eval_duration": 4207102000
+  }
+}

@@ -1,0 +1,7 @@
+﻿modele;json;conforme;exact;tronque;cas;f1;f1_rx;f1_hors_rx;f1_sans_balises;f1_sans_balises_rx;f1_partiel;f1_partiel_rx;mediane_s;rx_ajoutees;durees_ajoutees;conforme_sans_balises;exact_sans_balises;premier_sur_11
+qwen2.5:7b;12;10;0;0;12;0.6953;0.6434;0.7778;0.6953;0.6434;0.7309;0.6711;19.26;4;5;10;0;12
+qwen2.5:3b;12;8;0;0;12;0.3925;0.2556;0.6173;0.3925;0.2556;0.5231;0.3902;3.59;13;1;8;0;0
+fyrstain-partages:0.6b;0;0;0;0;12;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.17;0;0;0;0;0
+fyrstain-partages:1.7b;1;1;0;1;12;0.0305;0.0;0.0702;0.5185;0.4409;0.5185;0.4409;2.33;1;1;11;0;0
+fyrstain-partages:4b;1;1;0;0;12;0.1324;0.1282;0.1379;0.1781;0.1412;0.1781;0.1412;0.91;0;0;2;0;0
+fyrstain-partages:8b;0;0;0;0;12;0.0;0.0;0.0;0.6091;0.4336;0.6091;0.4336;32.95;0;0;12;0;0

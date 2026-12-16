@@ -1,0 +1,26 @@
+{
+  "document": 113,
+  "entree": "9ca9cbd593d78f94527edf78c43c79d29b865b45f60e94d08df302d0dc3dc9be",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+  "secondes": 15.81,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:41:21.7082435Z",
+    "response": " Le compte rendu indique que la patiente a subi un changement de prothèse du sein droit. Les informations de sortie du séjour en sénologie sont les suivantes :\n\n```json\n{\n  \"motif\": \"changement de prothèse du sein droit\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Changement de prothèse du sein droit sans complication\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\n      \"nom\": \"LOVENOX 4000 UI\",\n      \"dose\": \"1 injection par jour\",\n      \"rythme\": \"jusqu'au 15/09/2025 inclus\",\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"DOLIPRANE 1g\",\n      \"dose\": \"1 toutes les 6h\",\n      \"rythme\": \"si douleurs\",\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"ACUPAN 30 mg\",\n      \"dose\": \"1 toutes les 6h\",\n      \"rythme\": \"si douleurs\",\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 15810096300,
+    "load_duration": 7067100,
+    "prompt_eval_count": 1132,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 452334000,
+    "eval_count": 289,
+    "eval_duration": 15345102000
+  }
+}

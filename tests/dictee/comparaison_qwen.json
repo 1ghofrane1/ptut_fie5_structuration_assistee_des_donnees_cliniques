@@ -1,0 +1,137 @@
+[
+  {
+    "id": "reaction",
+    "texte": "Après la prise du produit K, elle décrit des plaques rouges sans certitude sur le lien.",
+    "rubriques": {
+      "Allergies": [
+        "Après la prise du produit K, elle décrit des plaques rouges sans certitude sur le lien."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "evolution",
+    "texte": "La douleur a diminué et elle peut rentrer chez elle ce soir.",
+    "rubriques": {
+      "Synthèse du séjour": [
+        "La douleur a diminué et elle peut rentrer chez elle ce soir."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "suivi",
+    "texte": "Elle reviendra voir le chirurgien dans quinze jours.",
+    "rubriques": {
+      "Planification des soins": [
+        "Elle reviendra voir le chirurgien dans quinze jours."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "appel",
+    "texte": "Si la plaie se remet à saigner, elle appelle le service.",
+    "rubriques": {
+      "Surveillance et contacts": [
+        "Si la plaie se remet à saigner, elle appelle le service."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "absence",
+    "texte": "Elle n’a jamais eu de réaction aux médicaments.",
+    "rubriques": {
+      "Allergies": [
+        "Elle n’a jamais eu de réaction aux médicaments."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "habituel",
+    "texte": "Avant son admission, elle prenait déjà le produit Z le matin.",
+    "rubriques": {
+      "Traitement habituel": [
+        "Avant son admission, elle prenait déjà le produit Z le matin."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "rx",
+    "texte": "Je prescris du paracétamol pendant quatre jours.",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "paracétamol",
+        "duree_jours": 4
+      }
+    ]
+  },
+  {
+    "id": "deux",
+    "texte": "Je prescris paracétamol et ibuprofène pendant quatre jours.",
+    "rubriques": {
+      "À relire": [
+        "Je prescris paracétamol et ibuprofène pendant quatre jours."
+      ]
+    },
+    "prescriptions": [
+      {
+        "produit": "paracétamol"
+      },
+      {
+        "produit": "ibuprofène"
+      }
+    ]
+  },
+  {
+    "id": "lien",
+    "texte": "Je prescris le produit P. Un comprimé chaque soir pendant deux semaines.",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "produit P",
+        "dose": "Un comprimé",
+        "rythme": "chaque soir",
+        "duree_texte": "2 semaines"
+      }
+    ]
+  },
+  {
+    "id": "duree_absente",
+    "texte": "Je prescris le produit L le soir.",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "produit L",
+        "rythme": "le soir"
+      }
+    ]
+  },
+  {
+    "id": "incertitude",
+    "texte": "La patiente rapporte une éruption après le produit V, le lien reste incertain.",
+    "rubriques": {
+      "Allergies": [
+        "La patiente rapporte une éruption après le produit V, le lien reste incertain."
+      ]
+    },
+    "prescriptions": []
+  },
+  {
+    "id": "contexte",
+    "texte": "Une exérèse a été réalisée. Elle peut rentrer chez elle cet après-midi.",
+    "rubriques": {
+      "Actes et examens": [
+        "Une exérèse a été réalisée."
+      ],
+      "Synthèse du séjour": [
+        "Elle peut rentrer chez elle cet après-midi."
+      ]
+    },
+    "prescriptions": []
+  }
+]

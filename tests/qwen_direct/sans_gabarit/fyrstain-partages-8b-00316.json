@@ -1,0 +1,26 @@
+{
+  "document": 316,
+  "entree": "253e4aba3aa3cabdfc4b9555175caa465d57def524c8996502ff67d7caec7a00",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+  "secondes": 28.65,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T14:04:02.4681201Z",
+    "response": " ```json\n{\n  \"motif\": \"Zonectomie quadrant supéro externe sein droit\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\n      \"nom\": \"Antalgiques\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Sécher la cicatrice en tamponnant, fils résorbable\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 28630023100,
+    "load_duration": 13459700,
+    "prompt_eval_count": 1008,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 876701000,
+    "eval_count": 213,
+    "eval_duration": 27560486000
+  }
+}

@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const script=readFileSync('web/Maquette_Fyrstain_V6.html','utf8').split('<script>')[1].split("$('#reset').onclick=")[0];
+const ctx=vm.createContext({crypto,document:{querySelector:()=>({})},location:{protocol:'http:',hostname:'127.0.0.1'}});
+vm.runInContext(script,ctx);
+assert.equal(ctx.conclusionSource('Pas de conclusion.'),'');
+assert.equal(ctx.conclusionSource('Conclusion : A\nConclusion : B'),'');
+assert.equal(ctx.conclusionSource('Conclusion : A\nSignataire : B'),'A');
+process.stdout.write(ctx.conclusionSource(readFileSync(0,'utf8')));

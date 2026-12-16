@@ -1,0 +1,26 @@
+{
+  "document": 103,
+  "entree": "c40aed4b42e6c8dcca17d77328f92c94990f4d722448f5daed3df989a451dd71",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 1.7,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:31:40.8575901Z",
+    "response": " {\"motif\": \"tumorectomie sein gauche\", \"cote\": \"gauche\", \"allergies\": \"PENICILLINE\", \"conclusion\": \"Tumorectomie UQI gauche pour CCIS, RAD à J1\", \"controle\": \"21/11/2025\", \"prescriptions\": [{\"nom\": \"Antalgiques de palier 1\"}, {\"nom\": \"PENICILLINE\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1702681600,
+    "load_duration": 6715800,
+    "prompt_eval_count": 1049,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 214795000,
+    "eval_count": 103,
+    "eval_duration": 1461166000
+  }
+}

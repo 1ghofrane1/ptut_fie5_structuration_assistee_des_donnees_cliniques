@@ -1,0 +1,26 @@
+{
+  "document": 47,
+  "entree": "44c1b145e83f367bdb774b305ccf7132d312da32229f5630bd1b45f37f9519f9",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 22.25,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:26:40.6811428Z",
+    "response": " {\"motif\": \"Mastectomie droite avec curage axillaire\", \"cote\": \"droite\", \"allergies\": \"Allergie à l'ASPARTAME et à la ROVAMYCINE.\", \"conclusion\": \"Mastectomie droite avec curage axillaire pour CCI bifocal du sein droit métastatique au niveau ganglionnaire axillaire\", \"controle\": \"03/05/2023\", \"prescriptions\": [{\"nom\": \"PARACETAMOL\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"Pansements secs\", \"dose\": null, \"rythme\": \"toutes les 48h\", \"duree\": \"jusqu'à cicatrisation complète\", \"condition\": \"par IDE à domicile\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 22245640500,
+    "load_duration": 7547400,
+    "prompt_eval_count": 1249,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1755831000,
+    "eval_count": 201,
+    "eval_duration": 20468604000
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:1.7b",
+    "digest": "febf4b8883a890c32bc4801379b84cd4148f9d0f93d057c9b42019f0ad3c20a5",
+    "details": {
+      "parent_model": "partages-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "2.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    },
+    "protocole": "dbed3f5e099b48eee1efd41b6660f1076af020f45b49c1edb59eb2092f4639a6"
+  },
+  "cas": [
+    {
+      "id": "frequence_condition",
+      "corrects": 4,
+      "manquants": [],
+      "inattendus": [
+        [
+          "voie",
+          "paracétamol",
+          "si besoin"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Paracétamol 1 g trois fois par jour si besoin",
+            "produit": "Paracétamol",
+            "duree_jours": null,
+            "dose": "1 g",
+            "rythme": "trois fois par jour",
+            "voie": "si besoin",
+            "condition": "si besoin"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.249
+    },
+    {
+      "id": "intervalle_duree",
+      "corrects": 4,
+      "manquants": [
+        [
+          "condition",
+          "paracetamol",
+          "si douleurs"
+        ]
+      ],
+      "inattendus": [
+        [
+          "voie",
+          "paracetamol",
+          "toutes les 8 h si douleurs pendant 7 jours"
+        ],
+        [
+          "condition",
+          "paracetamol",
+          "douleurs"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : PARACETAMOL 1g: toutes les 8 h si douleurs pendant 7 jours.",
+            "produit": "PARACETAMOL",
+            "duree_jours": 7,
+            "dose": "1g",
+            "rythme": "toutes les 8 h",
+            "voie": "toutes les 8 h si douleurs pendant 7 jours",
+            "condition": "douleurs"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.081
+    },
+    {
+      "id": "marque_duree",
+      "corrects": 4,
+      "manquants": [],
+      "inattendus": [
+        [
+          "condition",
+          "augmentin",
+          "traitement de sortie : augmentin 1g 3 fois par jour pendant 10 jours au total"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : AUGMENTIN 1g 3 fois par jour pendant 10 jours au total",
+            "produit": "AUGMENTIN",
+            "duree_jours": 10,
+            "dose": "1g",
+            "rythme": "3 fois par jour",
+            "voie": null,
+            "condition": "Traitement de sortie : AUGMENTIN 1g 3 fois par jour pendant 10 jours au total"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.175
+    },
+    {
+      "id": "intervalle_abrege",
+      "corrects": 3,
+      "manquants": [
+        [
+          "rythme",
+          "spasfon",
+          "/8h"
+        ]
+      ],
+      "inattendus": [
+        [
+          "rythme",
+          "spasfon",
+          "8h"
+        ],
+        [
+          "condition",
+          "spasfon",
+          "traitement de sortie : spasfon 160mg /8h pendant 7 jours"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : SPASFON 160mg /8h pendant 7 jours",
+            "produit": "SPASFON",
+            "duree_jours": 7,
+            "dose": "160mg",
+            "rythme": "8h",
+            "voie": null,
+            "condition": "Traitement de sortie : SPASFON 160mg /8h pendant 7 jours"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.234
+    },
+    {
+      "id": "zero_initial",
+      "corrects": 2,
+      "manquants": [
+        [
+          "rythme",
+          "paracétamol",
+          "*3/j"
+        ],
+        [
+          "duree_jours",
+          "paracétamol",
+          "7"
+        ]
+      ],
+      "inattendus": [
+        [
+          "À relire",
+          "traitement de sortie : paracétamol 1000mg *3/j pendant 07 jours"
+        ],
+        [
+          "rythme",
+          "paracétamol",
+          "3/j"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Paracétamol 1000mg *3/j pendant 07 jours",
+            "produit": "Paracétamol",
+            "duree_jours": null,
+            "dose": "1000mg",
+            "rythme": "3/j",
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [
+          "Traitement de sortie : Paracétamol 1000mg *3/j pendant 07 jours"
+        ],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 0.905
+    },
+    {
+      "id": "voie_volume",
+      "corrects": 4,
+      "manquants": [
+        [
+          "rythme",
+          "lovenox",
+          "par jour"
+        ]
+      ],
+      "inattendus": [
+        [
+          "Traitement habituel",
+          "lovenox 0,4 ml - une injection sous-cutanée par jour pendant 15 jours"
+        ],
+        [
+          "rythme",
+          "lovenox",
+          "une injection sous-cutanée par jour"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : LOVENOX 0,4 mL - une injection sous-cutanée par jour pendant 15 jours",
+            "produit": "LOVENOX",
+            "duree_jours": 15,
+            "dose": "0,4 mL",
+            "rythme": "une injection sous-cutanée par jour",
+            "voie": "sous-cutanée",
+            "condition": null
+          }
+        ],
+        "champs": {
+          "Traitement habituel": [
+            "LOVENOX 0,4 mL - une injection sous-cutanée par jour pendant 15 jours"
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.686
+    },
+    {
+      "id": "indication",
+      "corrects": 3,
+      "manquants": [],
+      "inattendus": [
+        [
+          "Traitement habituel",
+          "pantoprazole - préventif 20 mg, matin"
+        ],
+        [
+          "condition",
+          "pantoprazole",
+          "pantoprazole - préventif 20 mg"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Pantoprazole - Préventif 20 mg, Matin",
+            "produit": "Pantoprazole",
+            "duree_jours": null,
+            "dose": "20 mg",
+            "rythme": "Matin",
+            "voie": null,
+            "condition": "Pantoprazole - Préventif 20 mg"
+          }
+        ],
+        "champs": {
+          "Traitement habituel": [
+            "Pantoprazole - Préventif 20 mg, Matin"
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 2.132
+    },
+    {
+      "id": "dci_marque",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "atorvastatine"
+        ],
+        [
+          "dose",
+          "atorvastatine",
+          "20 mg"
+        ],
+        [
+          "rythme",
+          "atorvastatine",
+          "soir"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "atorvastatine [tahor®]"
+        ],
+        [
+          "dose",
+          "atorvastatine [tahor®]",
+          "20 mg"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Atorvastatine [TAHOR®] 20 mg, Soir",
+            "produit": "Atorvastatine [TAHOR®]",
+            "duree_jours": null,
+            "dose": "20 mg",
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.634
+    },
+    {
+      "id": "condition_seule",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "paracétamol"
+        ],
+        [
+          "dose",
+          "paracétamol",
+          "1000 mg"
+        ],
+        [
+          "condition",
+          "paracétamol",
+          "si besoin"
+        ]
+      ],
+      "inattendus": [
+        [
+          "Traitement habituel",
+          "paracétamol [doliprane®] 1000 mg, si besoin"
+        ],
+        [
+          "produit",
+          "doliprane®"
+        ],
+        [
+          "dose",
+          "doliprane®",
+          "1000 mg"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Paracétamol [DOLIPRANE®] 1000 mg, si besoin",
+            "produit": "DOLIPRANE®",
+            "duree_jours": null,
+            "dose": "1000 mg",
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {
+          "Traitement habituel": [
+            "Paracétamol [DOLIPRANE®] 1000 mg, si besoin"
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.523
+    },
+    {
+      "id": "decimale",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "apixaban"
+        ],
+        [
+          "dose",
+          "apixaban",
+          "2,5 mg"
+        ],
+        [
+          "rythme",
+          "apixaban",
+          "matin, soir"
+        ]
+      ],
+      "inattendus": [
+        [
+          "Traitement habituel",
+          "apixaban [eliquis®] 2,5 mg, matin, soir"
+        ],
+        [
+          "produit",
+          "apixaban [eliquis®]"
+        ],
+        [
+          "dose",
+          "apixaban [eliquis®]",
+          "2,5 mg"
+        ],
+        [
+          "rythme",
+          "apixaban [eliquis®]",
+          "matin, soir"
+        ],
+        [
+          "condition",
+          "apixaban [eliquis®]",
+          "traitement de sortie : apixaban [eliquis®] 2,5 mg, matin, soir"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Apixaban [ELIQUIS®] 2,5 mg, Matin, Soir",
+            "produit": "Apixaban [ELIQUIS®]",
+            "duree_jours": null,
+            "dose": "2,5 mg",
+            "rythme": "Matin, Soir",
+            "voie": null,
+            "condition": "Traitement de sortie : Apixaban [ELIQUIS®] 2,5 mg, Matin, Soir"
+          }
+        ],
+        "champs": {
+          "Traitement habituel": [
+            "Apixaban [ELIQUIS®] 2,5 mg, Matin, Soir"
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.881
+    },
+    {
+      "id": "entree",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {
+          "Traitement habituel": [
+            "Traitement à l'entrée : BISOPROLOL 2,5 mg soir"
+          ]
+        },
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 0.646
+    },
+    {
+      "id": "suspension",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [
+          "Traitement à l'entrée : RAMIPRIL 5 mg matin (suspendu compte tenu d'hypotensions orthostatiques à répétition)"
+        ],
+        "alertes": []
+      },
+      "appels": 0,
+      "json_valides": 0,
+      "secondes": 0.0
+    }
+  ]
+}

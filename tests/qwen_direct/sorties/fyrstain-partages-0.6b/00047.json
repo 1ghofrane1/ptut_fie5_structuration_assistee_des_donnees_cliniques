@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 47,
+  "entree": "44c1b145e83f367bdb774b305ccf7132d312da32229f5630bd1b45f37f9519f9",
+  "secondes": 4.584,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:20:50.6171467Z",
+    "message": {
+      "role": "assistant",
+      "content": "To the complete report of the hospitalization, extract the information of the discharge from the surgery. Only answer by a valid JSON object, without comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for a missing field. The values are strings, except for prescriptions which are a list.\nmotif : copy exactly the line of the hospitalization reason after the two-points.\ncote : \"left\", \"right\" or \"bilateral\" only if the side of the intervention is explicitly mentioned in the reason or conclusion. Otherwise null.\nallergies : copy the line dedicated to the allergy, including the word Allergie or Allergies, without a space. If only a common rubric exists between the antecedents and allergies, return null.\nconclusion : copy only the first line of the content of the conclusion, without the title, even if it contains several phrases.\ncontrole : date in the format JJ/MM/AAAA of the postoperative consultation or the surgical control after discharge. Otherwise null.\nprescriptions : only list the named products in the discharge treatment, including nutrition supplements. Do not include the treatment of the entry, except if they are named in the same line. Exclude classes without a named product, medical and medical devices. Separate the products even if they are on the same line.\nEach product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name only, the dosage with its unit, the frequency as it is written (including the maximum and abbreviations), the duration with unit without \"pendant\" or the date of the end alone, and the condition starting with \"if\". If the dosage and the number of doses are indicated, keep the dosage in dose and the prescription of the dose in rythme. Do not invent any value and do not calculate the durations.\n<compte rendu>\nHospitalization report of Gynecology\n\nMadame Daphne Djedje, 76 years old, is hospitalized in the Gynecology service on 14/03/2023 to 17/03/2023\n\nHospitalization reason: Mastectomy right with axillary lymph node dissection\n\nMedical history, surgical history, family history, allergies\n\nFamily history:\n\n- Cancer of the breast in her mother at 70 years old.\n\n- Cancer of the uterus in her mother also, left or right? Dead.\n\nPersonal history:\n\n- Medical history: 1 m 70, 120 kg. Active smoking 20 cigarettes per day, but has recently reduced. Hypercholesterolemia. Past lumbalgie.\n\n- Surgical history: Appendectomy. Canal carpien.\n\n- Gynecological and obstetrical history: 4 children, 3 cesarean sections and 1 AVB. Patiente ménopausée at 48 years old.\n\nAllergy to aspartame and rovamycine.\n\nTreatment at the time of admission\n\nNo medical treatment in progress.\n\nLiving situation:\n\nPatiente de 76 years old. Living in Lille with her husband.\n\nPatiente ancienne femme de ménage de profession\n\nHistory of the disease:\n\nPatiente de 76 years old, obesity morbid, 1 m 70 / 120 kg, presenting a right breast cancer in the supine left quadrant, as a mass of 22 mm larger satellite lesion of 7 mm in the supine left quadrant on echography, but T3"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4576421300,
+    "load_duration": 4648400,
+    "prompt_eval_count": 1257,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 235149000,
+    "eval_count": 768,
+    "eval_duration": 4330356000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "document": 99,
+  "entree": "85ce324216cae89b073f32ed3f94143fc67ace5ae00ef6a3c19b9b7cde5cb39c",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 8.19,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:29:13.701784Z",
+    "response": " {\"motif\":\"reconstruction mammaire différée par prothèse\",\"cote\":null,\"allergies\":null,\"conclusion\":\"RMD par prothèse, RAD J2\",\"controle\":null,\"prescriptions\":[{\"nom\":\"PARACETAMOL\",\"dose\":\"1g\",\"rythme\":\"6h\",\"duree\":null,\"condition\":null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 8191393300,
+    "load_duration": 6279600,
+    "prompt_eval_count": 1131,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1061559000,
+    "eval_count": 80,
+    "eval_duration": 7089981000
+  }
+}

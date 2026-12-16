@@ -1,0 +1,26 @@
+{
+  "document": 313,
+  "entree": "e4bd3d7b7aaebf3017d706982aadb351bf1df8d1f24f1747ef564e2aedcf07ce",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 31.07,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:30:30.0143413Z",
+    "response": " {\"motif\":\"Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.\",\"controle\":\"11/12/2025\",\"prescriptions\":[{\"nom\":\"PARACÉTAMOL\",\"dose\":\"1 g\",\"rythme\":\"×3/j si douleur\",\"duree\":null,\"condition\":\"si douleur\"},{\"nom\":\"AMLODIPINE\",\"dose\":\"5 mg\",\"rythme\":\"j\",\"duree\":null,\"condition\":null},{\"nom\":\"PERINDOPRIL\",\"dose\":\"4 mg\",\"rythme\":\"j\",\"duree\":null,\"condition\":null},{\"nom\":\"Collyre oculaire\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 31072062700,
+    "load_duration": 6661900,
+    "prompt_eval_count": 1988,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1944948000,
+    "eval_count": 259,
+    "eval_duration": 29071842000
+  }
+}

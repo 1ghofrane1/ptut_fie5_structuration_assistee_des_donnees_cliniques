@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 382,
+  "entree": "151487fd0a6e1008ea192810e1aa9f964a3cc370b9e8700bc06977421d7694c1",
+  "secondes": 4.546,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:21:43.2955077Z",
+    "message": {
+      "role": "assistant",
+      "content": "To complete the complete report between the tags, extract the information of the discharge from the senology. Only answer by a valid JSON object, without comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for a missing field. The values are strings, except for prescriptions which are a list.\nmotif : copy exactly the line of the hospitalization reason after the two-points.\ncote : \"left\", \"right\" or \"bilateral\" only if the side of the intervention is explicitly mentioned in the reason or conclusion. Otherwise null.\nallergies : copy the line dedicated to the allergy, including the word Allergie or Allergies, without a space. If only a common rubric exists between antecedents and allergies, return null.\nconclusion : copy only the first line of the content of the conclusion, without the title, even if it contains several phrases.\ncontrole : date in the format JJ/MM/AAAA of the postoperative consultation or the surgical control after discharge. Otherwise null.\nprescriptions : only list the named products in the discharge treatment, including nutrition supplements. Do not repeat the same treatment even if it is mentioned on the same line. Exclude classes without a named product, medical and medical devices. Separate the products even if they are on the same line.\nEach product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name only, the dosage with its unit, the frequency as written (including the maximum mentions and abbreviations), the duration with unit without \"pendant\" or the date of the end alone, and the condition starting with \"if\". If the dosage and the number of doses are indicated, keep the dosage in dose and the prescription of the dose in rythme. Do not invent any value and do not calculate the durations.\n<report>\nReport of hospitalization in Gynecology\n\nMadame Suzanne Khalikova, 62 years old, is hospitalized in the Gynecology service on 12/10/2025 to 16/10/2025.\n\nHospitalization reason: Partial mastectomy with exenteration of the aréola and axillary curative surgery\n\nAntecedents\n\n- Medications: Generalized anxiety disorder\n\n- Surgical: Right annexectomy for torsion of the ovary with a 10cm bénin cyst in 2005\n\n- Allergies: 0\n\n- Family: Hypercholestérolémie in the mother and father\n\nMode of life G3P3, 3 AVB. Lives with her husband in a house with 1 floor.\n\nTreatment at the entrance\n\n- SERESTA 10mg\n\nHistory of the disease\n\nPatient of 62 years old, presenting with a left mammary carcinoma.\n\nRetraction of the mamelonaire in June 2025.\n\nMammography/echographie on 27/06/2025: lesion retro-mamelonnaire gauche de 3-4 cm.\n\nSeveral axillary adenopathies. ACR5.\n\nMicrobiopsy of the left mammary and axillary lesions: invasive carcinoma TNS SBR3 / RH +/ HER2 overexpressed / Ki67 at 45 % / N+\n\nClinically, tumor of 4 cm retro-aréolaire of the junction of the internal quadrants left with retraction of the mamelonaire.\n\nExtension: negative.\n\nPlacement of intra-tumoral clip.\n\n"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4544722000,
+    "load_duration": 5168600,
+    "prompt_eval_count": 1292,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 76980000,
+    "eval_count": 768,
+    "eval_duration": 4337775000
+  }
+}

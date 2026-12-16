@@ -1,0 +1,460 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "details": {
+      "parent_model": "partages-Q4_K_M.gguf",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "751.63M",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 1024,
+      "runner": "llamacpp"
+    },
+    "protocole": "dbed3f5e099b48eee1efd41b6660f1076af020f45b49c1edb59eb2092f4639a6"
+  },
+  "cas": [
+    {
+      "id": "frequence_condition",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "paracétamol"
+        ],
+        [
+          "dose",
+          "paracétamol",
+          "1 g"
+        ],
+        [
+          "rythme",
+          "paracétamol",
+          "trois fois par jour"
+        ],
+        [
+          "condition",
+          "paracétamol",
+          "si besoin"
+        ]
+      ],
+      "inattendus": [],
+      "erreur": "Unterminated string starting at: line 41 column 3 (char 983)",
+      "appels": 1,
+      "json_valides": 0,
+      "secondes": 2.904
+    },
+    {
+      "id": "intervalle_duree",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "paracetamol"
+        ],
+        [
+          "dose",
+          "paracetamol",
+          "1g"
+        ],
+        [
+          "rythme",
+          "paracetamol",
+          "toutes les 8 h"
+        ],
+        [
+          "condition",
+          "paracetamol",
+          "si douleurs"
+        ],
+        [
+          "duree_jours",
+          "paracetamol",
+          "7"
+        ]
+      ],
+      "inattendus": [],
+      "erreur": "Expecting property name enclosed in double quotes: line 36 column 6 (char 1045)",
+      "appels": 1,
+      "json_valides": 0,
+      "secondes": 2.323
+    },
+    {
+      "id": "marque_duree",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "augmentin"
+        ],
+        [
+          "dose",
+          "augmentin",
+          "1g"
+        ],
+        [
+          "rythme",
+          "augmentin",
+          "3 fois par jour"
+        ],
+        [
+          "duree_jours",
+          "augmentin",
+          "10"
+        ]
+      ],
+      "inattendus": [],
+      "erreur": "Unterminated string starting at: line 8 column 13 (char 158)",
+      "appels": 1,
+      "json_valides": 0,
+      "secondes": 2.278
+    },
+    {
+      "id": "intervalle_abrege",
+      "corrects": 3,
+      "manquants": [
+        [
+          "rythme",
+          "spasfon",
+          "/8h"
+        ]
+      ],
+      "inattendus": [
+        [
+          "rythme",
+          "spasfon",
+          "8h"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : SPASFON 160mg /8h pendant 7 jours",
+            "produit": "SPASFON",
+            "duree_jours": 7,
+            "dose": "160mg",
+            "rythme": "8h",
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 1,
+      "json_valides": 1,
+      "secondes": 1.013
+    },
+    {
+      "id": "zero_initial",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "paracétamol"
+        ],
+        [
+          "dose",
+          "paracétamol",
+          "1000mg"
+        ],
+        [
+          "rythme",
+          "paracétamol",
+          "*3/j"
+        ],
+        [
+          "duree_jours",
+          "paracétamol",
+          "7"
+        ]
+      ],
+      "inattendus": [],
+      "erreur": "Unterminated string starting at: line 36 column 3 (char 847)",
+      "appels": 1,
+      "json_valides": 0,
+      "secondes": 2.424
+    },
+    {
+      "id": "voie_volume",
+      "corrects": 5,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : LOVENOX 0,4 mL - une injection sous-cutanée par jour pendant 15 jours",
+            "produit": "LOVENOX",
+            "duree_jours": 15,
+            "dose": "0,4 mL",
+            "rythme": "par jour",
+            "voie": "sous-cutanée",
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.456
+    },
+    {
+      "id": "indication",
+      "corrects": 2,
+      "manquants": [
+        [
+          "rythme",
+          "pantoprazole",
+          "matin"
+        ]
+      ],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Pantoprazole - Préventif 20 mg, Matin",
+            "produit": "Pantoprazole",
+            "duree_jours": null,
+            "dose": "20 mg",
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.732
+    },
+    {
+      "id": "dci_marque",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "atorvastatine"
+        ],
+        [
+          "dose",
+          "atorvastatine",
+          "20 mg"
+        ],
+        [
+          "rythme",
+          "atorvastatine",
+          "soir"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "atorvastatine [tahor®]"
+        ],
+        [
+          "dose",
+          "atorvastatine [tahor®]",
+          "20 mg"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Atorvastatine [TAHOR®] 20 mg, Soir",
+            "produit": "Atorvastatine [TAHOR®]",
+            "duree_jours": null,
+            "dose": "20 mg",
+            "rythme": null,
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.504
+    },
+    {
+      "id": "condition_seule",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "paracétamol"
+        ],
+        [
+          "dose",
+          "paracétamol",
+          "1000 mg"
+        ],
+        [
+          "condition",
+          "paracétamol",
+          "si besoin"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "doliprane®"
+        ],
+        [
+          "dose",
+          "doliprane®",
+          "1000 mg"
+        ],
+        [
+          "condition",
+          "doliprane®",
+          "si besoin"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Paracétamol [DOLIPRANE®] 1000 mg, si besoin",
+            "produit": "DOLIPRANE®",
+            "duree_jours": null,
+            "dose": "1000 mg",
+            "rythme": null,
+            "voie": null,
+            "condition": "si besoin"
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.529
+    },
+    {
+      "id": "decimale",
+      "corrects": 0,
+      "manquants": [
+        [
+          "produit",
+          "apixaban"
+        ],
+        [
+          "dose",
+          "apixaban",
+          "2,5 mg"
+        ],
+        [
+          "rythme",
+          "apixaban",
+          "matin, soir"
+        ]
+      ],
+      "inattendus": [
+        [
+          "produit",
+          "apixaban [eliquis®]"
+        ],
+        [
+          "dose",
+          "apixaban [eliquis®]",
+          "2,5 mg"
+        ],
+        [
+          "rythme",
+          "apixaban [eliquis®]",
+          "matin, soir"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [
+          {
+            "source": "Traitement de sortie : Apixaban [ELIQUIS®] 2,5 mg, Matin, Soir",
+            "produit": "Apixaban [ELIQUIS®]",
+            "duree_jours": null,
+            "dose": "2,5 mg",
+            "rythme": "Matin, Soir",
+            "voie": null,
+            "condition": null
+          }
+        ],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 2,
+      "json_valides": 2,
+      "secondes": 1.592
+    },
+    {
+      "id": "entree",
+      "corrects": 0,
+      "manquants": [
+        [
+          "Traitement habituel",
+          "traitement à l'entrée : bisoprolol 2,5 mg soir"
+        ]
+      ],
+      "inattendus": [
+        [
+          "Allergies",
+          "traitement à l'entrée : bisoprolol 2,5 mg soir"
+        ]
+      ],
+      "sortie": {
+        "synthese": null,
+        "allergies": [
+          "Traitement à l'entrée : BISOPROLOL 2,5 mg soir"
+        ],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [],
+        "alertes": []
+      },
+      "appels": 3,
+      "json_valides": 3,
+      "secondes": 1.165
+    },
+    {
+      "id": "suspension",
+      "corrects": 1,
+      "manquants": [],
+      "inattendus": [],
+      "sortie": {
+        "synthese": null,
+        "allergies": [],
+        "prescriptions": [],
+        "champs": {},
+        "a_relire": [
+          "Traitement à l'entrée : RAMIPRIL 5 mg matin (suspendu compte tenu d'hypotensions orthostatiques à répétition)"
+        ],
+        "alertes": []
+      },
+      "appels": 0,
+      "json_valides": 0,
+      "secondes": 0.0
+    }
+  ]
+}

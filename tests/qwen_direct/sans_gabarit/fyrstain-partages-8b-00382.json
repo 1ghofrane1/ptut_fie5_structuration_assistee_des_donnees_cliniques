@@ -1,0 +1,26 @@
+{
+  "document": 382,
+  "entree": "151487fd0a6e1008ea192810e1aa9f964a3cc370b9e8700bc06977421d7694c1",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+  "secondes": 39.86,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T14:05:49.8770432Z",
+    "response": " ```json\n{\n  \"motif\": \"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire\",\n  \"cote\": \"gauche\",\n  \"allergies\": null,\n  \"conclusion\": \"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.\",\n  \"controle\": \"10/11/2025\",\n  \"prescriptions\": [\n    {\n      \"nom\": \"doliprane\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"ketoprofene\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"acupan\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Soins locaux par IDE\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 39858088400,
+    "load_duration": 7603700,
+    "prompt_eval_count": 1284,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1337528000,
+    "eval_count": 300,
+    "eval_duration": 38300966000
+  }
+}

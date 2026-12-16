@@ -1,0 +1,26 @@
+{
+  "document": 113,
+  "entree": "9ca9cbd593d78f94527edf78c43c79d29b865b45f60e94d08df302d0dc3dc9be",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 4.28,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:27:54.4100959Z",
+    "response": " {\"motif\": \"changement de prothèse du sein droit\", \"cote\": \"droit\", \"allergies\": null, \"conclusion\": \"Changement de prothèse du sein droit sans complication\", \"controle\": null, \"prescriptions\": [{\"nom\": \"LOVENOX\", \"dose\": \"4000 UI\", \"rythme\": \"1 injection par jour\", \"duree\": \"jusqu'au 15/09/2025 inclus\", \"condition\": \"si douleurs\"}, {\"nom\": \"DOLIPRANE\", \"dose\": \"1g\", \"rythme\": \"1 toutes les 6h\", \"duree\": null, \"condition\": \"si douleurs\"}, {\"nom\": \"ACUPAN\", \"dose\": \"30 mg\", \"rythme\": \"1 toutes les 6h\", \"duree\": null, \"condition\": \"si douleurs\"}, {\"nom\": \"Kinésithérapie\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": \"IDE à domicile pour Lovenox tous les jours, et changement de pansement tous les 2 jours jusqu'à la consultation pansement de J10.\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4278911200,
+    "load_duration": 5803700,
+    "prompt_eval_count": 1132,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 238403000,
+    "eval_count": 281,
+    "eval_duration": 4016040000
+  }
+}

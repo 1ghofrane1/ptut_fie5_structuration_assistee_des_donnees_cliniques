@@ -1,0 +1,282 @@
+[
+  {
+    "id": "frequence_condition",
+    "texte": "Traitement de sortie : Paracétamol 1 g trois fois par jour si besoin",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Paracétamol",
+        "dose": "1 g",
+        "rythme": "trois fois par jour",
+        "condition": "si besoin"
+      }
+    ],
+    "parhaf": {
+      "document": "PNEUMOLOGIE-00017_CRH",
+      "ligne": 33,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "PARACETAMOL",
+      "dosage_recherche": "1000 mg",
+      "denominations_compatibles": 12
+    }
+  },
+  {
+    "id": "intervalle_duree",
+    "texte": "Traitement de sortie : PARACETAMOL 1g: toutes les 8 h si douleurs pendant 7 jours.",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "toutes les 8 h",
+        "condition": "si douleurs",
+        "duree_jours": 7
+      }
+    ],
+    "parhaf": {
+      "document": "UROLOGIE-00116_CRH",
+      "ligne": 28,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "PARACETAMOL",
+      "dosage_recherche": "1000 mg",
+      "denominations_compatibles": 12
+    }
+  },
+  {
+    "id": "marque_duree",
+    "texte": "Traitement de sortie : AUGMENTIN 1g 3 fois par jour pendant 10 jours au total",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "AUGMENTIN",
+        "dose": "1g",
+        "rythme": "3 fois par jour",
+        "duree_jours": 10
+      }
+    ],
+    "parhaf": {
+      "document": "OBSTETRIQUE-00066_CRH",
+      "ligne": 73,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "AUGMENTIN",
+      "dosage_recherche": "1 g/125 mg",
+      "denominations_compatibles": 1
+    }
+  },
+  {
+    "id": "intervalle_abrege",
+    "texte": "Traitement de sortie : SPASFON 160mg /8h pendant 7 jours",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "SPASFON",
+        "dose": "160mg",
+        "rythme": "/8h",
+        "duree_jours": 7
+      }
+    ],
+    "parhaf": {
+      "document": "OBSTETRIQUE-00066_CRH",
+      "ligne": 75,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "SPASFON",
+      "dosage_recherche": "160 mg",
+      "denominations_compatibles": 1
+    }
+  },
+  {
+    "id": "zero_initial",
+    "texte": "Traitement de sortie : Paracétamol 1000mg *3/j pendant 07 jours",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Paracétamol",
+        "dose": "1000mg",
+        "rythme": "*3/j",
+        "duree_jours": 7
+      }
+    ],
+    "parhaf": {
+      "document": "CHIR-ORTHO-ET-TRAUMATO-00092_CRH",
+      "ligne": 25,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "PARACETAMOL",
+      "dosage_recherche": "1000 mg",
+      "denominations_compatibles": 12
+    }
+  },
+  {
+    "id": "voie_volume",
+    "texte": "Traitement de sortie : LOVENOX 0,4 mL - une injection sous-cutanée par jour pendant 15 jours",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "LOVENOX",
+        "dose": "0,4 mL",
+        "rythme": "par jour",
+        "voie": "sous-cutanée",
+        "duree_jours": 15
+      }
+    ],
+    "parhaf": {
+      "document": "CHIR-ORTHO-ET-TRAUMATO-00117_CRH",
+      "ligne": 46,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "LOVENOX",
+      "dosage_recherche": "0,4 ml",
+      "denominations_compatibles": 1
+    }
+  },
+  {
+    "id": "indication",
+    "texte": "Traitement de sortie : Pantoprazole - Préventif 20 mg, Matin",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Pantoprazole",
+        "dose": "20 mg",
+        "rythme": "Matin"
+      }
+    ],
+    "parhaf": {
+      "document": "CARDIOLOGIE-00128_CRH",
+      "ligne": 102,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "PANTOPRAZOLE",
+      "dosage_recherche": "20 mg",
+      "denominations_compatibles": 19
+    }
+  },
+  {
+    "id": "dci_marque",
+    "texte": "Traitement de sortie : Atorvastatine [TAHOR®] 20 mg, Soir",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Atorvastatine",
+        "dose": "20 mg",
+        "rythme": "Soir"
+      }
+    ],
+    "parhaf": {
+      "document": "CARDIOLOGIE-00128_CRH",
+      "ligne": 105,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "TAHOR",
+      "dosage_recherche": "20 mg",
+      "denominations_compatibles": 1
+    }
+  },
+  {
+    "id": "condition_seule",
+    "texte": "Traitement de sortie : Paracétamol [DOLIPRANE®] 1000 mg, si besoin",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Paracétamol",
+        "dose": "1000 mg",
+        "condition": "si besoin"
+      }
+    ],
+    "parhaf": {
+      "document": "CARDIOLOGIE-00128_CRH",
+      "ligne": 107,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "DOLIPRANE",
+      "dosage_recherche": "1000 mg",
+      "denominations_compatibles": 5
+    }
+  },
+  {
+    "id": "decimale",
+    "texte": "Traitement de sortie : Apixaban [ELIQUIS®] 2,5 mg, Matin, Soir",
+    "rubriques": {},
+    "prescriptions": [
+      {
+        "produit": "Apixaban",
+        "dose": "2,5 mg",
+        "rythme": "Matin, Soir"
+      }
+    ],
+    "parhaf": {
+      "document": "CARDIOLOGIE-00128_CRH",
+      "ligne": 112,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "ELIQUIS",
+      "dosage_recherche": "2,5 mg",
+      "denominations_compatibles": 1
+    }
+  },
+  {
+    "id": "entree",
+    "texte": "Traitement à l'entrée : BISOPROLOL 2,5 mg soir",
+    "rubriques": {
+      "Traitement habituel": [
+        "Traitement à l'entrée : BISOPROLOL 2,5 mg soir"
+      ]
+    },
+    "prescriptions": [],
+    "parhaf": {
+      "document": "CANCERO-ADULTE-00217_CRH",
+      "ligne": 15,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "BISOPROLOL",
+      "dosage_recherche": "2,5 mg",
+      "denominations_compatibles": 12
+    }
+  },
+  {
+    "id": "suspension",
+    "texte": "Traitement à l'entrée : RAMIPRIL 5 mg matin (suspendu compte tenu d'hypotensions orthostatiques à répétition)",
+    "rubriques": {
+      "À relire": [
+        "Traitement à l'entrée : RAMIPRIL 5 mg matin (suspendu compte tenu d'hypotensions orthostatiques à répétition)"
+      ]
+    },
+    "prescriptions": [],
+    "parhaf": {
+      "document": "CANCERO-ADULTE-00217_CRH",
+      "ligne": 16,
+      "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2"
+    },
+    "bdpm": {
+      "maj": "2026-11-30",
+      "prefixe": "RAMIPRIL",
+      "dosage_recherche": "5 mg",
+      "denominations_compatibles": 12
+    }
+  }
+]

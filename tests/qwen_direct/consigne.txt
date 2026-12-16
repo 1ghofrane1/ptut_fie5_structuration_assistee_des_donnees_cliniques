@@ -1,0 +1,10 @@
+À partir du compte rendu complet entre les balises, extrais les informations de sortie du séjour en sénologie. Réponds uniquement par un objet JSON valide, sans commentaire ni Markdown, avec exactement ces clés :
+{"motif":null,"cote":null,"allergies":null,"conclusion":null,"controle":null,"prescriptions":[]}
+Utilise null pour un champ absent. Les valeurs sont des chaînes de caractères, sauf prescriptions qui est une liste.
+motif : recopie intégralement la ligne du motif d'hospitalisation après les deux-points.
+cote : "gauche", "droite" ou "bilatéral" uniquement si le côté de l'intervention est explicite dans le motif ou la conclusion. Sinon null.
+allergies : recopie la ligne dédiée à l'allergie, y compris le mot Allergie ou Allergies, sans puce. Si seule une rubrique commune aux antécédents et allergies existe, renvoie null.
+conclusion : recopie uniquement la première ligne de contenu de la conclusion, sans le titre, même si elle comporte plusieurs phrases.
+controle : date au format JJ/MM/AAAA de la consultation postopératoire ou du contrôle chirurgical après la sortie. Sinon null.
+prescriptions : liste uniquement les produits nommés dans le traitement de sortie, compléments nutritionnels compris. Ne reprends pas les traitements d'entrée sauf s'ils sont nommément répétés à la sortie. Exclus classes sans produit nommé, soins et dispositifs. Sépare les produits même s'ils figurent sur une même ligne.
+Chaque produit doit avoir exactement les clés {"nom":null,"dose":null,"rythme":null,"duree":null,"condition":null}. Copie le nom seul, le dosage avec son unité, la fréquence telle qu'écrite (y compris les mentions de maximum et les abréviations), la durée avec unité sans "pendant" ou la date de fin seule, et la condition commençant par "si". Si le dosage et le nombre de prises sont indiqués, garde le dosage dans dose et la consigne de prise dans rythme. N'invente aucune valeur et ne calcule pas les durées.

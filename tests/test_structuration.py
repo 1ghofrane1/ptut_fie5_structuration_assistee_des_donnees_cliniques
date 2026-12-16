@@ -10,6 +10,103 @@ import structuration
 
 
 class StructurationTests(unittest.TestCase):
+    def test_revue_avant_sortie_et_suivi_futur(self):
+        revue = "Je l'ai revue ce matin avant sa sortie."
+        suivi = "Nous ferons le point sur la cicatrice et sur le résultat de l'analyse."
+        with patch.object(structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+            resultat = structuration.structurer(revue + " " + suivi)
+        self.assertEqual(resultat["synthese"], revue)
+        self.assertEqual(resultat["champs"], {"Planification des soins": [suivi]})
+
+    def test_sortie_whisper_sans_pendant(self):
+        with patch.object(structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+            for texte in ("produit A, 7 jours, produit B", "Produit A, sept jours, produit B."):
+                lignes = structuration.structurer(texte)["prescriptions"]
+                self.assertEqual([(r["produit"].lower(), r["duree_jours"]) for r in lignes],
+                                 [("produit a", 7), ("produit b", None)])
+
+    def test_prescriptions_dans_l_ordre_de_la_dictee(self):
+        texte = "Je prescris du paracétamol pendant trois jours. Produit B."
+        with patch.object(structuration, "demander_qwen",
+                          return_value={"prescriptions": [{"produit": "paracétamol"}]}):
+            lignes = structuration.structurer(texte)["prescriptions"]
+        self.assertEqual([r["produit"] for r in lignes], ["paracétamol", "Produit B"])
+
+    def test_prescription_niee_ou_arretee(self):
+        for phrase in ("Je ne prescris pas le produit A.",
+                       "Je prescris pas le produit A et le produit B pendant 3 jours.",
+                       "Ne plus prendre le produit A.",
+                       "Aucun traitement prescrit à la sortie.",
+                       "Arrêt du produit A."):
+            with self.subTest(phrase=phrase), patch.object(
+                    structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+                resultat = structuration.structurer(phrase)
+                self.assertEqual(resultat["prescriptions"], [])
+                self.assertEqual(resultat["a_relire"], [phrase])
+
+    def test_negation_non_rattachee_a_la_prise(self):
+        texte = "Produit A pendant trois jours. Pas de prise le soir."
+        with patch.object(structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+            resultat = structuration.structurer(texte)
+        self.assertIsNone(resultat["prescriptions"][0]["rythme"])
+        self.assertEqual(resultat["a_relire"], ["Pas de prise le soir."])
+
+    def test_acte_futur_distingue_de_l_acte_realise(self):
+        fait = "La tumorectomie a été réalisée sans difficulté."
+        futur = "Une biopsie est prévue demain."
+        resultat = structuration.structurer(fait + " " + futur)
+        self.assertEqual(resultat["champs"], {
+            "Actes et examens": [fait], "Planification des soins": [futur]})
+
+    def test_actes_ecartes_et_diagnostics_incertain_a_relire(self):
+        for phrase in ("La mastectomie n'a pas été réalisée.", "Biopsie annulée.",
+                       "Pas de biopsie.", "Suspicion de cancer du sein gauche.",
+                       "La lésion reste à confirmer."):
+            with self.subTest(phrase=phrase), patch.object(
+                    structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+                resultat = structuration.structurer(phrase)
+                self.assertEqual(resultat["champs"], {})
+                self.assertEqual(resultat["a_relire"], [phrase])
+
+    def test_dose_et_produit_ne_sont_pas_des_sous_chaines(self):
+        passage = "Je prescris le produit Alpha 15 mg."
+        verifier = structuration.verifier_prescription
+        self.assertIsNone(verifier({"produit": "produit A"}, passage))
+        for dose in ("5 mg", "", "  "):
+            self.assertIsNone(verifier({"produit": "produit Alpha", "dose": dose}, passage)["dose"])
+        self.assertFalse(structuration.contient_terme("1,5 mg", "5 mg"))
+
+    def test_resultat_prevu_ne_devient_pas_une_biopsie_future(self):
+        phrase = "Le résultat de la biopsie est prévu demain."
+        resultat = structuration.structurer(phrase)
+        self.assertEqual(resultat["a_relire"], [phrase])
+        self.assertFalse(resultat["champs"])
+
+    def test_duree_de_suivi_non_rattachee_au_produit(self):
+        phrase = "Consultation pendant trois jours."
+        resultat = {"prescriptions": [{"source": "Produit B.", "duree_jours": None}],
+                    "a_relire": [phrase]}
+        with patch.object(structuration, "demander_qwen", side_effect=AssertionError("LLM inutile")):
+            structuration.completer_prescriptions_contextuelles("Produit B. " + phrase, resultat)
+        self.assertIsNone(resultat["prescriptions"][0]["duree_jours"])
+        self.assertEqual(resultat["a_relire"], [phrase])
+
+    def test_duree_et_dose_dans_une_phrase(self):
+        for indication, jours, autre in [
+            ("encore trois jours", 3, None), ("deux semaines", None, "2 semaines"),
+            ("un mois", None, "1 mois"), ("3", None, None),
+            ("3 jours puis 2 semaines", None, None),
+        ]:
+            with self.subTest(indication=indication):
+                phrase = f"Produit A pendant {indication}, à raison d'un comprimé matin et soir."
+                sortie = {"prescriptions": [{"produit": "Produit A", "source": phrase}]}
+                with patch.object(structuration, "demander_qwen", return_value=sortie):
+                    lignes, revoir = structuration.extraire_prescriptions_libres(phrase)
+                self.assertEqual(lignes[0]["dose"], "un comprimé")
+                self.assertEqual(lignes[0]["duree_jours"], jours)
+                self.assertEqual(lignes[0].get("duree_texte"), autre)
+                self.assertEqual(revoir, jours is None and autre is None)
+
     def test_classement_llm_conserve_la_phrase_originale(self):
         source = "Présentation pour néoplasie mammaire."
         with patch.object(structuration, "demander_qwen",

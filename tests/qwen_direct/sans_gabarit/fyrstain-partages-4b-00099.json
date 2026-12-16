@@ -1,0 +1,26 @@
+{
+  "document": 99,
+  "entree": "85ce324216cae89b073f32ed3f94143fc67ace5ae00ef6a3c19b9b7cde5cb39c",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+  "secondes": 0.58,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:41:05.4306309Z",
+    "response": "",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 579750500,
+    "load_duration": 7546200,
+    "prompt_eval_count": 1131,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 498163000,
+    "eval_count": 1,
+    "eval_duration": 1000
+  }
+}

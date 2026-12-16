@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:8b",
+    "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 316,
+  "entree": "253e4aba3aa3cabdfc4b9555175caa465d57def524c8996502ff67d7caec7a00",
+  "secondes": 25.541,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T13:56:09.0365129Z",
+    "message": {
+      "role": "assistant",
+      "content": "```json\n{\n  \"motif\": \"Zonectomie quadrant supéro externe sein droit\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\n      \"nom\": \"Antalgiques\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Sécher la cicatrice en tamponnant, fils résorbable\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 25515094400,
+    "load_duration": 7204200,
+    "prompt_eval_count": 1016,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 827905000,
+    "eval_count": 213,
+    "eval_duration": 24541928000
+  }
+}

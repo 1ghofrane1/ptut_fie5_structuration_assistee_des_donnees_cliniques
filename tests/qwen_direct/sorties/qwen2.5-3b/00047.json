@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 47,
+  "entree": "44c1b145e83f367bdb774b305ccf7132d312da32229f5630bd1b45f37f9519f9",
+  "secondes": 2.466,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:20:04.6235128Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\":\"Mastectomie droite avec curage axillaire\",\"cote\":\"droite\",\"allergies\":\"Allergie à l'ASPARTAME et à la ROVAMYCINE.\",\"conclusion\":\"Mastectomie droite avec curage axillaire pour CCI bifocal du sein droit métastatique au niveau ganglionnaire axillaire\",\"controle\":\"03/05/2023\",\"prescriptions\":[{\"nom\":\"PARACETAMOL\"},{\"nom\":\"Pansements secs\"},{\"nom\":\"IDE à domicile\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2464358600,
+    "load_duration": 8614800,
+    "prompt_eval_count": 1278,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 646856000,
+    "eval_count": 123,
+    "eval_duration": 1794507000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "document": 113,
+  "entree": "9ca9cbd593d78f94527edf78c43c79d29b865b45f60e94d08df302d0dc3dc9be",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 18.22,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:26:58.9029292Z",
+    "response": " {\"motif\":\"changement de prothèse du sein droit\",\"cote\":null,\"allergies\":null,\"conclusion\":\"Changement de prothèse du sein droit sans complication\",\"controle\":\"14/10/2025\",\"prescriptions\":[{\"nom\":\"LOVENOX\",\"dose\":\"4000 UI\",\"rythme\":\"1 injection par jour\",\"duree\":\"15/09/2025\",\"condition\":\"si\"}, {\"nom\":\"DOLIPRANE\",\"dose\":\"1g\",\"rythme\":\"1 toutes les 6h\",\"duree\":null,\"condition\":\"si douleurs\"}, {\"nom\":\"ACUPAN\",\"dose\":\"30 mg\",\"rythme\":\"1 toutes les 6h\",\"duree\":null,\"condition\":\"si douleurs\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 18219162400,
+    "load_duration": 7175300,
+    "prompt_eval_count": 1132,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1019134000,
+    "eval_count": 175,
+    "eval_duration": 17154500000
+  }
+}

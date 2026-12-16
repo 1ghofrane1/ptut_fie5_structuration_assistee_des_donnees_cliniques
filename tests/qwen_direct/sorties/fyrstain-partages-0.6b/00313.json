@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 313,
+  "entree": "e4bd3d7b7aaebf3017d706982aadb351bf1df8d1f24f1747ef564e2aedcf07ce",
+  "secondes": 4.881,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:21:29.2560605Z",
+    "message": {
+      "role": "assistant",
+      "content": "To summarize the patient's medical history, including any allergies, and the treatment plan, and then extract the information about the discharge summary from the hospital discharge report. Only answer with a valid JSON object, without any comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for absent fields. The values are strings, except for prescriptions which are a list of named products. Exclude any products that are not named, and any treatments that are repeated. Separate the products even if they are on the same line. Each product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name, dosage with its unit, the frequency as it is written (including the maximums and abbreviations), the duration with its unit without \"pendant\" or the date of the end, and the condition starting with \"si\". If the dosage and the number of doses are indicated, keep the dosage in dose and the dosage in rythme. Do not invent any values and do not calculate the durations.\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n<summary>\nHospital discharge summary of Gynecology\n</summary>\n"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4879508100,
+    "load_duration": 5165900,
+    "prompt_eval_count": 1996,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 153220000,
+    "eval_count": 768,
+    "eval_duration": 4624243000
+  }
+}

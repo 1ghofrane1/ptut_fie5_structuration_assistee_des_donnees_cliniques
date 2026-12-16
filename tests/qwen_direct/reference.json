@@ -1,0 +1,262 @@
+{
+  "47": {
+    "motif": "Mastectomie droite avec curage axillaire",
+    "cote": "droite",
+    "allergies": "Allergie à l'ASPARTAME et à la ROVAMYCINE.",
+    "conclusion": "Mastectomie droite avec curage axillaire pour CCI bifocal du sein droit métastatique au niveau ganglionnaire axillaire",
+    "controle": "03/05/2023",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "54": {
+    "motif": "Changement de prothèse bilatérale",
+    "cote": "bilatéral",
+    "allergies": null,
+    "conclusion": "Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.",
+    "controle": "16/09/2020",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "99": {
+    "motif": "reconstruction mammaire différée par prothèse",
+    "cote": null,
+    "allergies": "Aucune allergie connue",
+    "conclusion": "RMD par prothèse, RAD J2",
+    "controle": null,
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "/6h",
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "103": {
+    "motif": "tumorectomie sein gauche",
+    "cote": "gauche",
+    "allergies": "Allergies : PENICILLINE",
+    "conclusion": "Tumorectomie UQI gauche pour CCIS, RAD à J1",
+    "controle": "21/11/2025",
+    "prescriptions": []
+  },
+  "113": {
+    "motif": "changement de prothèse du sein droit",
+    "cote": "droite",
+    "allergies": "Pas d'allergie",
+    "conclusion": "Changement de prothèse du sein droit sans complication",
+    "controle": "14/10/2025",
+    "prescriptions": [
+      {
+        "nom": "LOVENOX",
+        "dose": "4000 UI",
+        "rythme": "1 injection par jour",
+        "duree": "15/09/2025",
+        "condition": null
+      },
+      {
+        "nom": "DOLIPRANE",
+        "dose": "1g",
+        "rythme": "1 toutes les 6h",
+        "duree": null,
+        "condition": "si douleurs"
+      },
+      {
+        "nom": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "1 toutes les 6h",
+        "duree": null,
+        "condition": "si douleurs"
+      }
+    ]
+  },
+  "165": {
+    "motif": "tumorectomie UQI sein gauche et curage axillaire",
+    "cote": "gauche",
+    "allergies": "Aucune allergie connue",
+    "conclusion": "Tumorectomie avec curage axillaire, RAD à J3",
+    "controle": null,
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "/6h",
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "183": {
+    "motif": "Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire",
+    "cote": "droite",
+    "allergies": "Allergies : Aucun antécédent allergique connu.",
+    "conclusion": "Carcinome canalaire infiltrant du QSE du sein droit T2N1 traité par mastectomie totale et curage axillaire.",
+    "controle": "03/03/2026",
+    "prescriptions": [
+      {
+        "nom": "Paracétamol",
+        "dose": "1 g",
+        "rythme": "× 3/j",
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "Tramadol",
+        "dose": "50 mg",
+        "rythme": "maximum 3/j",
+        "duree": null,
+        "condition": "si douleurs intenses"
+      }
+    ]
+  },
+  "313": {
+    "motif": "Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.",
+    "cote": "gauche",
+    "allergies": "Allergies : Pas d'allergie connue.",
+    "conclusion": "Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.",
+    "controle": "11/12/2025",
+    "prescriptions": [
+      {
+        "nom": "PARACÉTAMOL",
+        "dose": "1 g",
+        "rythme": "×3/j",
+        "duree": null,
+        "condition": "si douleur"
+      },
+      {
+        "nom": "AMLODIPINE",
+        "dose": "5 mg",
+        "rythme": "/j",
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "PERINDOPRIL",
+        "dose": "4 mg",
+        "rythme": "/j",
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "316": {
+    "motif": "Zonectomie quadrant supéro externe sein droit",
+    "cote": "droite",
+    "allergies": "Allergies: non connue",
+    "conclusion": "Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2",
+    "controle": null,
+    "prescriptions": []
+  },
+  "321": {
+    "motif": "Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.",
+    "cote": "gauche",
+    "allergies": "Allergie : Pas d'allergie médicamenteuse connue.",
+    "conclusion": "Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée.",
+    "controle": "15/10/2025",
+    "prescriptions": [
+      {
+        "nom": "Paracétamol",
+        "dose": "1 g",
+        "rythme": "×3/j",
+        "duree": "5 jours",
+        "condition": "si douleur"
+      },
+      {
+        "nom": "Renutryl",
+        "dose": "2 flacons",
+        "rythme": "/j",
+        "duree": "1 mois",
+        "condition": null
+      },
+      {
+        "nom": "Alendronate",
+        "dose": "70 mg",
+        "rythme": "/sem",
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "Vitamine D3",
+        "dose": "80 000 UI",
+        "rythme": "/mois",
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "Tardyferon",
+        "dose": "50 mg",
+        "rythme": "1 cp/j",
+        "duree": "3 mois",
+        "condition": null
+      }
+    ]
+  },
+  "382": {
+    "motif": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+    "cote": "gauche",
+    "allergies": "Allergies : 0",
+    "conclusion": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.",
+    "controle": "10/11/2025",
+    "prescriptions": [
+      {
+        "nom": "doliprane",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "ketoprofene",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "acupan",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "385": {
+    "motif": "chirurgie programmée",
+    "cote": "droite",
+    "allergies": "Allergies : non connue",
+    "conclusion": "Mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication. Séjour marqué par une crise d'asthme résolutive après administration d'aérosol.",
+    "controle": null,
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "x 4 / jour",
+        "duree": "10 jours",
+        "condition": "si douleur"
+      },
+      {
+        "nom": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "x 3 / jour",
+        "duree": "5 jours",
+        "condition": "si douleurs persistantes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:4b",
+    "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 385,
+  "entree": "baa4b8e6157966ee3158abd1536c4c8a17bc083c37c6beea23e4504695476782",
+  "secondes": 10.277,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:40:40.0143545Z",
+    "message": {
+      "role": "assistant",
+      "content": "```json\n{\n  \"motif\": \"chirurgie programmée\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication. Séjour marqué par une crise d'asthme résolutive après administration d'aérosol.\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\n      \"nom\": \"PARACETAMOL\",\n      \"dose\": \"1g\",\n      \"rythme\": \"x 4 / jour\",\n      \"duree\": \"pendant 10 jours\",\n      \"condition\": null\n    },\n    {\n      \"nom\": \"ACUPAN\",\n      \"dose\": \"30 mg\",\n      \"rythme\": \"x 3 / jour\",\n      \"duree\": \"pendant 5 jours\",\n      \"condition\": null\n    }\n  ]\n}\n```"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 10275563300,
+    "load_duration": 6866400,
+    "prompt_eval_count": 1217,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 532828999,
+    "eval_count": 227,
+    "eval_duration": 9646869000
+  }
+}

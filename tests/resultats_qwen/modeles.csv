@@ -1,0 +1,4 @@
+﻿modele;cas;exacts;appels;json_valides;sans_llm;echecs;precision;rappel;f1;mediane_s
+qwen2.5:7b;11;11;24;24;0;0;1.0;1.0;1.0;5.882
+fyrstain-partages:0.6b;11;2;23;19;0;4;0.556;0.263;0.357;1.923
+fyrstain-partages:1.7b;11;5;23;23;0;0;0.55;0.579;0.564;0.949

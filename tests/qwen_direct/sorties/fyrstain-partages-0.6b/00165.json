@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 165,
+  "entree": "4a69569b499c9a4fab121331566b799ef47926c2fea5d939abacac378895b4f8",
+  "secondes": 4.46,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:21:19.6444746Z",
+    "message": {
+      "role": "assistant",
+      "content": "To summarize the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the summary of the"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4458230600,
+    "load_duration": 5268500,
+    "prompt_eval_count": 1288,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 76214000,
+    "eval_count": 768,
+    "eval_duration": 4304777000
+  }
+}

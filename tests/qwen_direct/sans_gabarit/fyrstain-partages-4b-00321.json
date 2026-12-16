@@ -1,0 +1,26 @@
+{
+  "document": 321,
+  "entree": "0e6b148377173c31652935530552682bbd67f99f7717902ef4f793d8d117c7c9",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "1b1a1a0b6fc78c91ffb38be4ea942757add81b62e4f62918d3825a388be1c293",
+  "secondes": 22.2,
+  "brut": {
+    "model": "fyrstain-partages:4b",
+    "created_at": "2026-12-16T13:41:47.4313644Z",
+    "response": " {\"motif\":\"Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée\",\"controle\":\"15/10/2025\",\"prescriptions\":[{\"nom\":\"Paracétamol\",\"dose\":\"1 g\",\"rythme\":\"×3/j pendant 5 jours si douleur\",\"duree\":null,\"condition\":null},{\"nom\":\"Renutryl\",\"dose\":\"2 flacons/j pendant 1 mois\",\"rythme\":null,\"duree\":null,\"condition\":null},{\"nom\":\"Alendronate\",\"dose\":\"70 mg/sem + Vitamine D3 80 000 UI/mois\",\"rythme\":null,\"duree\":null,\"condition\":null},{\"nom\":\"Tardyferon\",\"dose\":\"50 mg, 1 cp/j pendant 3 mois\",\"rythme\":null,\"duree\":null,\"condition\":null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 22188346900,
+    "load_duration": 12157700,
+    "prompt_eval_count": 2475,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1386132000,
+    "eval_count": 309,
+    "eval_duration": 20770504000
+  }
+}

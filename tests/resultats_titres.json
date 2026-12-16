@@ -1,0 +1,42 @@
+{
+  "revision": "9872530b0ebdfb56cd4b6a461a190b8d801f14c2",
+  "modele": "titres",
+  "cas": {
+    "CANCERO-ADULTE-00157_CRH.json": {
+      "reference": 69,
+      "proposes": 69,
+      "communs": 69,
+      "f1": 1.0,
+      "exact": true
+    },
+    "CANCERO-ADULTE-00179_CRH.json": {
+      "reference": 18,
+      "proposes": 18,
+      "communs": 18,
+      "f1": 1.0,
+      "exact": true
+    },
+    "CANCERO-ADULTE-00257_CRH.json": {
+      "reference": 5,
+      "proposes": 5,
+      "communs": 5,
+      "f1": 1.0,
+      "exact": true
+    },
+    "CANCERO-ADULTE-00387_CRH.json": {
+      "reference": 12,
+      "proposes": 12,
+      "communs": 12,
+      "f1": 1.0,
+      "exact": true
+    },
+    "CANCERO-ADULTE-00432_CRH.json": {
+      "reference": 35,
+      "proposes": 35,
+      "communs": 35,
+      "f1": 1.0,
+      "exact": true
+    }
+  },
+  "f1_moyen": 1.0
+}

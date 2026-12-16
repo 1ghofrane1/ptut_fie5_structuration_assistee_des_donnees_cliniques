@@ -1,0 +1,26 @@
+{
+  "document": 113,
+  "entree": "9ca9cbd593d78f94527edf78c43c79d29b865b45f60e94d08df302d0dc3dc9be",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "febf4b8883a890c32bc4801379b84cd4148f9d0f93d057c9b42019f0ad3c20a5",
+  "secondes": 2.34,
+  "brut": {
+    "model": "fyrstain-partages:1.7b",
+    "created_at": "2026-12-16T13:28:13.6905183Z",
+    "response": " \n```json\n{\n  \"motif\": \"changement de prothèse du sein droit\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Changement de prothèse du sein droit sans complication\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\"nom\": \"LOVENOX\", \"dose\": \"4000 UI\", \"rythme\": \"1 injection par jour\", \"duree\": \"jusqu'au 15/09/2025\", \"condition\": \"si douleurs\"},\n    {\"nom\": \"DOLIPRANE\", \"dose\": \"1g\", \"rythme\": \"1 toutes les 6h\", \"duree\": null, \"condition\": \"si douleurs\"},\n    {\"nom\": \"ACUPAN\", \"dose\": \"30 mg\", \"rythme\": \"1 toutes les 6h\", \"duree\": null, \"condition\": \"si douleurs\"}\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2333951300,
+    "load_duration": 6193300,
+    "prompt_eval_count": 1132,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 134771000,
+    "eval_count": 227,
+    "eval_duration": 2129059000
+  }
+}

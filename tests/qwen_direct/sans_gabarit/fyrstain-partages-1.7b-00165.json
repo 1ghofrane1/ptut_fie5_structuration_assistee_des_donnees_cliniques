@@ -1,0 +1,26 @@
+{
+  "document": 165,
+  "entree": "4a69569b499c9a4fab121331566b799ef47926c2fea5d939abacac378895b4f8",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "febf4b8883a890c32bc4801379b84cd4148f9d0f93d057c9b42019f0ad3c20a5",
+  "secondes": 1.77,
+  "brut": {
+    "model": "fyrstain-partages:1.7b",
+    "created_at": "2026-12-16T13:32:19.8853219Z",
+    "response": " \n```json\n{\n  \"motif\": \"tumorectomie UQI sein gauche et curage axillaire\",\n  \"cote\": \"gauche\",\n  \"allergies\": null,\n  \"conclusion\": \"Tumorectomie avec curage axillaire, RAD à J3\",\n  \"controle\": null,\n  \"prescriptions\": [\n    {\"nom\": \"PARACETAMOL\", \"dose\": \"1g\", \"rythme\": \"6h\", \"duree\": null, \"condition\": null},\n    {\"nom\": \"Soins IDE\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1767831800,
+    "load_duration": 4532000,
+    "prompt_eval_count": 1280,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 163147000,
+    "eval_count": 162,
+    "eval_duration": 1540834000
+  }
+}

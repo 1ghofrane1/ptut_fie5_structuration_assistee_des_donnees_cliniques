@@ -1,0 +1,26 @@
+{
+  "document": 99,
+  "entree": "85ce324216cae89b073f32ed3f94143fc67ace5ae00ef6a3c19b9b7cde5cb39c",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 3.56,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:31:39.1531488Z",
+    "response": " {\"motif\": \"reconstruction mammaire différée par prothèse\", \"cote\": null, \"allergies\": null, \"conclusion\": \"RMD par prothèse, RAD J2\", \"controle\": null, \"prescriptions\": [{\"nom\": \"PARACETAMOL\", \"dose\": \"1g/6h\", \"rythme\": null, \"duree\": null, \"condition\": \"si non tombée\"}, {\"nom\": \"Soins infirmiers\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": \"tous les 2 jours\"}, {\"nom\": \"Retrait de la boucle du surjet\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": \"J15 si non tombée\"}, {\"nom\": \"Retrait du drain de redon\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": \"si < 20cc/j\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3557752900,
+    "load_duration": 5305500,
+    "prompt_eval_count": 1131,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 238852000,
+    "eval_count": 231,
+    "eval_duration": 3298501000
+  }
+}

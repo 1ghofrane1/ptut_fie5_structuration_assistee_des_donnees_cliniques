@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 316,
+  "entree": "253e4aba3aa3cabdfc4b9555175caa465d57def524c8996502ff67d7caec7a00",
+  "secondes": 2.171,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:20:30.951652Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\": \"Zonectomie quadrant supéro externe sein droit\", \"cote\": null, \"allergies\": \"non connue\", \"conclusion\": \"Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2\", \"controle\": null, \"prescriptions\": [{\"nom\": \"Antalgiques\"}, {\"nom\": \"Sécher la cicatrice en tamponnant\"}, {\"nom\": \"Fils résorbable\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2169670100,
+    "load_duration": 5062900,
+    "prompt_eval_count": 1037,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 193377000,
+    "eval_count": 137,
+    "eval_duration": 1942473000
+  }
+}

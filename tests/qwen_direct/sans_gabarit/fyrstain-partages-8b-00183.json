@@ -1,0 +1,26 @@
+{
+  "document": 183,
+  "entree": "c4173517c2960d461a5eda1f5e717d19474be1729abe8b92e1ce133d644f84b8",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+  "secondes": 32.48,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T14:02:17.0698432Z",
+    "response": " ```json\n{\n  \"motif\": \"Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire\",\n  \"cote\": \"droite\",\n  \"allergies\": null,\n  \"conclusion\": \"Carcinome canalaire infiltrant du QSE du sein droit T2N1 traité par mastectomie totale et curage axillaire.\",\n  \"controle\": \"03/03/2026\",\n  \"prescriptions\": [\n    {\n      \"nom\": \"Paracétamol\",\n      \"dose\": \"1 g\",\n      \"rythme\": \"× 3/j\",\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Tramadol\",\n      \"dose\": \"50 mg\",\n      \"rythme\": \"si douleurs intenses, maximum 3/j\",\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 32477287200,
+    "load_duration": 6932000,
+    "prompt_eval_count": 1693,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1893718000,
+    "eval_count": 245,
+    "eval_duration": 30485358000
+  }
+}

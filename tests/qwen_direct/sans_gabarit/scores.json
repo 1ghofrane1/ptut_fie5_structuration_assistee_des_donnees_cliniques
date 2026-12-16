@@ -1,0 +1,5575 @@
+{
+  "qwen2.5:7b": {
+    "resume": {
+      "json": 12,
+      "conforme": 10,
+      "exact": 0,
+      "tronque": 0,
+      "cas": 12,
+      "f1": 0.6953,
+      "f1_rx": 0.6434,
+      "f1_hors_rx": 0.7778,
+      "f1_sans_balises": 0.6953,
+      "f1_sans_balises_rx": 0.6434,
+      "f1_partiel": 0.7309,
+      "f1_partiel_rx": 0.6711,
+      "mediane_s": 19.26,
+      "rx_ajoutees": 4,
+      "durees_ajoutees": 5,
+      "conforme_sans_balises": 10,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 12
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 81,
+        "fn": 42,
+        "fp": 29,
+        "precision": 0.7364,
+        "rappel": 0.6585,
+        "f1": 0.6953
+      },
+      "medicaments": {
+        "vp": 46,
+        "fn": 23,
+        "fp": 28,
+        "precision": 0.6216,
+        "rappel": 0.6667,
+        "f1": 0.6434
+      },
+      "autres": {
+        "vp": 35,
+        "fn": 19,
+        "fp": 1,
+        "precision": 0.9722,
+        "rappel": 0.6481,
+        "f1": 0.7778
+      },
+      "motif": {
+        "vp": 10,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091
+      },
+      "cote": {
+        "vp": 7,
+        "fn": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.6364,
+        "f1": 0.7778
+      },
+      "allergies": {
+        "vp": 1,
+        "fn": 10,
+        "fp": 1,
+        "precision": 0.5,
+        "rappel": 0.0909,
+        "f1": 0.1538
+      },
+      "conclusion": {
+        "vp": 10,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091
+      },
+      "controle": {
+        "vp": 7,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.875,
+        "f1": 0.9333
+      },
+      "nom": {
+        "vp": 20,
+        "fn": 2,
+        "fp": 4,
+        "precision": 0.8333,
+        "rappel": 0.9091,
+        "f1": 0.8696
+      },
+      "dose": {
+        "vp": 14,
+        "fn": 3,
+        "fp": 1,
+        "precision": 0.9333,
+        "rappel": 0.8235,
+        "f1": 0.875
+      },
+      "rythme": {
+        "vp": 5,
+        "fn": 12,
+        "fp": 11,
+        "precision": 0.3125,
+        "rappel": 0.2941,
+        "f1": 0.303
+      },
+      "duree": {
+        "vp": 3,
+        "fn": 3,
+        "fp": 5,
+        "precision": 0.375,
+        "rappel": 0.5,
+        "f1": 0.4286
+      },
+      "condition": {
+        "vp": 4,
+        "fn": 3,
+        "fp": 7,
+        "precision": 0.3636,
+        "rappel": 0.5714,
+        "f1": 0.4444
+      },
+      "sans_balises": {
+        "vp": 81,
+        "fn": 42,
+        "fp": 29,
+        "precision": 0.7364,
+        "rappel": 0.6585,
+        "f1": 0.6953
+      },
+      "sans_balises_rx": {
+        "vp": 46,
+        "fn": 23,
+        "fp": 28,
+        "precision": 0.6216,
+        "rappel": 0.6667,
+        "f1": 0.6434
+      },
+      "partiel": {
+        "vp": 91,
+        "fn": 32,
+        "fp": 35,
+        "precision": 0.7222,
+        "rappel": 0.7398,
+        "f1": 0.7309
+      },
+      "partiel_rx": {
+        "vp": 51,
+        "fn": 18,
+        "fp": 32,
+        "precision": 0.6145,
+        "rappel": 0.7391,
+        "f1": 0.6711
+      },
+      "partiel_noms": {
+        "vp": 22,
+        "fn": 0,
+        "fp": 6,
+        "precision": 0.7857,
+        "rappel": 1.0,
+        "f1": 0.88
+      }
+    },
+    "cas": [
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [],
+        "ajouts": [
+          [
+            "nom",
+            "pansements secs"
+          ],
+          [
+            "rythme",
+            "pansements secs",
+            "toutes les 48h"
+          ],
+          [
+            "duree",
+            "pansements secs",
+            "jusqu'à cicatrisation complète"
+          ],
+          [
+            "condition",
+            "pansements secs",
+            "par ide à domicile"
+          ]
+        ],
+        "document": 47,
+        "secondes": 22.25
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [
+          [
+            "cote",
+            "bilatéral"
+          ]
+        ],
+        "ajouts": [
+          [
+            "dose",
+            "paracetamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "3 à 4 fois par jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "4 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "contention mammaire"
+          ]
+        ],
+        "document": 54,
+        "secondes": 17.44
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [
+          [
+            "rythme",
+            "paracetamol",
+            "6h"
+          ]
+        ],
+        "document": 99,
+        "secondes": 8.19
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : penicilline"
+          ]
+        ],
+        "ajouts": [
+          [
+            "allergies",
+            "penicilline"
+          ],
+          [
+            "nom",
+            "antalgiques de palier 1"
+          ]
+        ],
+        "document": 103,
+        "secondes": 10.31
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "absents": [
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ]
+        ],
+        "ajouts": [
+          [
+            "condition",
+            "lovenox",
+            "si"
+          ]
+        ],
+        "document": 113,
+        "secondes": 18.22
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [
+          [
+            "rythme",
+            "paracetamol",
+            "6h"
+          ]
+        ],
+        "document": 165,
+        "secondes": 12.57
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 22.35
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j si douleur"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "j"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "j"
+          ],
+          [
+            "nom",
+            "collyre oculaire"
+          ]
+        ],
+        "document": 313,
+        "secondes": 31.07
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "ajouts": [],
+        "document": 316,
+        "secondes": 16.35
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ]
+        ],
+        "ajouts": [
+          [
+            "duree",
+            "paracétamol",
+            "5 jours si douleur"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "1 cp/sem"
+          ],
+          [
+            "duree",
+            "alendronate",
+            "30 jours"
+          ],
+          [
+            "condition",
+            "alendronate",
+            "pendant 1 mois"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "1 cp/mois"
+          ],
+          [
+            "duree",
+            "vitamine d3",
+            "30 jours"
+          ],
+          [
+            "condition",
+            "vitamine d3",
+            "pendant 1 mois"
+          ]
+        ],
+        "document": 321,
+        "secondes": 42.59
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : 0"
+          ]
+        ],
+        "ajouts": [],
+        "document": 382,
+        "secondes": 20.3
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour si douleur pendant 10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur pendant 10 jours"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour si douleurs persistantes pendant 5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes pendant 5 jours"
+          ]
+        ],
+        "document": 385,
+        "secondes": 20.68
+      }
+    ]
+  },
+  "qwen2.5:3b": {
+    "resume": {
+      "json": 12,
+      "conforme": 8,
+      "exact": 0,
+      "tronque": 0,
+      "cas": 12,
+      "f1": 0.3925,
+      "f1_rx": 0.2556,
+      "f1_hors_rx": 0.6173,
+      "f1_sans_balises": 0.3925,
+      "f1_sans_balises_rx": 0.2556,
+      "f1_partiel": 0.5231,
+      "f1_partiel_rx": 0.3902,
+      "mediane_s": 3.59,
+      "rx_ajoutees": 13,
+      "durees_ajoutees": 1,
+      "conforme_sans_balises": 8,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 0
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 42,
+        "fn": 81,
+        "fp": 49,
+        "precision": 0.4615,
+        "rappel": 0.3415,
+        "f1": 0.3925
+      },
+      "medicaments": {
+        "vp": 17,
+        "fn": 52,
+        "fp": 47,
+        "precision": 0.2656,
+        "rappel": 0.2464,
+        "f1": 0.2556
+      },
+      "autres": {
+        "vp": 25,
+        "fn": 29,
+        "fp": 2,
+        "precision": 0.9259,
+        "rappel": 0.463,
+        "f1": 0.6173
+      },
+      "motif": {
+        "vp": 8,
+        "fn": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.6667,
+        "f1": 0.8
+      },
+      "cote": {
+        "vp": 6,
+        "fn": 5,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.5455,
+        "f1": 0.7059
+      },
+      "allergies": {
+        "vp": 2,
+        "fn": 9,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.1818,
+        "f1": 0.3077
+      },
+      "conclusion": {
+        "vp": 7,
+        "fn": 5,
+        "fp": 1,
+        "precision": 0.875,
+        "rappel": 0.5833,
+        "f1": 0.7
+      },
+      "controle": {
+        "vp": 2,
+        "fn": 6,
+        "fp": 1,
+        "precision": 0.6667,
+        "rappel": 0.25,
+        "f1": 0.3636
+      },
+      "nom": {
+        "vp": 15,
+        "fn": 7,
+        "fp": 13,
+        "precision": 0.5357,
+        "rappel": 0.6818,
+        "f1": 0.6
+      },
+      "dose": {
+        "vp": 1,
+        "fn": 16,
+        "fp": 14,
+        "precision": 0.0667,
+        "rappel": 0.0588,
+        "f1": 0.0625
+      },
+      "rythme": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 6,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "duree": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "condition": {
+        "vp": 1,
+        "fn": 6,
+        "fp": 13,
+        "precision": 0.0714,
+        "rappel": 0.1429,
+        "f1": 0.0952
+      },
+      "sans_balises": {
+        "vp": 42,
+        "fn": 81,
+        "fp": 49,
+        "precision": 0.4615,
+        "rappel": 0.3415,
+        "f1": 0.3925
+      },
+      "sans_balises_rx": {
+        "vp": 17,
+        "fn": 52,
+        "fp": 47,
+        "precision": 0.2656,
+        "rappel": 0.2464,
+        "f1": 0.2556
+      },
+      "partiel": {
+        "vp": 68,
+        "fn": 55,
+        "fp": 69,
+        "precision": 0.4964,
+        "rappel": 0.5528,
+        "f1": 0.5231
+      },
+      "partiel_rx": {
+        "vp": 32,
+        "fn": 37,
+        "fp": 63,
+        "precision": 0.3368,
+        "rappel": 0.4638,
+        "f1": 0.3902
+      },
+      "partiel_noms": {
+        "vp": 22,
+        "fn": 0,
+        "fp": 16,
+        "precision": 0.5789,
+        "rappel": 1.0,
+        "f1": 0.7333
+      }
+    },
+    "cas": [
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [],
+        "ajouts": [
+          [
+            "dose",
+            "paracetamol",
+            "1 po dosé"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "1 po"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "pansements secs tous les 48h par ide à domicile jusqu'à cicatrisation complète"
+          ],
+          [
+            "condition",
+            "pansements secs tous les 48h par ide à domicile jusqu'à cicatrisation complète",
+            "pendant cicatrisation complète"
+          ]
+        ],
+        "document": 47,
+        "secondes": 3.71
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ]
+        ],
+        "ajouts": [
+          [
+            "conclusion",
+            "suites opératoires simples"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1000 mg"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "1 par jour"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "contention mammaire"
+          ],
+          [
+            "nom",
+            "soins infirmiers post-opératoires"
+          ],
+          [
+            "rythme",
+            "soins infirmiers post-opératoires",
+            "1 par jour"
+          ],
+          [
+            "duree",
+            "soins infirmiers post-opératoires",
+            "pendant cicatrisation complète"
+          ]
+        ],
+        "document": 54,
+        "secondes": 3.23
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [
+          [
+            "dose",
+            "paracetamol",
+            "1g/6h"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si non tombée"
+          ],
+          [
+            "nom",
+            "soins infirmiers"
+          ],
+          [
+            "condition",
+            "soins infirmiers",
+            "tous les 2 jours"
+          ],
+          [
+            "nom",
+            "retrait de la boucle du surjet"
+          ],
+          [
+            "condition",
+            "retrait de la boucle du surjet",
+            "j15 si non tombée"
+          ],
+          [
+            "nom",
+            "retrait du drain de redon"
+          ],
+          [
+            "condition",
+            "retrait du drain de redon",
+            "si < 20cc/j"
+          ]
+        ],
+        "document": 99,
+        "secondes": 3.56
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : penicilline"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "ajouts": [],
+        "document": 103,
+        "secondes": 1.7
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "ajouts": [],
+        "document": 113,
+        "secondes": 4.28
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [
+          [
+            "dose",
+            "paracetamol",
+            "1g/6h"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "retrait du redon quand < 20cc/j"
+          ],
+          [
+            "nom",
+            "soins ide"
+          ],
+          [
+            "rythme",
+            "soins ide",
+            "tous les 2 jours"
+          ]
+        ],
+        "document": 165,
+        "secondes": 2.66
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 3.63
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [
+          [
+            "controle",
+            "23/11/2025"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g x3/j"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg/j"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg/j"
+          ],
+          [
+            "nom",
+            "collyre oculaire habituel"
+          ],
+          [
+            "nom",
+            "soins de pansement par ide à domicile toutes les 48h jusqu'à cicatrisation complète"
+          ],
+          [
+            "nom",
+            "mobilisation douce de l'épaule gauche"
+          ]
+        ],
+        "document": 313,
+        "secondes": 6.29
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "absents": [
+          [
+            "cote",
+            "droite"
+          ]
+        ],
+        "ajouts": [
+          [
+            "nom",
+            "antalgiques"
+          ],
+          [
+            "condition",
+            "antalgiques",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "sécher la cicatrice en tamponnant"
+          ],
+          [
+            "condition",
+            "sécher la cicatrice en tamponnant",
+            "si cicatrice propre"
+          ],
+          [
+            "nom",
+            "fils résorbable"
+          ]
+        ],
+        "document": 316,
+        "secondes": 3.41
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "ajouts": [
+          [
+            "dose",
+            "paracétamol",
+            "1 g x3/j pendant 5 jours si douleur"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons/j pendant 1 mois"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg/sem"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui/mois"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j pendant 3 mois"
+          ]
+        ],
+        "document": 321,
+        "secondes": 6.32
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergies : 0"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ]
+        ],
+        "ajouts": [
+          [
+            "dose",
+            "doliprane",
+            "1 comprimé 8h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si fièvre"
+          ],
+          [
+            "dose",
+            "ketoprofene",
+            "1 comprimé 8h"
+          ],
+          [
+            "condition",
+            "ketoprofene",
+            "si douleurs postopératoires"
+          ],
+          [
+            "dose",
+            "acupan",
+            "1 application 24h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs postopératoires"
+          ]
+        ],
+        "document": 382,
+        "secondes": 3.82
+      },
+      {
+        "json": true,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [],
+        "document": 385,
+        "secondes": 3.19
+      }
+    ]
+  },
+  "fyrstain-partages:0.6b": {
+    "resume": {
+      "json": 0,
+      "conforme": 0,
+      "exact": 0,
+      "tronque": 0,
+      "cas": 12,
+      "f1": 0.0,
+      "f1_rx": 0.0,
+      "f1_hors_rx": 0.0,
+      "f1_sans_balises": 0.0,
+      "f1_sans_balises_rx": 0.0,
+      "f1_partiel": 0.0,
+      "f1_partiel_rx": 0.0,
+      "mediane_s": 0.17,
+      "rx_ajoutees": 0,
+      "durees_ajoutees": 0,
+      "conforme_sans_balises": 0,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 0
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 0,
+        "fn": 123,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "medicaments": {
+        "vp": 0,
+        "fn": 69,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "autres": {
+        "vp": 0,
+        "fn": 54,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "motif": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "cote": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "allergies": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "conclusion": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "controle": {
+        "vp": 0,
+        "fn": 8,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "nom": {
+        "vp": 0,
+        "fn": 22,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "dose": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "rythme": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "duree": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "condition": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "sans_balises": {
+        "vp": 0,
+        "fn": 123,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "sans_balises_rx": {
+        "vp": 0,
+        "fn": 69,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "partiel": {
+        "vp": 0,
+        "fn": 123,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "partiel_rx": {
+        "vp": 0,
+        "fn": 69,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "partiel_noms": {
+        "vp": 0,
+        "fn": 22,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      }
+    },
+    "cas": [
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 47,
+        "secondes": 0.26
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 54,
+        "secondes": 0.27
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 99,
+        "secondes": 0.09
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : penicilline"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "ajouts": [],
+        "document": 103,
+        "secondes": 0.16
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "ajouts": [],
+        "document": 113,
+        "secondes": 0.13
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 165,
+        "secondes": 0.12
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 0.21
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [],
+        "document": 313,
+        "secondes": 0.26
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "ajouts": [],
+        "document": 316,
+        "secondes": 0.17
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "ajouts": [],
+        "document": 321,
+        "secondes": 0.28
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : 0"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "ajouts": [],
+        "document": 382,
+        "secondes": 0.11
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [],
+        "document": 385,
+        "secondes": 0.17
+      }
+    ]
+  },
+  "fyrstain-partages:1.7b": {
+    "resume": {
+      "json": 1,
+      "conforme": 1,
+      "exact": 0,
+      "tronque": 1,
+      "cas": 12,
+      "f1": 0.0305,
+      "f1_rx": 0.0,
+      "f1_hors_rx": 0.0702,
+      "f1_sans_balises": 0.5185,
+      "f1_sans_balises_rx": 0.4409,
+      "f1_partiel": 0.5185,
+      "f1_partiel_rx": 0.4409,
+      "mediane_s": 2.33,
+      "rx_ajoutees": 1,
+      "durees_ajoutees": 1,
+      "conforme_sans_balises": 11,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 0
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 2,
+        "fn": 121,
+        "fp": 6,
+        "precision": 0.25,
+        "rappel": 0.0163,
+        "f1": 0.0305
+      },
+      "medicaments": {
+        "vp": 0,
+        "fn": 69,
+        "fp": 5,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "autres": {
+        "vp": 2,
+        "fn": 52,
+        "fp": 1,
+        "precision": 0.6667,
+        "rappel": 0.037,
+        "f1": 0.0702
+      },
+      "motif": {
+        "vp": 1,
+        "fn": 11,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0833,
+        "f1": 0.1538
+      },
+      "cote": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "allergies": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "conclusion": {
+        "vp": 1,
+        "fn": 11,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0833,
+        "f1": 0.1538
+      },
+      "controle": {
+        "vp": 0,
+        "fn": 8,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "nom": {
+        "vp": 0,
+        "fn": 22,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "dose": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "rythme": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "duree": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "condition": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "sans_balises": {
+        "vp": 56,
+        "fn": 67,
+        "fp": 37,
+        "precision": 0.6022,
+        "rappel": 0.4553,
+        "f1": 0.5185
+      },
+      "sans_balises_rx": {
+        "vp": 28,
+        "fn": 41,
+        "fp": 30,
+        "precision": 0.4828,
+        "rappel": 0.4058,
+        "f1": 0.4409
+      },
+      "partiel": {
+        "vp": 56,
+        "fn": 67,
+        "fp": 37,
+        "precision": 0.6022,
+        "rappel": 0.4553,
+        "f1": 0.5185
+      },
+      "partiel_rx": {
+        "vp": 28,
+        "fn": 41,
+        "fp": 30,
+        "precision": 0.4828,
+        "rappel": 0.4058,
+        "f1": 0.4409
+      },
+      "partiel_noms": {
+        "vp": 15,
+        "fn": 7,
+        "fp": 11,
+        "precision": 0.5769,
+        "rappel": 0.6818,
+        "f1": 0.625
+      }
+    },
+    "cas": [
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 47,
+        "secondes": 2.4
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 54,
+        "secondes": 2.36
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "nom",
+            "losartan 50 mg/jour"
+          ],
+          [
+            "dose",
+            "losartan 50 mg/jour",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "losartan 50 mg/jour",
+            "journée"
+          ],
+          [
+            "duree",
+            "losartan 50 mg/jour",
+            "journée"
+          ],
+          [
+            "condition",
+            "losartan 50 mg/jour",
+            "si"
+          ]
+        ],
+        "document": 99,
+        "secondes": 1.03
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : penicilline"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "ajouts": [],
+        "document": 103,
+        "secondes": 1.69
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "ajouts": [],
+        "document": 113,
+        "secondes": 2.34
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 165,
+        "secondes": 1.77
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 3.07
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [],
+        "document": 313,
+        "secondes": 2.99
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "ajouts": [],
+        "document": 316,
+        "secondes": 2.05
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": true,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "ajouts": [],
+        "document": 321,
+        "secondes": 8.44
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : 0"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "ajouts": [],
+        "document": 382,
+        "secondes": 2.33
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [],
+        "document": 385,
+        "secondes": 2.13
+      }
+    ]
+  },
+  "fyrstain-partages:4b": {
+    "resume": {
+      "json": 1,
+      "conforme": 1,
+      "exact": 0,
+      "tronque": 0,
+      "cas": 12,
+      "f1": 0.1324,
+      "f1_rx": 0.1282,
+      "f1_hors_rx": 0.1379,
+      "f1_sans_balises": 0.1781,
+      "f1_sans_balises_rx": 0.1412,
+      "f1_partiel": 0.1781,
+      "f1_partiel_rx": 0.1412,
+      "mediane_s": 0.91,
+      "rx_ajoutees": 0,
+      "durees_ajoutees": 0,
+      "conforme_sans_balises": 2,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 0
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 9,
+        "fn": 114,
+        "fp": 4,
+        "precision": 0.6923,
+        "rappel": 0.0732,
+        "f1": 0.1324
+      },
+      "medicaments": {
+        "vp": 5,
+        "fn": 64,
+        "fp": 4,
+        "precision": 0.5556,
+        "rappel": 0.0725,
+        "f1": 0.1282
+      },
+      "autres": {
+        "vp": 4,
+        "fn": 50,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0741,
+        "f1": 0.1379
+      },
+      "motif": {
+        "vp": 1,
+        "fn": 11,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0833,
+        "f1": 0.1538
+      },
+      "cote": {
+        "vp": 1,
+        "fn": 10,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0909,
+        "f1": 0.1667
+      },
+      "allergies": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "conclusion": {
+        "vp": 1,
+        "fn": 11,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.0833,
+        "f1": 0.1538
+      },
+      "controle": {
+        "vp": 1,
+        "fn": 7,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.125,
+        "f1": 0.2222
+      },
+      "nom": {
+        "vp": 4,
+        "fn": 18,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.1818,
+        "f1": 0.3077
+      },
+      "dose": {
+        "vp": 1,
+        "fn": 16,
+        "fp": 3,
+        "precision": 0.25,
+        "rappel": 0.0588,
+        "f1": 0.0952
+      },
+      "rythme": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 1,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "duree": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "condition": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "sans_balises": {
+        "vp": 13,
+        "fn": 110,
+        "fp": 10,
+        "precision": 0.5652,
+        "rappel": 0.1057,
+        "f1": 0.1781
+      },
+      "sans_balises_rx": {
+        "vp": 6,
+        "fn": 63,
+        "fp": 10,
+        "precision": 0.375,
+        "rappel": 0.087,
+        "f1": 0.1412
+      },
+      "partiel": {
+        "vp": 13,
+        "fn": 110,
+        "fp": 10,
+        "precision": 0.5652,
+        "rappel": 0.1057,
+        "f1": 0.1781
+      },
+      "partiel_rx": {
+        "vp": 6,
+        "fn": 63,
+        "fp": 10,
+        "precision": 0.375,
+        "rappel": 0.087,
+        "f1": 0.1412
+      },
+      "partiel_noms": {
+        "vp": 5,
+        "fn": 17,
+        "fp": 2,
+        "precision": 0.7143,
+        "rappel": 0.2273,
+        "f1": 0.3448
+      }
+    },
+    "cas": [
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 47,
+        "secondes": 1.03
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 54,
+        "secondes": 12.47
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 99,
+        "secondes": 0.58
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : penicilline"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "ajouts": [],
+        "document": 103,
+        "secondes": 0.46
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "ajouts": [],
+        "document": 113,
+        "secondes": 15.81
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 165,
+        "secondes": 0.78
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 1.06
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [],
+        "document": 313,
+        "secondes": 1.16
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "ajouts": [],
+        "document": 316,
+        "secondes": 0.52
+      },
+      {
+        "json": true,
+        "conforme": true,
+        "exact": false,
+        "tronque": false,
+        "corrects": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ]
+        ],
+        "absents": [
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "ajouts": [
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j pendant 5 jours si douleur"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons/j pendant 1 mois"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg/sem + vitamine d3 80 000 ui/mois"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg, 1 cp/j pendant 3 mois"
+          ]
+        ],
+        "document": 321,
+        "secondes": 22.2
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : 0"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "ajouts": [],
+        "document": 382,
+        "secondes": 0.79
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [],
+        "document": 385,
+        "secondes": 0.61
+      }
+    ]
+  },
+  "fyrstain-partages:8b": {
+    "resume": {
+      "json": 0,
+      "conforme": 0,
+      "exact": 0,
+      "tronque": 0,
+      "cas": 12,
+      "f1": 0.0,
+      "f1_rx": 0.0,
+      "f1_hors_rx": 0.0,
+      "f1_sans_balises": 0.6091,
+      "f1_sans_balises_rx": 0.4336,
+      "f1_partiel": 0.6091,
+      "f1_partiel_rx": 0.4336,
+      "mediane_s": 32.95,
+      "rx_ajoutees": 0,
+      "durees_ajoutees": 0,
+      "conforme_sans_balises": 12,
+      "exact_sans_balises": 0,
+      "premier_sur_11": 0
+    },
+    "metriques": {
+      "ensemble": {
+        "vp": 0,
+        "fn": 123,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "medicaments": {
+        "vp": 0,
+        "fn": 69,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "autres": {
+        "vp": 0,
+        "fn": 54,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "motif": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "cote": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "allergies": {
+        "vp": 0,
+        "fn": 11,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "conclusion": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "controle": {
+        "vp": 0,
+        "fn": 8,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "nom": {
+        "vp": 0,
+        "fn": 22,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "dose": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "rythme": {
+        "vp": 0,
+        "fn": 17,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "duree": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "condition": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "sans_balises": {
+        "vp": 74,
+        "fn": 49,
+        "fp": 46,
+        "precision": 0.6167,
+        "rappel": 0.6016,
+        "f1": 0.6091
+      },
+      "sans_balises_rx": {
+        "vp": 31,
+        "fn": 38,
+        "fp": 43,
+        "precision": 0.4189,
+        "rappel": 0.4493,
+        "f1": 0.4336
+      },
+      "partiel": {
+        "vp": 74,
+        "fn": 49,
+        "fp": 46,
+        "precision": 0.6167,
+        "rappel": 0.6016,
+        "f1": 0.6091
+      },
+      "partiel_rx": {
+        "vp": 31,
+        "fn": 38,
+        "fp": 43,
+        "precision": 0.4189,
+        "rappel": 0.4493,
+        "f1": 0.4336
+      },
+      "partiel_noms": {
+        "vp": 19,
+        "fn": 3,
+        "fp": 19,
+        "precision": 0.5,
+        "rappel": 0.8636,
+        "f1": 0.6333
+      }
+    },
+    "cas": [
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie droite avec curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergie à l'aspartame et à la rovamycine"
+          ],
+          [
+            "conclusion",
+            "mastectomie droite avec curage axillaire pour cci bifocal du sein droit métastatique au niveau ganglionnaire axillaire"
+          ],
+          [
+            "controle",
+            "03/05/2023"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 47,
+        "secondes": 29.13
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse bilatérale"
+          ],
+          [
+            "cote",
+            "bilatéral"
+          ],
+          [
+            "conclusion",
+            "changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation cdh1"
+          ],
+          [
+            "controle",
+            "16/09/2020"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ]
+        ],
+        "ajouts": [],
+        "document": 54,
+        "secondes": 39.1
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "reconstruction mammaire différée par prothèse"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "rmd par prothèse, rad j2"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 99,
+        "secondes": 33.42
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie sein gauche"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : penicilline"
+          ],
+          [
+            "conclusion",
+            "tumorectomie uqi gauche pour ccis, rad à j1"
+          ],
+          [
+            "controle",
+            "21/11/2025"
+          ]
+        ],
+        "ajouts": [],
+        "document": 103,
+        "secondes": 16.6
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "changement de prothèse du sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "pas d'allergie"
+          ],
+          [
+            "conclusion",
+            "changement de prothèse du sein droit sans complication"
+          ],
+          [
+            "controle",
+            "14/10/2025"
+          ],
+          [
+            "nom",
+            "lovenox"
+          ],
+          [
+            "dose",
+            "lovenox",
+            "4000 ui"
+          ],
+          [
+            "rythme",
+            "lovenox",
+            "1 injection par jour"
+          ],
+          [
+            "duree",
+            "lovenox",
+            "15/09/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "dose",
+            "doliprane",
+            "1g"
+          ],
+          [
+            "rythme",
+            "doliprane",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "doliprane",
+            "si douleurs"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "1 toutes les 6h"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs"
+          ]
+        ],
+        "ajouts": [],
+        "document": 113,
+        "secondes": 31.07
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "tumorectomie uqi sein gauche et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "aucune allergie connue"
+          ],
+          [
+            "conclusion",
+            "tumorectomie avec curage axillaire, rad à j3"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "/6h"
+          ]
+        ],
+        "ajouts": [],
+        "document": 165,
+        "secondes": 36.39
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : aucun antécédent allergique connu"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du qse du sein droit t2n1 traité par mastectomie totale et curage axillaire"
+          ],
+          [
+            "controle",
+            "03/03/2026"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x 3/j"
+          ],
+          [
+            "nom",
+            "tramadol"
+          ],
+          [
+            "dose",
+            "tramadol",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tramadol",
+            "maximum 3/j"
+          ],
+          [
+            "condition",
+            "tramadol",
+            "si douleurs intenses"
+          ]
+        ],
+        "ajouts": [],
+        "document": 183,
+        "secondes": 32.48
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : pas d'allergie connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. suites simples"
+          ],
+          [
+            "controle",
+            "11/12/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "amlodipine"
+          ],
+          [
+            "dose",
+            "amlodipine",
+            "5 mg"
+          ],
+          [
+            "rythme",
+            "amlodipine",
+            "/j"
+          ],
+          [
+            "nom",
+            "perindopril"
+          ],
+          [
+            "dose",
+            "perindopril",
+            "4 mg"
+          ],
+          [
+            "rythme",
+            "perindopril",
+            "/j"
+          ]
+        ],
+        "ajouts": [],
+        "document": 313,
+        "secondes": 76.74
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "zonectomie quadrant supéro externe sein droit"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies: non connue"
+          ],
+          [
+            "conclusion",
+            "patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. suites opératoires simples, retour à domicile à j2"
+          ]
+        ],
+        "ajouts": [],
+        "document": 316,
+        "secondes": 28.65
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "prise en charge chirurgicale d'un carcinome canalaire in situ (ccis) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergie : pas d'allergie médicamenteuse connue"
+          ],
+          [
+            "conclusion",
+            "carcinome canalaire in situ (ccis) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée"
+          ],
+          [
+            "controle",
+            "15/10/2025"
+          ],
+          [
+            "nom",
+            "paracétamol"
+          ],
+          [
+            "dose",
+            "paracétamol",
+            "1 g"
+          ],
+          [
+            "rythme",
+            "paracétamol",
+            "x3/j"
+          ],
+          [
+            "duree",
+            "paracétamol",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "paracétamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "renutryl"
+          ],
+          [
+            "dose",
+            "renutryl",
+            "2 flacons"
+          ],
+          [
+            "rythme",
+            "renutryl",
+            "/j"
+          ],
+          [
+            "duree",
+            "renutryl",
+            "1 mois"
+          ],
+          [
+            "nom",
+            "alendronate"
+          ],
+          [
+            "dose",
+            "alendronate",
+            "70 mg"
+          ],
+          [
+            "rythme",
+            "alendronate",
+            "/sem"
+          ],
+          [
+            "nom",
+            "vitamine d3"
+          ],
+          [
+            "dose",
+            "vitamine d3",
+            "80 000 ui"
+          ],
+          [
+            "rythme",
+            "vitamine d3",
+            "/mois"
+          ],
+          [
+            "nom",
+            "tardyferon"
+          ],
+          [
+            "dose",
+            "tardyferon",
+            "50 mg"
+          ],
+          [
+            "rythme",
+            "tardyferon",
+            "1 cp/j"
+          ],
+          [
+            "duree",
+            "tardyferon",
+            "3 mois"
+          ]
+        ],
+        "ajouts": [],
+        "document": 321,
+        "secondes": 67.54
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire"
+          ],
+          [
+            "cote",
+            "gauche"
+          ],
+          [
+            "allergies",
+            "allergies : 0"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée"
+          ],
+          [
+            "controle",
+            "10/11/2025"
+          ],
+          [
+            "nom",
+            "doliprane"
+          ],
+          [
+            "nom",
+            "ketoprofene"
+          ],
+          [
+            "nom",
+            "acupan"
+          ]
+        ],
+        "ajouts": [],
+        "document": 382,
+        "secondes": 39.86
+      },
+      {
+        "json": false,
+        "conforme": false,
+        "exact": false,
+        "tronque": false,
+        "corrects": [],
+        "absents": [
+          [
+            "motif",
+            "chirurgie programmée"
+          ],
+          [
+            "cote",
+            "droite"
+          ],
+          [
+            "allergies",
+            "allergies : non connue"
+          ],
+          [
+            "conclusion",
+            "mastectomie partielle droite selon une technique d'oncoplastie en t inversé avec curage lymphonodal axillaire sans complication. séjour marqué par une crise d'asthme résolutive après administration d'aérosol"
+          ],
+          [
+            "nom",
+            "paracetamol"
+          ],
+          [
+            "dose",
+            "paracetamol",
+            "1g"
+          ],
+          [
+            "rythme",
+            "paracetamol",
+            "x 4/jour"
+          ],
+          [
+            "duree",
+            "paracetamol",
+            "10 jours"
+          ],
+          [
+            "condition",
+            "paracetamol",
+            "si douleur"
+          ],
+          [
+            "nom",
+            "acupan"
+          ],
+          [
+            "dose",
+            "acupan",
+            "30 mg"
+          ],
+          [
+            "rythme",
+            "acupan",
+            "x 3/jour"
+          ],
+          [
+            "duree",
+            "acupan",
+            "5 jours"
+          ],
+          [
+            "condition",
+            "acupan",
+            "si douleurs persistantes"
+          ]
+        ],
+        "ajouts": [],
+        "document": 385,
+        "secondes": 30.98
+      }
+    ]
+  }
+}

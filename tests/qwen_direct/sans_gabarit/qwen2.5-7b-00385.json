@@ -1,0 +1,26 @@
+{
+  "document": 385,
+  "entree": "baa4b8e6157966ee3158abd1536c4c8a17bc083c37c6beea23e4504695476782",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 20.68,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:31:27.3519893Z",
+    "response": " {\"motif\":\"chirurgie programmée\",\"cote\":\"droite\",\"allergies\":null,\"conclusion\":\"Mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication. Séjour marqué par une crise d'asthme résolutive après administration d'aérosol.\",\"controle\":null,\"prescriptions\":[{\"nom\":\"PARACETAMOL\",\"dose\":\"1g\",\"rythme\":\"x 4 / jour si douleur pendant 10 jours\",\"duree\":null,\"condition\":\"si douleur pendant 10 jours\"},{\"nom\":\"ACUPAN\",\"dose\":\"30 mg\",\"rythme\":\"x 3 / jour si douleurs persistantes pendant 5 jours\",\"duree\":null,\"condition\":\"si douleurs persistantes pendant 5 jours\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 20680471900,
+    "load_duration": 7707600,
+    "prompt_eval_count": 1209,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1134012000,
+    "eval_count": 192,
+    "eval_duration": 19498672000
+  }
+}

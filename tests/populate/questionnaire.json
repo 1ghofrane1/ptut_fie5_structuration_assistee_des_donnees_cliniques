@@ -2,7 +2,7 @@
   "resourceType": "Questionnaire",
   "id": "sortie-senologie",
   "url": "https://example.org/fhir/Questionnaire/sortie-senologie",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "draft",
   "title": "Lettre de sortie en sénologie",
   "subjectType": [
@@ -32,14 +32,14 @@
         },
         {
           "linkId": "duree-jours",
-          "text": "Durée en jours",
+          "text": "Durée du traitement",
           "type": "quantity",
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
               "valueExpression": {
                 "language": "text/fhirpath",
-                "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and code='d').first()"
+                "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and (code='d' or code='wk' or code='mo')).first()"
               }
             }
           ],

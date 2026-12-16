@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 321,
+  "entree": "0e6b148377173c31652935530552682bbd67f99f7717902ef4f793d8d117c7c9",
+  "secondes": 5.135,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:21:38.7483904Z",
+    "message": {
+      "role": "assistant",
+      "content": "To summarize the patient's medical history, including their medical history, and the treatment at the time of discharge, and then extract the information about the discharge summary from the hospital discharge summary. Answer only with a valid JSON object, without any comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for absent fields. The values are strings, except for prescriptions which are a list of named products. Exclude classes without a named product, nutrition supplements, and medical treatments. Separate products even if they are on the same line. Each product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name, dosage with its unit, the frequency as written (including the maximum and abbreviations), the duration with unit without \"pendant\" or the date of the end alone, and the condition starting with \"si\". If the dosage and the number of doses are indicated, keep the dosage in dose and the prescription in rythme. Do not invent any values and do not calculate the durations.\n<discharge_summary>\nDischarge summary of Gynecology\n\nMadame Simone Lebouil, 59 years old, is hospitalized in the Gynecology service on September 17, 2025, to September 24, 2025.\n\nMotif of hospitalization: Surgical treatment of a carcinoma canalaire in situ (CCIS) extending to the left breast with total mastectomy without axillary lymph node dissection, in a context of severe malnutrition and osteoporosis known.\n\nMedical history:\n\n- Medications: Severe osteoporosis with a history of pathologic fracture of the right femoral col (2023), malnutrition severe currently managed by a dietitian and nutrition team.\n\n- Surgical history: Amygdalectomy and appendicectomy in childhood\n\n- Gynecological and obstetric history: Menarche 11 years old. G1P1, 1 cesarean for stagnation at 3 cm, artificial feeding. Menopause 53 years old, no THM.\n\n- Allergies: No known medication allergy.\n\nLiving situation:\n\n- Alone, in an individual living arrangement.\n\n- Assisted living 2 hours a day.\n\n- Non-smoker, non-alcoholic.\n\n- Former secretary, currently without professional activity.\n\n- One pregnancy, an adult child living abroad.\n\n- Limited physical activity since fracture of the right femoral col.\n\nTreatment at the time of discharge:\n\n- Metformin 850 mg x 2/day\n\n- Vitamin D3 80,000 UI/month\n\n- Alendronate 70 mg/week\n\n- Nutrition supplement oral (Renutryl 2 flacons/day)\n\n- Paracetamol 1 g if pain\n\nHistory of the disease:\n\nDiscovery of a microcalcifications in the mammography (May 2025).\n\nThe biopsies confirmed a carcinoma canalaire in situ of high grade.\n\nThe staging of extension ruled out any ganglion or metastatic involvement.\n\nDue to the extent of the lesions (≈5 cm) and severe malnutrition, the immediate reconstruction was excluded.\n\nThe decision to perform a total mastectomy without axillary lymph node dissection was validated in the RCP.\n\nClinical examination at the time of discharge:\n\n- Vital signs:\n\n- TA: 110/70 mmHg\n\n- FC: 78 bpm\n\n- T°: 36,7 °C\n\n- SpO₂: 98"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 5134022400,
+    "load_duration": 7341200,
+    "prompt_eval_count": 2483,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 210969000,
+    "eval_count": 768,
+    "eval_duration": 4844437000
+  }
+}

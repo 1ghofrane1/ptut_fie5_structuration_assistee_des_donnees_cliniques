@@ -1,0 +1,26 @@
+{
+  "document": 321,
+  "entree": "0e6b148377173c31652935530552682bbd67f99f7717902ef4f793d8d117c7c9",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "febf4b8883a890c32bc4801379b84cd4148f9d0f93d057c9b42019f0ad3c20a5",
+  "secondes": 8.44,
+  "brut": {
+    "model": "fyrstain-partages:1.7b",
+    "created_at": "2026-12-16T13:28:22.1333351Z",
+    "response": " \n<compte_rendu>\nCompte rendu d'hospitalisation de Gynécologie\n\nMadame Simone Lebouil, 59 ans, est hospitalisée dans le service de Gynécologie du 17/09/2025 au 24/09/2025 .\n\nMotif d'hospitalisation : Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.\n\nAntécédents :\n\n-   Médicaux : Ostéoporose sévère avec antécédent de fracture pathologique du col fémoral droit (2023), malnutrition protéino-énergétique grave actuellement prise en charge par diététicien et équipe de nutrition.\n\n-   Chirurgicaux : Amygdalecotmie et appendicectomie dans l'enfance\n\n-   Gynéco-obstétricaux : Ménarches 11 ans. G1P1, 1 césarienne pour stagnation à 3 cm, allaitement artificiel. Ménopause 53 ans, sans THM.\n\n-   Allergie : Pas d'allergie médicamenteuse connue.\n\nMode de vie :\n\n-   Vit seule, en logement individuel.\n\n-   Assistance ménagère 2h/jour.\n\n-   Non fumeuse, non alcoolisée.\n\n-   Ancienne secrétaire, actuellement sans activité professionnelle.\n\n-   Une grossesse, un enfant adulte qui habite à l'étranger.\n\n-   Activité physique très limitée depuis fracture fémorale.\n\nTraitement à l'entrée :\n\n-   Metformine 850 mg × 2/j\n\n-   Vitamine D3 80 000 UI/mois\n\n-   Alendronate 70 mg/sem\n\n-   Supplémentation nutritionnelle orale (Renutryl 2 flacons/jour)\n\n-   Paracétamol 1 g si douleur\n\nHistoire de la maladie :\n\nDécouverte fortuite d'un foyer de microcalcifications à la mammographie de dépistage (mai 2025).\n\nLes biopsies ont confirmé un carcinome canalaire in situ de haut grade.\n\nLe bilan d'extension a éliminé toute atteinte ganglionnaire ou métastatique.\n\nEn raison de l'étendue des lésions (≈5 cm) et de la malnutrition sévère, la reconstruction immédiate a été écartée.\n\nLa décision de mastectomie totale sans curage axillaire a été validée en RCP.\n\nExamen clinique à l'entrée :\n\n-   Constantes :\n\n-   TA : 110/70 mmHg\n\n-   FC : 78 bpm\n\n-   T° : 36,7 °C\n\n-   SpO₂ : 98 % AA\n\n-   Poids : 44 kg -- Taille : 1,60 m -- IMC : 17,2 kg/m²\n\n-   Examen clinique :\n\n-   Inspection mammaire : sein gauche avec multiples microcalcifications repérées radiologiquement, sans masse palpable. Pas d'adénopathie axillaire ni",
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 8421008500,
+    "load_duration": 5856400,
+    "prompt_eval_count": 2475,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 437451000,
+    "eval_count": 768,
+    "eval_duration": 7909458000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "document": 54,
+  "entree": "9e09be5b30dc338600050f60b664e3d9b32b12c23c1c1b5505afa8d28d90216a",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 17.44,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:29:05.5072231Z",
+    "response": " {\"motif\":\"Changement de prothèse bilatérale\",\"cote\":null,\"allergies\":null,\"conclusion\":\"Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.\",\"controle\":\"16/09/2020\",\"prescriptions\":[{\"nom\":\"PARACETAMOL\",\"dose\":\"1 g\",\"rythme\":\"3 à 4 fois par jour\",\"duree\":\"4 jours\",\"condition\":\"si douleur\"},{\"nom\":\" contention mammaire\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 17437318000,
+    "load_duration": 8111600,
+    "prompt_eval_count": 1023,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 1356887000,
+    "eval_count": 169,
+    "eval_duration": 16054908000
+  }
+}

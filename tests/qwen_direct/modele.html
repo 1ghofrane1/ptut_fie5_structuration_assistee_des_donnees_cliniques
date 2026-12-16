@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fyrstain · Évaluation directe en sénologie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152e43;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:28px 4%}
+header{background:#112e43;color:#fff}header>div{padding-block:40px}
+small{font-size:.77rem;letter-spacing:.13em;font-weight:650;color:#95e4d4}
+h1{font-size:clamp(28px,4vw,47px);line-height:1.13;letter-spacing:-.04em;margin:15px 0}
+h2{font-size:1.45rem;margin:26px 0 14px;letter-spacing:-.02em}h3{font-size:1rem}
+header p{max-width:800px;color:#d4e5ed;margin-bottom:0}
+.panel,details{background:white;border:1px solid #dbe3e7;border-radius:12px;padding:18px;margin:12px 0;min-width:0}
+.band{border-left:4px solid #008773;padding:2px 18px;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.92rem}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #e6eaed}
+th{font-size:.83rem;color:#486075}th:first-child,td:first-child{text-align:left;font-weight:650}
+tr:last-child td{border-bottom:0}.scroll{overflow:auto}
+.bar{margin-left:auto;background:#e6eeef;width:86px;height:7px;border-radius:3px}
+.bar>i{background:#128572;display:block;height:100%;border-radius:3px}
+label,summary{font-weight:600;cursor:pointer}select{font:inherit;max-width:100%;padding:8px 10px;border:1px solid #78909c;border-radius:6px;color:#153a50;background:white}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.row label{min-width:0;display:grid;gap:5px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:550px;overflow:auto}
+#original{font:inherit;white-space:pre-line}
+.note,footer{font-size:.91rem;color:#435969}a{color:#00695c}
+.bad{color:#8e341c}.good{color:#056451}
+footer{padding-block:24px}
+@media(max-width:740px){.split{display:block}.row label{width:100%}.panel{padding:10px}}
+@media print{body{background:white;font-size:10pt}header{background:white;color:black}header p,small{color:black}th,td{font-size:8pt;padding:4px}.panel{break-inside:avoid}pre{max-height:none}#detail{break-before:page}}
+</style>
+<header><div><small>FYRSTAIN &nbsp; / &nbsp; ÉVALUATION DIRECTE</small>
+<h1>Lire une lettre de sortie en sénologie</h1>
+<p>Douze comptes rendus entiers de PARHAF. Une consigne commune et un seul appel par document et par mode. Les réponses ci-dessous proviennent directement d’Ollama.</p>
+<strong id="mode"></strong> &nbsp; · &nbsp; <a style="color:#95e4d4" id="autre"></a></div></header>
+<main>
+<p class="band" id="bilan"></p>
+<h2>Classement des configurations</h2>
+<div class="panel scroll"><table><thead><tr><th>Modèle</th><th>JSON lisible</th><th>Structure conforme</th><th>F1 direct</th><th>F1 sans balises</th><th>F1 médicaments direct</th><th>Cas exacts</th><th>Médiane</th></tr></thead><tbody id="classement"></tbody></table></div>
+<p class="note">Le F1 direct compare les éléments des réponses immédiatement exploitables à la référence. Une réponse non conforme compte comme une omission de tous les éléments du document. Le F1 sans balises tolère un bloc Markdown autour du JSON. La médiane couvre l’appel après chargement du modèle.</p>
+<h2>Quels éléments ont été retrouvés ?</h2>
+<div class="panel scroll"><table id="champs"></table></div>
+<p class="note">Chaque fraction compte les valeurs attendues correctement retrouvées. Les attributs des médicaments sont liés au nom du produit. Le F1 tient aussi compte des ajouts. Un seul mot différent dans une citation peut faire perdre l’élément entier.</p>
+<details><summary>Conformité du JSON et effet du balisage</summary>
+<p>Dans le score principal, le JSON doit être directement lisible et respecter toutes les clés et tous les types demandés. Les ajouts ne sont décomptés que sur les réponses exploitables. Un second calcul accepte une unique paire de balises Markdown autour d’un objet JSON. Le F1 partiel accepte aussi les champs lisibles d’un objet qui ne respecte pas entièrement la structure. Aucun texte brut n’est modifié.</p>
+<p>La dernière colonne indique combien de fois le modèle arrive premier en F1 direct quand on retire tour à tour un document des douze. Les ex æquo comptent pour chaque modèle.</p>
+<div class="scroll"><table><thead><tr><th>Modèle</th><th>Limite atteinte</th><th>Produits en plus</th><th>Durées en plus</th><th>Conformes sans balises</th><th>F1 sans balises</th><th>F1 médicaments sans balises</th><th>F1 partiel</th><th>Premier sur les sous-ensembles</th></tr></thead><tbody id="sensibilite"></tbody></table></div></details>
+<details><summary>Consigne commune transmise aux modèles</summary><pre id="consigne"></pre></details>
+<section id="detail">
+<h2>Vérifier une réponse sur le document source</h2>
+<div class="row"><label>Compte rendu<select id="cas"></select></label><label>Modèle<select id="choix"></select></label></div>
+<details><summary>Compte rendu complet, patient fictif</summary><pre id="original"></pre></details>
+<p id="etat"></p>
+<div class="split">
+<section class="panel"><h3>Référence du projet</h3><pre id="ref"></pre></section>
+<section class="panel"><h3>Réponse brute du modèle</h3><pre id="reponse"></pre></section>
+</div>
+<div class="split">
+<section class="panel"><h3>Éléments attendus non retrouvés</h3><pre id="absents"></pre></section>
+<section class="panel"><h3>Éléments supplémentaires ou différents</h3><pre id="ajouts"></pre></section>
+</div>
+</section>
+<footer>Source des documents fictifs · Health Data Hub et partenaires PARTAGES, <a id="lien">PARHAF</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Textes complets reproduits à des fins d’évaluation. Références techniques préparées pour le projet, sans validation médicale indépendante. Les sorties peuvent être fausses et ne doivent pas être utilisées pour des soins.</footer>
+</main>
+<script id="data" type="application/json">%%DONNEES%%</script>
+<script>
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el('data').textContent);
+const scores=d.scores;
+el('mode').textContent=d.raw?'Texte brut sans gabarit':'Mode conversation';
+el('autre').href=d.raw?'../sorties/rapport.html':'../sans_gabarit/rapport.html';
+el('autre').textContent=d.raw?'Voir le mode conversation':'Voir le texte brut';
+const noms=Object.keys(scores).sort((a,b)=>scores[b].resume.f1-scores[a].resume.f1);
+const nom=m=>m.replace('fyrstain-partages:','PARTAGES ').replace('qwen2.5:','Qwen2.5 ').replace(/b$/,'B');
+const pct=x=>(100*x).toFixed(1).replace('.',',')+' %';
+const temps=x=>x.toFixed(2).replace('.',',')+' s';
+function row(id,values,head=false){
+ const tr=el(id).insertRow();
+ for(const x of values){const td=document.createElement(head?'th':'td');td.textContent=x;tr.appendChild(td)}
+ return tr;
+}
+el('lien').href='https://huggingface.co/datasets/HealthDataHub/PARHAF/tree/'+d.revision;
+el('consigne').textContent=d.consigne;
+const best=scores[noms[0]].resume;
+el('bilan').textContent=nom(noms[0])+' obtient le meilleur F1 direct sur ces documents ('+pct(best.f1)+'). '+best.exact+' sur '+best.cas+' correspondent entièrement à la référence.';
+row('champs',['Modèle','Motif','Côté','Allergies','Conclusion','Contrôle','Nom','Dose','Rythme','Durée','Condition'],true);
+for(const m of noms){
+ const s=scores[m].resume;
+ const n=s.cas;
+ const tr=row('classement',[nom(m),s.json+'/'+n,s.conforme+'/'+n,pct(s.f1),pct(s.f1_sans_balises),pct(s.f1_rx),s.exact+'/'+n,temps(s.mediane_s)]);
+ const barre=document.createElement('div');barre.className='bar';
+ const inner=document.createElement('i');inner.style.width=(100*s.f1)+'%';barre.appendChild(inner);tr.cells[3].appendChild(barre);
+ row('champs',[nom(m),...d.champs.map(k=>{const t=scores[m].metriques[k];return t.vp+'/'+(t.vp+t.fn)})]);
+ row('sensibilite',[nom(m),s.tronque,s.rx_ajoutees,s.durees_ajoutees,s.conforme_sans_balises+'/'+n,pct(s.f1_sans_balises),pct(s.f1_sans_balises_rx),pct(s.f1_partiel),s.premier_sur_11+'/'+n]);
+ el('choix').add(new Option(nom(m),m));
+}
+for(const i of Object.keys(d.documents))el('cas').add(new Option('GYNECOLOGIE-'+i.padStart(5,'0')+'_CRH',i));
+function detail(){
+ const i=el('cas').value,m=el('choix').value;
+ const n=scores[m].cas.find(x=>String(x.document)===i),b=d.bruts[m][i];
+ el('original').textContent=d.documents[i];
+ el('ref').textContent=JSON.stringify(d.references[i],null,2);
+ el('reponse').textContent=b.message.content||'(réponse vide)';
+ el('etat').textContent=(n.exact?'Cas exact':n.conforme?'Structure conforme avec écarts':n.tronque?'Génération arrêtée à la limite':'Structure non exploitable')+' · '+temps(n.secondes)+' · '+b.eval_count+' tokens générés';
+ el('etat').className=n.exact?'good':'bad';
+ for(const key of ['absents','ajouts'])el(key).textContent=n[key].map(x=>x.join(' · ')).join('\n\n')||'Aucun';
+}
+el('cas').onchange=el('choix').onchange=detail; detail();
+</script>
+</html>

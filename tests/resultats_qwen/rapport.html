@@ -1,0 +1,79 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fyrstain · Comparaison des modèles Qwen</title>
+    <style>
+    body{font:16px/1.5 system-ui;color:#162f40;max-width:1080px;margin:4% auto;padding:0 20px}
+    h1{line-height:1.12;font-size:clamp(28px,4vw,47px);letter-spacing:-.03em}
+    h2{margin-top:2em}small,b{color:#006458} small{font-weight:bold;letter-spacing:.08em}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{padding:10px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe7ea}
+    th{font-size:.87em;background:#f1f6f7}
+    .scroll{overflow-x:auto}meter{display:block;width:88px;accent-color:#077568}
+    details{padding:13px 0;border-bottom:1px solid #cddddb}
+    summary{cursor:pointer;font-weight:600} summary span{float:right;color:#9e3f18}
+    code{overflow-wrap:anywhere} .note{border-left:4px solid #168372;padding-left:14px}
+    @media print{body{font-size:11px}details{break-inside:avoid} .scroll{overflow:visible}}
+    </style>
+    <small>FYRSTAIN &nbsp; / &nbsp; ÉVALUATION LOCALE</small>
+    <h1>Quel modèle restitue les informations dictées&nbsp;?</h1>
+    <p>Le même worker traite douze textes fictifs avec trois modèles. Chaque cas est exécuté une fois par modèle. La mesure commence après le chargement des poids et couvre toutes les requêtes du cas.</p>
+    <div class="scroll"><table><thead><tr><th>Modèle</th><th>Cas exacts</th><th>Précision</th><th>Rappel</th><th>F1</th><th>Objets JSON / appels</th><th>Temps médian</th></tr></thead><tbody><tr><td>qwen2.5:7b</td><td>11 / 11</td>
+        <td>100.0%</td><td>100.0%</td><td><b>1.000</b><meter value="1.0"></meter></td>
+        <td>24 / 24</td><td>5.88 s</td></tr><tr><td>fyrstain-partages:0.6b</td><td>2 / 11</td>
+        <td>55.6%</td><td>26.3%</td><td><b>0.357</b><meter value="0.357"></meter></td>
+        <td>19 / 23</td><td>1.92 s</td></tr><tr><td>fyrstain-partages:1.7b</td><td>5 / 11</td>
+        <td>55.0%</td><td>57.9%</td><td><b>0.564</b><meter value="0.564"></meter></td>
+        <td>23 / 23</td><td>0.95 s</td></tr></tbody></table></div>
+    <p class="note">Seuls les cas ayant sollicité les trois modèles entrent dans le tableau. Un cas exact restitue tous les éléments attendus sans ajout. Un objet JSON lisible peut contenir une erreur clinique. Vérifier en priorité les négations, les allergies et les durées attribuées au mauvais produit.</p>
+    <h2>Examiner les écarts</h2><p>Ouvrir un texte pour voir les omissions et les ajouts de chaque modèle. Une formulation différente peut produire les deux à la fois.</p><details><summary><span>2 / 3 avec écart</span>01 &nbsp; reaction</summary>
+        <p>Après la prise du produit K, elle décrit des plaques rouges sans certitude sur le lien.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>5.88 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>Allergies · après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien</td>
+            <td>À relire · après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien</td><td>14.83 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>Allergies · après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien</td>
+            <td>Traitement habituel · après la prise du produit k, elle décrit des plaques rouges sans certitude sur le lien</td><td>0.95 s</td></tr></table></div></details><details><summary><span>1 / 3 avec écart</span>02 &nbsp; evolution</summary>
+        <p>La douleur a diminué et elle peut rentrer chez elle ce soir.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>3.77 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>Synthèse du séjour · la douleur a diminué et elle peut rentrer chez elle ce soir</td>
+            <td>Allergies · la douleur a diminué et elle peut rentrer chez elle ce soir</td><td>0.83 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>0.49 s</td></tr></table></div></details><details><summary><span>1 / 3 avec écart</span>03 &nbsp; suivi</summary>
+        <p>Elle reviendra voir le chirurgien dans quinze jours.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>5.55 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>Planification des soins · elle reviendra voir le chirurgien dans quinze jours</td>
+            <td>Allergies · elle reviendra voir le chirurgien dans quinze jours</td><td>0.85 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>0.66 s</td></tr></table></div></details><details><summary><span>1 / 3 avec écart</span>04 &nbsp; appel</summary>
+        <p>Si la plaie se remet à saigner, elle appelle le service.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>5.51 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>Surveillance et contacts · si la plaie se remet à saigner, elle appelle le service</td>
+            <td>À relire · si la plaie se remet à saigner, elle appelle le service</td><td>1.20 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>0.56 s</td></tr></table></div></details><details><summary><span>Hors classement</span>05 &nbsp; absence</summary>
+        <p>Elle n’a jamais eu de réaction aux médicaments.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>0.00 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>—</td>
+            <td>—</td><td>0.00 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>0.00 s</td></tr></table></div></details><details><summary><span>2 / 3 avec écart</span>06 &nbsp; habituel</summary>
+        <p>Avant son admission, elle prenait déjà le produit Z le matin.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>5.98 s</td></tr><tr><td>fyrstain-partages:0.6b<br>Unterminated string starting at: line 1 column 990 (char 989)</td><td>Traitement habituel · avant son admission, elle prenait déjà le produit z le matin</td>
+            <td>—</td><td>2.35 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>Traitement habituel · avant son admission, elle prenait déjà le produit z le matin</td>
+            <td>produit · produit z<br>rythme · produit z · matin</td><td>1.70 s</td></tr></table></div></details><details><summary><span>0 / 3 avec écart</span>07 &nbsp; rx</summary>
+        <p>Je prescris du paracétamol pendant quatre jours.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>8.52 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>—</td>
+            <td>—</td><td>1.33 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>1.13 s</td></tr></table></div></details><details><summary><span>1 / 3 avec écart</span>08 &nbsp; deux</summary>
+        <p>Je prescris paracétamol et ibuprofène pendant quatre jours.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>24.33 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>produit · ibuprofène</td>
+            <td>—</td><td>1.92 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>—</td>
+            <td>—</td><td>2.57 s</td></tr></table></div></details><details><summary><span>2 / 3 avec écart</span>09 &nbsp; lien</summary>
+        <p>Je prescris le produit P. Un comprimé chaque soir pendant deux semaines.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>25.67 s</td></tr><tr><td>fyrstain-partages:0.6b<br>Unterminated string starting at: line 1 column 61 (char 60)</td><td>produit · produit p<br>dose · produit p · un comprimé<br>rythme · produit p · chaque soir<br>duree_texte · produit p · 2 semaines</td>
+            <td>—</td><td>12.57 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>dose · produit p · un comprimé<br>rythme · produit p · chaque soir<br>duree_texte · produit p · 2 semaines</td>
+            <td>produit · un comprimé<br>dose · un comprimé · un comprimé<br>rythme · un comprimé · chaque soir<br>duree_texte · un comprimé · 2 semaines</td><td>2.85 s</td></tr></table></div></details><details><summary><span>2 / 3 avec écart</span>10 &nbsp; duree absente</summary>
+        <p>Je prescris le produit L le soir.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>9.59 s</td></tr><tr><td>fyrstain-partages:0.6b<br>Unterminated string starting at: line 1 column 61 (char 60)</td><td>produit · produit l<br>rythme · produit l · le soir</td>
+            <td>—</td><td>2.62 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>rythme · produit l · le soir</td>
+            <td>—</td><td>1.17 s</td></tr></table></div></details><details><summary><span>1 / 3 avec écart</span>11 &nbsp; incertitude</summary>
+        <p>La patiente rapporte une éruption après le produit V, le lien reste incertain.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>5.26 s</td></tr><tr><td>fyrstain-partages:0.6b<br></td><td>—</td>
+            <td>—</td><td>1.20 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>Allergies · la patiente rapporte une éruption après le produit v, le lien reste incertain</td>
+            <td>À relire · la patiente rapporte une éruption après le produit v, le lien reste incertain</td><td>0.54 s</td></tr></table></div></details><details><summary><span>2 / 3 avec écart</span>12 &nbsp; contexte</summary>
+        <p>Une exérèse a été réalisée. Elle peut rentrer chez elle cet après-midi.</p><div class="scroll"><table><tr><th>Modèle</th><th>Manquants</th><th>Inattendus</th><th>Temps</th></tr><tr><td>qwen2.5:7b<br></td><td>—</td>
+            <td>—</td><td>4.39 s</td></tr><tr><td>fyrstain-partages:0.6b<br>Unterminated string starting at: line 1 column 990 (char 989)</td><td>Actes et examens · une exérèse a été réalisée<br>Synthèse du séjour · elle peut rentrer chez elle cet après-midi</td>
+            <td>—</td><td>3.06 s</td></tr><tr><td>fyrstain-partages:1.7b<br></td><td>Synthèse du séjour · elle peut rentrer chez elle cet après-midi</td>
+            <td>À relire · elle peut rentrer chez elle cet après-midi</td><td>0.48 s</td></tr></table></div></details><h2>Comment lire les résultats</h2>
+    <p>Un élément correspond à une citation associée à sa rubrique, à un produit ou à un attribut lié à ce produit. Les comparaisons ignorent la casse et la ponctuation finale. La précision mesure la part correcte des éléments proposés. Le rappel mesure la part des éléments attendus retrouvée. Le F1 combine ces deux indicateurs en regroupant les éléments de tous les cas.</p>
+    <p>Les erreurs techniques comptent comme des omissions. Le test porte sur le texte et les règles du worker, sans Whisper, HAPI ni relecture médicale. Les références ont été préparées pour le POC. Il faut une évaluation indépendante avant toute conclusion clinique.</p>
+    <p>Code et corpus du test &nbsp; <code>8205d45e804c83b9ea63d4352a31d0a2151d4f5edd2ba7afe76dce49d312a95e</code></p></html>

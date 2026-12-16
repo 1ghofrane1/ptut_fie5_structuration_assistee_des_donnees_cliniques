@@ -1,0 +1,26 @@
+{
+  "document": 313,
+  "entree": "e4bd3d7b7aaebf3017d706982aadb351bf1df8d1f24f1747ef564e2aedcf07ce",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 6.29,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:31:53.4445519Z",
+    "response": " {\"motif\": \"Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.\", \"cote\": \"gauche\", \"allergies\": null, \"conclusion\": \"Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.\", \"controle\": \"23/11/2025\", \"prescriptions\": [{\"nom\": \"PARACÉTAMOL\", \"dose\": \"1 g ×3/j\", \"rythme\": \"si douleur\", \"duree\": null, \"condition\": null}, {\"nom\": \"AMLODIPINE\", \"dose\": \"5 mg/j\", \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"PERINDOPRIL\", \"dose\": \"4 mg/j\", \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"Collyre oculaire habituel\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"Soins de pansement par IDE à domicile toutes les 48h jusqu'à cicatrisation complète\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"Mobilisation douce de l'épaule gauche\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 6285997300,
+    "load_duration": 5498200,
+    "prompt_eval_count": 1988,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 573104000,
+    "eval_count": 392,
+    "eval_duration": 5680869000
+  }
+}

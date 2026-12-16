@@ -1,0 +1,26 @@
+{
+  "document": 54,
+  "entree": "9e09be5b30dc338600050f60b664e3d9b32b12c23c1c1b5505afa8d28d90216a",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+  "secondes": 39.1,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T13:59:47.105566Z",
+    "response": " ```json\n{\n  \"motif\": \"Changement de prothèse bilatérale\",\n  \"cote\": \"bilatéral\",\n  \"allergies\": null,\n  \"conclusion\": \"Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1. Suites opératoires simples RAD avec 4 jours d'hospitalisation avec antalgiques simples, pansements par IDE /48h, consignes de reconsultation aux UGO et consultation post opératoire prévue\",\n  \"controle\": \"16/09/2020\",\n  \"prescriptions\": [\n    {\n      \"nom\": \"PARACETAMOL\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"contention mammaire\",\n      \"dose\": null,\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"soins infirmiers post-opératoires\",\n      \"dose\": null,\n      \"rythme\": \"tous les 48h jusqu'à cicatrisation complète\",\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 39100540700,
+    "load_duration": 7083300,
+    "prompt_eval_count": 1023,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 830943000,
+    "eval_count": 329,
+    "eval_duration": 38179514000
+  }
+}

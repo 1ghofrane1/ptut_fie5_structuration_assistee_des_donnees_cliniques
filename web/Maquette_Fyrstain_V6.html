@@ -13,7 +13,7 @@
 </style></head><body>
 <header class="logo"><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true">∿</span>Fyrstain <span class="subbrand">Lettre de liaison</span></div><span class="demo">Démonstration · patiente fictive</span></div></header>
 <div id="etat-service" hidden role="status" aria-live="polite"></div>
-<main class="wrap"><nav id="steps" class="steps" aria-label="Étapes de la lettre de sortie"></nav><div id="context"></div><section id="view"></section><div class="footer"><details id="techinfo"><summary>Fonctionnement de la maquette</summary><p>Le cas est fictif. En mode HAPI, les prescriptions passent par $populate et $extract. Les autres rubriques sont relues localement. Le contrôle HDR précède le dépôt. Les fichiers audio importés et les dictées au micro sont transcrits par le serveur local.</p><label>Jeu de valeurs des substances sur HAPI (URL canonique)<input type="url" placeholder="URL fournie par le projet" onchange="valeurTerminologie=this.value.trim()"></label></details><button class="ghost" id="reset">Recommencer le cas</button></div><span aria-live="polite" class="sr-only" id="announce"></span></main>
+<main class="wrap"><nav id="steps" class="steps" aria-label="Étapes de la lettre de sortie"></nav><div id="context"></div><section id="view"></section><div class="footer"><details id="techinfo"><summary>Fonctionnement de la maquette</summary><p>Le cas est fictif. En mode HAPI, les prescriptions passent par $populate et $extract. Les autres rubriques sont relues localement. Le contrôle HDR précède le dépôt. Les fichiers audio importés et les dictées au micro sont transcrits par le serveur local.</p><label>Jeu de valeurs des substances sur HAPI (URL canonique)<input type="url" placeholder="Facultatif, sinon tx.fhir.org" onchange="valeurTerminologie=this.value.trim();rechercheEnCours++;render()"></label></details><button class="ghost" id="reset">Recommencer le cas</button></div><span aria-live="polite" class="sr-only" id="announce"></span></main>
 <script>
 
 'use strict';
@@ -88,6 +88,7 @@ async function startMic(){
 function stopMic(){if(micSession?.recorder?.state==='recording'){micSession.recorder.stop();$('#mic').disabled=true}}
 async function replaceAudio(blob, name) {
   if (audioURL) URL.revokeObjectURL(audioURL);
+  texteSansAudio=false;
   audioURL = URL.createObjectURL(blob);
   audioName = name;
   changeText('');
@@ -131,7 +132,7 @@ async function replaceAudio(blob, name) {
   }
 }
 function loadAudio(file){if(file&&!micSession&&canReplace())replaceAudio(file,file.name)}
-function printValue(r){return r.med?medKeys.map((k,j)=>r.value[j]?k+' : '+(j===4&&jours(r.value[j])?jours(r.value[j])+' jour(s)':r.value[j]):'').filter(Boolean).join(' · '):r.value.trim()||'Non renseigné'}
+function printValue(r){return r.med?medKeys.map((k,j)=>r.value[j]?k+' : '+(j===4&&duree(r.value[j])?libelleDuree(duree(r.value[j])):r.value[j]):'').filter(Boolean).join(' · '):r.value.trim()||'Non renseigné'}
 const clinical=new Set(['Allergies','Traitement habituel','Événement indésirable','Portage BMR ou BHRe','Produits sanguins','Dispositif implantable']);
 const isNeg=s=>/\b(?:aucun\w*|sans|pas de|pas d[’']|absence de|ne .* pas)\b/i.test(s);
 const unsure=s=>/possible|probable|suspect|incertain|doute|éventuel|sans certitude|à confirmer|à vérifier|peut-être|\baurait\b|\bsemblerait\b|\bnon confirm|\bne sait (?:plus )?(?:pas )?si\b|\bne peut pas confirmer\b|\?/i.test(s);
@@ -152,15 +153,16 @@ function evalRow(r){
  if(r.deleted)return 'Supprimé';
  if(!r.done)return !r.source&&!r.added?'Absent':(unsure(r.source)||isNeg(r.source)||(r.med&&(!r.initial[0]||!r.initial[4])))?'Incertain':'Proposé';
  if(!r.med&&!r.value.trim())return 'Vide confirmé';const actions=decisionsChamps(r).filter(x=>x&&x!=='Accepté');if(actions.length&&actions.every(x=>x==='Ajouté'))return 'Ajouté';
- return r.added?'Ajouté':(r.codingChanged||JSON.stringify(r.initial)!==JSON.stringify(r.value))?'Corrigé':'Accepté';
+ return r.added?'Ajouté':(r.codingChanged||etatModifie(r)||JSON.stringify(r.initial)!==JSON.stringify(r.value))?'Corrigé':'Accepté';
 }
 function assertion(i,v){rows[i].meaning=v;dirty(i)}
 function statusBadge(status){return '<span class="badge state" data-status="'+status+'">'+status+'</span>'}
 const evaluationFilters = [
  ['all','Toutes les rubriques'],['changed','Interventions'],['uncertain','Incertitudes cliniques'],['empty','Vides confirmés']
 ];
+function etatModifie(r){return (r.initialMeaning||'')!==(r.meaning||'')}
 function wasChanged(r){
- return r.added || r.deleted || r.codingChanged || JSON.stringify(r.initial)!==JSON.stringify(r.value);
+ return r.added || r.deleted || r.codingChanged || etatModifie(r) || JSON.stringify(r.initial)!==JSON.stringify(r.value);
 }
 function stillUncertain(r){
  return !r.med && !r.deleted && r.meaning==='Information incertaine' && !!r.value.trim();
@@ -203,6 +205,22 @@ const loinc=(code,text)=>({coding:[{system:'http://loinc.org',code}],text});
 const local=(code,text)=>({coding:[{system:'urn:example:centre-demo:rubriques',code}],text});
 const secCodes={'Motif':'46239-0','Synthèse du séjour':'8648-8','Actes et examens':'10185-7','Allergies':'48765-2','Traitement habituel':'10160-0','Planification des soins':'18776-5','Prescription':'75311-1'};
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function recitFHIR(r){
+ switch(r.resourceType){
+   case 'Patient': return r.name[0].given.join(' ')+' '+r.name[0].family+' · naissance le '+r.birthDate;
+   case 'Practitioner': return r.name[0].text;
+   case 'Organization': return r.name;
+   case 'Encounter': return 'Séjour ambulatoire du '+r.period.start+' au '+r.period.end+' · sortie vers '+r.hospitalization.dischargeDisposition.text;
+   case 'Composition': return r.title+' · '+r.date+' · '+stay.author;
+   case 'Procedure': return 'Acte réalisé · '+r.code.text;
+   case 'Condition': return 'Diagnostic confirmé · '+r.code.text;
+   case 'MedicationRequest': return r.dosageInstruction[0].text;
+   case 'AllergyIntolerance': return r.code.text+' · '+(r.verificationStatus.coding[0].code==='confirmed'?'information confirmée':'information à confirmer');
+   case 'QuestionnaireResponse': return rows.map(r=>r.name+' — '+evalRow(r)).join(' · ');
+   case 'Provenance': return r.activity.text+' · '+stay.author+' · '+r.recorded;
+   default: throw Error('Ressource sans résumé prévu : '+r.resourceType);
+ }
+}
 function makeBundle(extraits=null){
  const entry=[];const record=(resource)=>{const id=crypto.randomUUID();entry.push({fullUrl:'urn:uuid:'+id,resource:{id,language:'fr',...resource}});return {reference:'urn:uuid:'+id}};
  const subject=record({resourceType:'Patient',identifier:[{system:'urn:example:centre-demo:ipp',value:'0000421'}],name:[{use:'usual',family:'Martin',given:['Camille']},{use:'maiden',family:'Durand',given:['Camille']}],birthDate:'1972-05-18',gender:'female'});
@@ -220,16 +238,24 @@ function makeBundle(extraits=null){
  if(r.med){
 
  const [drug,dose,freq,route,dur,condition]=r.value;
- const rx=extraits?structuredClone(extraits.get(r.rxId)):{resourceType:'MedicationRequest',status:'draft',intent:'order',medicationCodeableConcept:{text:drug},dosageInstruction:[{timing:{repeat:{boundsDuration:quantite(jours(dur))}}}]};
+ const rx=extraits?structuredClone(extraits.get(r.rxId)):{resourceType:'MedicationRequest',status:'draft',intent:'order',medicationCodeableConcept:{text:drug},dosageInstruction:[{timing:{repeat:{boundsDuration:duree(dur)}}}]};
  // Les champs complémentaires relus restent dans le texte de la posologie.
  const instruction=rx.dosageInstruction[0];
  instruction.text=text;
  if(route)instruction.route={text:route};
  if(freq)instruction.timing.code={text:freq};
  if(condition)instruction.asNeededCodeableConcept={text:condition};
+ if(r.coding)rx.medicationCodeableConcept=codage(r);
  delete rx.id;
  section.entry=[record({...rx,subject,encounter,requester:author})];
 
+ }else if(r.name==='Motif'&&r.coding){
+   const diagnostic=record({resourceType:'Condition',subject,encounter,code:codage(r),
+     verificationStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/condition-ver-status',code:'confirmed'}]}});
+   sec.push({title:'Diagnostic du séjour',code:loinc('11535-2','Diagnostic du séjour'),
+     text:narrative(r.coding.display),entry:[diagnostic]});
+ }else if(r.name==='Actes et examens'&&r.coding){
+   section.entry=[record({resourceType:'Procedure',status:'completed',subject,encounter,code:codage(r)})];
  }else if(clinical.has(r.name)){
  const meaning=r.value.trim()?r.meaning:'Non renseigné';
  qa.push({linkId:slug(r.name),text:r.name,item:[{linkId:slug(r.name)+'-etat',answer:[{valueString:meaning}]},...(r.value.trim()?[{linkId:slug(r.name)+'-valeur',answer:[{valueString:r.value}]}]:[])]});
@@ -237,7 +263,7 @@ function makeBundle(extraits=null){
   const nka=meaning==='Absence explicite'&&noKnownAllergy(r.value);
   if(nka||['Présence confirmée','Information incertaine'].includes(meaning)){
    const substance=r.value.match(/\bproduit\s+(?:fictif\s+)?[a-z]\b/i)?.[0];
-   const code=nka?{text:r.value,coding:[{system:'http://snomed.info/sct',code:'716186003',display:'No Known Allergy (situation)'}]}:{text:r.coding?.label||substance||r.value,...(r.coding?{coding:[{system:r.coding.system,code:r.coding.code,display:r.coding.display}]}:{})};
+   const code=nka?{text:r.value,coding:[{system:'http://snomed.info/sct',code:'716186003',display:'No Known Allergy (situation)'}]}:{text:r.coding?.label||substance||r.value,...(r.coding?{coding:[{system:r.coding.system,code:r.coding.code,display:r.coding.display,version:r.coding.version}]}:{})};
    section.entry=[record({resourceType:'AllergyIntolerance',clinicalStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical',code:'active'}]},patient:subject,code,verificationStatus:{coding:[{system:'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification',code:nka||meaning==='Présence confirmée'&&!unsure(r.value)?'confirmed':'unconfirmed'}]}})];
   }
  }
@@ -249,6 +275,13 @@ function makeBundle(extraits=null){
  for(const [i,r] of rows.entries()){
  const fields=r.med?medKeys:['Contenu'];const before=r.med?r.initial:[r.initial];const after=r.med?r.value:[r.value];
  const child=[{linkId:'decision',answer:[{valueString:evalRow(r)}]}];
+ if(r.rxId)child.push({linkId:'rx-id',answer:[{valueString:r.rxId}]});
+ if(r.initialMeaning)child.push({linkId:'etat-initial',answer:[{valueString:r.initialMeaning}]});
+ if(!r.deleted&&r.meaning)child.push({linkId:'etat-relu',answer:[{valueString:r.meaning}]});
+ if(!r.deleted&&r.coding){
+   const {system,code,version,display}=r.coding;
+   child.push({linkId:'code-relu',answer:[{valueCoding:{system,code,version,display}}]});
+ }
  if(r.source)child.push({linkId:'source',answer:[{valueString:r.source}]});
  for(const [j,label] of fields.entries()){const item=[];
  if(before[j])item.push({linkId:'initial',answer:[{valueString:before[j]}]});
@@ -256,7 +289,7 @@ function makeBundle(extraits=null){
  if(item.length)child.push({linkId:'champ-'+j,text:label,item});}
  qa.push({linkId:'ligne-'+i,text:r.name,item:child});
  }
- if(qa.length){const qr=record({resourceType:'QuestionnaireResponse',status:'completed',subject,encounter,author,item:qa});sec.push({title:'Trace de la relecture médicale',code:local('relecture','Relecture clinique'),text:narrative('Le formulaire associé conserve les propositions initiales et les décisions de relecture.'),entry:[qr]})}
+ if(qa.length){const qr=record({resourceType:'QuestionnaireResponse',status:'completed',authored:stamp,subject,encounter,author,item:qa});sec.push({title:'Trace de la relecture médicale',code:local('relecture','Relecture clinique'),text:narrative('Le formulaire associé conserve les propositions initiales et les décisions de relecture.'),entry:[qr]})}
 const comp = record({
   resourceType: 'Composition',
   status: 'final',
@@ -277,7 +310,8 @@ const comp = record({
   section: sec
 });
 
-entry.unshift(entry.pop()); record({resourceType:'Provenance',target:[comp],recorded:stamp,activity:{text:'Validation médicale simulée après relecture'},agent:[{who:author}]});
+entry.unshift(entry.pop()); record({resourceType:'Provenance',target:[comp],recorded:stamp,activity:{coding:[{system:'http://terminology.hl7.org/CodeSystem/v3-DataOperation',code:'CREATE'}],text:'Création de la lettre après validation médicale simulée'},agent:[{who:author}]});
+ for(const {resource} of entry)resource.text=narrative(recitFHIR(resource));
  return {resourceType:'Bundle',language:'fr',identifier:{system:'urn:example:centre-demo:lettre',value:crypto.randomUUID()},type:'document',timestamp:stamp,entry};
 }
 
@@ -300,7 +334,7 @@ const ready=()=>!!rows&&rows.some(r=>r.name==='Synthèse du séjour'&&!r.deleted
 const notify=t=>{$('#announce').textContent=t};
 function formatDate(s){return s?s.split('-').reverse().join('/'):'—'}
 function heading(t,desc=''){return '<div class="section-head"><h1 id="title" tabindex="-1">'+t+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div>'}
-function reset(){depot=null;reponseSDC=null;$('#etat-service').hidden=true;backToLetter=null;closeMic();if(audioURL)URL.revokeObjectURL(audioURL);stay=initialStay();bundle=null;page=0;confirmed=false;transcript=initialText;rows=null;valid=false;audioURL='';audioName='';opened=null;emptyRx=false;render()}
+function reset(){texteSansAudio=false;depot=null;reponseSDC=null;$('#etat-service').hidden=true;backToLetter=null;closeMic();if(audioURL)URL.revokeObjectURL(audioURL);stay=initialStay();bundle=null;page=0;confirmed=false;transcript=initialText;rows=null;valid=false;audioURL='';audioName='';opened=null;emptyRx=false;render()}
 function go(n){if(n<0||n>4||(n===1&&!confirmed)||(n===2&&!rows)||(n===3&&!ready())||(n===4&&!valid))return;if(micSession){if(!confirm('Quitter la dictée en cours ?'))return;closeMic()}backToLetter=null;page=n;render();$('#title')?.focus();window.scrollTo(0,0)}
 function changeText(v){depot=null;reponseSDC=null;$('#etat-service').hidden=true;transcript=v;rows=null;valid=false;bundle=null;emptyRx=false;opened=null;$('#prepare').disabled=!v.trim();nav()}
 function canReplace(){return (!rows&&(!transcript.trim()||transcript===initialText))||confirm('Remplacer la dictée et reprendre la relecture depuis le début ?')}
@@ -312,35 +346,91 @@ function confirmPatient(){if(issues().length)return;confirmed=true;go(1)}
 function stayForm(){return '<details class="box" id="stayEditor"><summary>Modifier les informations du séjour</summary><div class="inputs">'+Object.entries(stayLabels).map(([k,label])=>'<label>'+safe(label)+'<input type="'+(['start','end','written'].includes(k)?'date':'text')+'" value="'+safe(stay[k])+'" data-stay="'+k+'" onchange="updateStay(this.dataset.stay,this.value)"></label>').join('')+'</div></details>'}
 function updateStay(k,v){const open=$('#stayEditor')?.open,del=$('#delivery')?.open;stay[k]=v;valid=false;bundle=null;if(page===0)confirmed=false;render();if(open)$('#stayEditor').open=true;if(del&&$('#delivery'))$('#delivery').open=true;document.querySelector('[data-stay="'+k+'"]')?.focus()}
 function render(){document.body.dataset.page=page;nav();$('#context').innerHTML=page?'<div class="context"><strong>Camille Martin</strong><span>Née Durand · 18/05/1972</span><span>IPP 0000421 · Centre Démo</span><span>Sortie '+formatDate(stay.end)+'</span></div>':'';$('#view').innerHTML=page===0?identityView():page===1?showDictation():page===2?review():page===3?letter():evaluation()}
-function blockers(r){if(r.name==='Synthèse du séjour'&&!r.value.trim())return ['Synthèse du séjour requise pour le profil HDR'];if(r.deleted)return [];if(r.med)return [!r.value[0].trim()?'Produit':'',!jours(r.value[4])?'Durée':''].filter(Boolean);if(r.name==='Passage libre'&&passageCliniqueLibre(r.value))return ['Classer cette information clinique avant approbation'];if(!clinical.has(r.name)||!r.value.trim())return [];if(!r.meaning)return ['Interprétation'];if((unsure(r.value)&&r.meaning!=='Information incertaine')||(isNeg(r.value)&&!unsure(r.value)&&r.meaning!=='Absence explicite'))return ['Vérifier le texte et l’interprétation'];return []}
+function blockers(r){if(r.name==='Synthèse du séjour'&&!r.value.trim())return ['Synthèse du séjour requise pour le profil HDR'];if(r.deleted)return [];if(r.med)return [!r.value[0].trim()?'Produit':'',!duree(r.value[4])?'Durée':''].filter(Boolean);if(r.name==='Passage libre'&&passageCliniqueLibre(r.value))return ['Classer cette information clinique avant approbation'];if(!clinical.has(r.name)||!r.value.trim())return [];if(!r.meaning)return ['Interprétation'];if((unsure(r.value)&&r.meaning!=='Information incertaine')||(isNeg(r.value)&&!unsure(r.value)&&r.meaning!=='Absence explicite'))return ['Vérifier le texte et l’interprétation'];return []}
 function alerts(g){return entries(g).filter(({r})=>!r.done&&!r.deleted&&(blockers(r).length||r.name==='Allergies'&&r.meaning==='Information incertaine'||r.name==='Passage libre')).length}
 function summary(g){const list=entries(g).map(x=>x.r).filter(r=>!r.deleted);if(!list.length)return g.id==='rx'?'Aucune prescription renseignée.':'Toutes les propositions ont été retirées.';
  if(g.id==='rx')return list.map(r=>(r.value[0]||'Produit non renseigné')+' · '+[r.value[1],r.value[2],r.value[3],r.value[4]||'durée à compléter',r.value[5]].filter(Boolean).join(' · ')).join('\n');
  const missing=list.filter(r=>!r.value.trim()).map(r=>r.name);return list.filter(r=>r.value.trim()).map(r=>r.value.trim()).concat(missing.length?'Non renseigné : '+missing.join(', ')+'.':[]).join(' ')}
-function status(g){const manque=entries(g).filter(({r})=>r.med&&!r.deleted&&!jours(r.value[4])).length;if(manque)return '<span class="pill alert">'+manque+' durée'+(manque>1?'s':'')+' à compléter</span>';if(groupDone(g))return '<span class="pill ok">✓ Relu</span>';if(entries(g).some(({r})=>blockers(r).length))return '<span class="pill alert">À compléter</span>';if(alerts(g))return '<span class="pill alert">À vérifier</span>';return '<span class="pill">À relire</span>'}
+function status(g){const manque=entries(g).filter(({r})=>r.med&&!r.deleted&&!duree(r.value[4])).length;if(manque)return '<span class="pill alert">'+manque+' durée'+(manque>1?'s':'')+' à compléter</span>';if(groupDone(g))return '<span class="pill ok">✓ Relu</span>';if(entries(g).some(({r})=>blockers(r).length))return '<span class="pill alert">À compléter</span>';if(alerts(g))return '<span class="pill alert">À vérifier</span>';return '<span class="pill">À relire</span>'}
 function review(){return heading('Relecture médicale','Validez chaque section après lecture.')+activeGroups().map(groupView).join('')+'<div class="actionbar"><span id="progress" class="progress">'+progressText()+'</span><button class="button primary" id="preview" '+(ready()?'':'disabled')+' onclick="go(3)">Relire la lettre →</button></div>'}
 function progressText(){const list=activeGroups();return list.filter(groupDone).length+' / '+list.length+' sections relues'}
 function toggleGroup(id){opened=opened===id?null:id;render();$('#edit-'+id)?.focus({preventScroll:true})}
 function fixGroup(id){opened=id;render();const pane=$('#detail-'+id);(pane.querySelector('[aria-invalid="true"]')||pane.querySelector('input,textarea,select,button'))?.focus()}
 function groupFor(r){return groups.find(g=>g.pick(r))}
-function setVal(i,j,v,el){const r=rows[i];if(r.med){r.value[j]=v;el.setAttribute('aria-invalid',String((j===0&&!v.trim()||j===4&&!jours(v))))}else{r.value=v;if(clinical.has(r.name)){r.meaning=unsure(v)?'Information incertaine':isNeg(v)?'Absence explicite':'';const sel=$('#meaning'+i);if(sel)sel.value=r.meaning;if(r.name==='Allergies'){r.coding=null;$('#chosen'+i).textContent='Aucune substance sélectionnée.';$('#lookup'+i).value=''}}}r.done=false;touch(groupFor(r))}
-function setMeaning(i,v){rows[i].meaning=v;rows[i].done=false;touch(groupFor(rows[i]))}
+function setVal(i,j,v,el){const r=rows[i];if(r.med){r.value[j]=v;el.setAttribute('aria-invalid',String((j===0&&!v.trim()||j===4&&!duree(v))))}else{r.value=v;if(clinical.has(r.name)){r.meaning=unsure(v)?'Information incertaine':isNeg(v)?'Absence explicite':'';const sel=$('#meaning'+i);if(sel)sel.value=r.meaning;}}
+ if(domaines[r.name]&&(!r.med||j===0)){
+   if(r.coding)r.codingChanged=true;
+   r.coding=null;
+   if($('#lookup'+i)){clearSuggestions(i);$('#chosen'+i).textContent='Aucun code sélectionné.';$('#lookup'+i).value=''}
+ }
+ r.done=false;touch(groupFor(r))}
+function setMeaning(i,v){rows[i].meaning=v;if(rows[i].coding&&(!v||v==='Absence explicite'))retirerCode(i);rows[i].done=false;touch(groupFor(rows[i]))}
+// Extrait indicatif uniquement, jamais injecté dans la lettre approuvée.
+function conclusionSource(texte){
+ const titres=[...texte.matchAll(/^[ \t]*(?:en[ \t]+)?conclusion\b(?:[ \t]*\/[ \t]*synthèse)?[ \t]*:?[ \t]*/gim)];
+ if(titres.length!==1)return '';
+ const apres=texte.slice(titres[0].index+titres[0][0].length).trim();
+ return apres.split(/^[ \t]*(?:signataire\b|signature\b|ordonnance\b|traitement de sortie\b|rendez-vous\b|suivi\s*:|consultation (?:le|prévue)\b)/im)[0].trim();
+}
+function aideSynthese(){
+ const extrait=conclusionSource(transcript);
+ if(!extrait)return '';
+ return '<details class="source" open><summary>Conclusion repérée dans le texte source</summary><p>Comparez ce passage à la synthèse. Vérifiez ses limites avant de reprendre des éléments.</p><blockquote>'+safe(extrait)+'</blockquote></details>';
+}
 function source(r){return (r.sourceLarge ? '<p>Vérifier cette proposition dans la dictée originale.</p>' : '')+'<details class="source"><summary>Phrase dictée</summary><blockquote>'+safe(r.source||'Aucune mention dans la dictée.')+'</blockquote></details>'}
 function editor(g){return entries(g).map(({r,i})=>{if(r.deleted)return '<article>'+safe(r.name)+' · retiré '+btn('Rétablir','delRow('+i+',false)')+'</article>';
- const text=r.med?'<div class="druggrid">'+medKeys.map((k,j)=>(r.med&&![0,4].includes(j)&&!r.initial[j]&&!r.value[j])?'':'<label>'+k+'<input autocomplete="off" aria-invalid="'+((j===0&&!r.value[0].trim()||j===4&&!jours(r.value[4])))+'" value="'+safe(r.value[j])+'" oninput="setVal('+i+','+j+',this.value,this)"></label>').join('')+'</div>':'<label>Contenu proposé<textarea rows="2" oninput="setVal('+i+',null,this.value,this)">'+safe(r.value)+'</textarea></label>';
+ const text=r.med?'<div class="druggrid">'+medKeys.map((k,j)=>'<label>'+k+(j===4?' (ex. 3 jours, 2 semaines, 1 mois)':'')+'<input autocomplete="off" aria-invalid="'+((j===0&&!r.value[0].trim()||j===4&&!duree(r.value[4])))+'" value="'+safe(r.value[j])+'" oninput="setVal('+i+','+j+',this.value,this)"></label>').join('')+'</div>':'<label>Contenu proposé<textarea rows="2" oninput="setVal('+i+',null,this.value,this)">'+safe(r.value)+'</textarea></label>';
  const disp=clinical.has(r.name)?'<label>Interprétation<select id="meaning'+i+'" onchange="setMeaning('+i+',this.value)">'+['','Présence confirmée','Absence explicite','Information incertaine'].map(x=>'<option value="'+safe(x)+'" '+(r.meaning===x?'selected':'')+'>'+safe(x||'Non renseignée')+'</option>').join('')+'</select></label>':'';
- return '<article><h3>'+safe(r.med?r.value[0]||'Prescription ajoutée':r.name)+'</h3>'+text+(r.name==='Synthèse du séjour'&&!r.value.trim()?'<p class="note">Cette synthèse est requise par le profil HDR. Renseignez uniquement des faits vérifiés pour ce cas fictif.</p>':'')+disp+(r.name==='Allergies'?lookup(i,r):'')+source(r)+(r.name==='Synthèse du séjour'?'':'<button class="ghost" onclick="delRow('+i+',true)">Retirer de la lettre</button>')+'</article>'
+ return '<article><h3>'+safe(r.med?r.value[0]||'Prescription ajoutée':r.name)+'</h3>'+(r.name==='Synthèse du séjour'?aideSynthese():'')+text+(r.name==='Synthèse du séjour'&&!r.value.trim()?'<p class="note">Cette synthèse est requise par le profil HDR. Renseignez uniquement des faits vérifiés pour ce cas fictif.</p>':'')+disp+(domaines[r.name]&&(connecte||r.name==='Allergies')?lookup(i,r):'')+source(r)+(r.name==='Synthèse du séjour'?'':'<button class="ghost" onclick="delRow('+i+',true)">Retirer de la lettre</button>')+'</article>'
  }).join('')+(g.id==='rx'?btn('Ajouter une prescription','addMed()'):'')+'<div class="endbar">'+btn('Valider cette section','approveGroup(\''+g.id+'\')',false,true)+'</div>'}
 function delRow(i,v){const r=rows[i];if(r.name==='Synthèse du séjour')return;r.deleted=v;r.done=false;valid=false;bundle=null;render();$('#edit-'+groupFor(r).id).focus({preventScroll:true})}
 function addMed(){rows.push({rxId:'rx-'+crypto.randomUUID(),name:'Prescription',med:true,added:true,value:medKeys.map(()=>''),initial:medKeys.map(()=>''),done:false,source:''});emptyRx=false;valid=false;bundle=null;opened='rx';render();$('#detail-rx article:last-of-type input')?.focus()}
-function lookup(i,r){return '<label>Rechercher une substance par nom<input id="lookup'+i+'" autocomplete="off" placeholder="Ex. pénicilline" oninput="searchCode('+i+',this.value)"></label><div class="code-results" id="codes'+i+'"></div><small id="chosen'+i+'">'+safe(r.coding?'Substance sélectionnée : '+r.coding.label+'.':'Aucune substance sélectionnée.')+'</small>'}
+const domaines={
+ 'Allergies':['Substance','105590001','pénicilline'],
+ 'Motif':['Diagnostic','64572001','breast cancer'],
+ 'Actes et examens':['Acte réalisé','71388002','lumpectomy'],
+ 'Prescription':['Médicament','763158003','paracetamol']
+};
+function lookup(i,r){
+ const [nom,,exemple]=domaines[r.name];
+ const aide=connecte&&!(r.name==='Allergies'&&valeurTerminologie)
+   ? 'Recherche publique sur tx.fhir.org. Saisissez seulement le terme, en français ou en anglais.' : '';
+ return '<label>'+nom+' à coder<input id="lookup'+i+'" autocomplete="off" placeholder="Ex. '+exemple+'" oninput="clearSuggestions('+i+')"></label>'+
+ '<small>'+aide+'</small> '+btn('Rechercher','searchCode('+i+')')+
+ '<div role="status" class="code-results" id="codes'+i+'"></div><small id="chosen'+i+'">'+
+ (r.coding?safe(r.coding.label+' ('+r.coding.code+')')+btn('Retirer le code','retirerCode('+i+')'):'Aucun code sélectionné.')+'</small>';
+}
+function retirerCode(i){
+ const r=rows[i];
+ r.coding=null;r.codingChanged=true;r.done=false;valid=false;bundle=null;render();
+}
+const mention=r=>(r.med?r.value[0]:r.value).trim();
+function codage(r){
+ const {system,code,display,version}=r.coding;
+ return {coding:[{system,code,display,version}],text:mention(r)};
+}
+function clearSuggestions(i){
+ rechercheEnCours++;
+ suggestionsParLigne.delete(rows[i]);
+ $('#codes'+i).replaceChildren();
+}
+const produitFictif=texte=>/\bproduit\s+(?:fictif\s+)?[a-z]\b/i.test(texte);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
-function chooseCode(i,k){const r=rows[i],o=suggestionsParLigne.get(r)?.[k];if(!o||/produit fictif c/i.test(r.value))return;if(!r.meaning||r.meaning==='Absence explicite'){notify('Précisez d’abord une allergie possible ou confirmée.');$('#meaning'+i).focus();return}
- const prev=r.coding?.label||(/produit fictif C/i.test(r.value)?'produit fictif C':'');if(prev&&r.value.toLowerCase().includes(prev.toLowerCase())){const start=r.value.toLowerCase().indexOf(prev.toLowerCase());r.value=r.value.slice(0,start)+o.label+r.value.slice(start+prev.length)}else if(!norm(r.value).includes(norm(o.label))){if(r.value.trim()&&!confirm('Remplacer le texte de la rubrique par une mention de '+o.label+' avec le degré de certitude sélectionné ?'))return;r.value=(r.meaning==='Information incertaine'?'Allergie possible à ':'Allergie confirmée à ')+o.label+'.'}
- r.codingChanged=r.coding?.code!==o.code||r.codingChanged;r.coding=o;r.done=false;bundle=null;valid=false;render();$('#lookup'+i)?.focus({preventScroll:true});notify('Substance sélectionnée : '+o.label)}
+function chooseCode(i,k){
+ const r=rows[i],o=suggestionsParLigne.get(r)?.[k];
+ if(!o||!mention(r)||produitFictif(mention(r)))return;
+ if(r.name==='Allergies'&&(!r.meaning||r.meaning==='Absence explicite')){
+   notify('Précisez une allergie possible ou confirmée.');$('#meaning'+i).focus();return;
+ }
+ const question=r.name==='Actes et examens'?'Confirmez-vous que cet acte a été réalisé ?':
+   r.name==='Motif'?'Confirmez-vous ce diagnostic pour le séjour ?':'Associer ce code au texte relu ?';
+ if(!confirm(question+'\n'+o.label+' ('+o.code+')\n'+mention(r)))return;
+ r.codingChanged=true;r.coding=o;r.done=false;bundle=null;valid=false;render();
+ $('#lookup'+i)?.focus({preventScroll:true});notify('Code sélectionné : '+o.label);
+}
 function delivery(){return '<details class="box" id="delivery"><summary>Remise et envoi simulés</summary>'+[['hand','Lettre remise à la patiente'],['send','Lettre envoyée au médecin traitant']].map(([k,v])=>'<label class="check"><input type="checkbox" '+(stay[k]?'checked':'')+' onchange="updateStay(\''+k+'\',this.checked)">'+v+'</label>').join('')+'</details>'}
-function letter(){const sections=activeGroups().map(g=>{const rs=entries(g).map(x=>x.r).filter(r=>!r.deleted);if(!rs.length&&g.id!=='rx')return '';return '<section><div class="letter-heading"><h3>'+safe(g.title)+'</h3><button class="edit-link" id="letter-'+g.id+'" aria-label="Modifier '+safe(g.title)+' dans la lettre" onclick="editFromLetter(\''+g.id+'\')">Modifier</button></div>'+(rs.length?rs.map(r=>'<p class="'+(r.med?'med':'')+'">'+safe(r.med?printValue(r):r.value.trim()||r.name+' : non renseigné')+'</p>').join(''):'<p>Non renseigné.</p>')+'</section>'}).join('');
+function letter(){const sections=activeGroups().map(g=>{const rs=entries(g).map(x=>x.r).filter(r=>!r.deleted);if(!rs.length&&g.id!=='rx')return '';return '<section><div class="letter-heading"><h3>'+safe(g.title)+'</h3><button class="edit-link" id="letter-'+g.id+'" aria-label="Modifier '+safe(g.title)+' dans la lettre" onclick="editFromLetter(\''+g.id+'\')">Modifier</button></div>'+(rs.length?rs.map(r=>'<p class="'+(r.med?'med':'')+'">'+safe(r.med?printValue(r):r.value.trim()||r.name+' : non renseigné')+(r.coding?'<br><small>'+safe(domaines[r.name][0]+' · '+r.coding.display+' ('+r.coding.code+')')+'</small>':'')+'</p>').join(''):'<p>Non renseigné.</p>')+'</section>'}).join('');
  return heading('Lettre de liaison',valid?'Lettre approuvée · export local disponible.':'Relisez la version qui sera exportée avant de donner votre accord.')+'<article class="paper"><header><div class="kicker">Centre Démo · Chirurgie sénologique</div><h2>Lettre de sortie du '+formatDate(stay.end)+'</h2><p>Camille Martin, née Durand le 18/05/1972 · IPP 0000421</p><p>Du '+formatDate(stay.start)+' au '+formatDate(stay.end)+' · Destination : '+safe(stay.dest)+'</p><p>À '+safe(stay.gp)+' · Rédigée le '+formatDate(stay.written)+' par '+safe(stay.author)+'</p></header>'+sections+'</article>'+stayForm()+delivery()+'<p class="error" role="status">'+issues().map(safe).join(' ')+'</p><div class="actionbar">'+btn('Revenir à la relecture','go(2)')+(valid?btn('Télécharger la lettre FHIR','downloadFHIR()',false,true):btn('Approuver la lettre','finish()',issues().length>0,true))+'</div>'+(valid?'<div class="endbar">'+btn('Voir les décisions de relecture','go(4)')+'</div>'+etatDepot():'')}
 
 let backToLetter = null;
@@ -351,14 +441,14 @@ function displaySummary(group){
  return '<table class="prescriptions"><caption class="sr-only">Prescriptions à la sortie</caption><thead><tr><th>Produit</th><th>Prise et voie</th><th>Durée</th></tr></thead><tbody>'+list.map(({r,i})=>{
  const [drug,dose,frequency,route,duration,condition]=r.value;
  const compact=[dose,frequency,route,condition].filter(Boolean).join(' · ');
- const quick=opened!=='rx'&&(!duration.trim()||r.quickDuration);
- return '<tr><th scope="row">'+safe(drug||'Produit non renseigné')+'</th><td>'+safe(compact||'—')+'</td><td>'+(quick?'<input class="inline-duration" id="duration-'+i+'" aria-label="Durée pour '+safe(drug||'cette prescription')+'" placeholder="À compléter" value="'+safe(duration)+'" oninput="updateDuration('+i+',this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();focusRxDecision()}">':safe(jours(duration)?jours(duration)+' jour(s)':'À compléter'))+'</td></tr>'}).join('')+'</tbody></table>';
+ const quick=opened!=='rx'&&(!duree(duration)||r.quickDuration);
+ return '<tr><th scope="row">'+safe(drug||'Produit non renseigné')+'</th><td>'+safe(compact||'—')+'</td><td>'+(quick?'<input class="inline-duration" id="duration-'+i+'" aria-label="Durée pour '+safe(drug||'cette prescription')+'" placeholder="Ex. 3 jours" value="'+safe(duration)+'" oninput="updateDuration('+i+',this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();focusRxDecision()}">':safe(duree(duration)?libelleDuree(duree(duration)):'À compléter'))+'</td></tr>'}).join('')+'</tbody></table>';
 }
-function updateDuration(i,input){const row=rows[i];row.value[4]=input.value;row.quickDuration=true;row.done=false;input.classList.toggle('filled',!!input.value.trim());touch(groupFor(row),true)}
+function updateDuration(i,input){const row=rows[i];row.value[4]=input.value;row.quickDuration=true;row.done=false;input.classList.toggle('filled',!!duree(input.value));touch(groupFor(row),true)}
 function focusRxDecision(){const el=document.querySelector('#actions-rx button:last-child');el?.focus()}
 function summaryActions(g){
  const edit=opened===g.id, done=groupDone(g), blocked=entries(g).some(({r})=>blockers(r).length);
- const direct=g.id==='rx'&&!edit&&entries(g).some(({r})=>!r.deleted&&!jours(r.value[4]))&&entries(g).every(({r})=>blockers(r).every(b=>b==='Durée'));
+ const direct=g.id==='rx'&&!edit&&entries(g).some(({r})=>!r.deleted&&!duree(r.value[4]))&&entries(g).every(({r})=>blockers(r).every(b=>b==='Durée'));
  const modify='<button id="edit-'+g.id+'" class="edit-link" aria-label="'+(edit?'Replier ':'Modifier ')+safe(g.title)+'" aria-expanded="'+edit+'" aria-controls="detail-'+g.id+'" onclick="toggleGroup(\''+g.id+'\')">'+(edit?'Replier':'Modifier')+'</button>';
  if(edit)return modify;
  if(done)return modify;
@@ -393,17 +483,28 @@ function approveGroup(id){
  const target=next?document.querySelector('#g-'+next.id+' .inline-duration, #actions-'+next.id+' button:last-child'):$('#preview');
  target?.focus({preventScroll:true});
 }
+let texteSansAudio=false;
+const exempleLibre="Madame Martin a été hospitalisée en ambulatoire pour un cancer du sein gauche. Une tumorectomie du sein gauche a été réalisée ce matin. Les suites opératoires ont été simples. Le résultat anatomopathologique est en attente. La patiente signale une possible allergie à la pénicilline, à confirmer. À la sortie, je prescris du paracétamol pendant trois jours. Une infirmière refera le pansement à domicile dans deux jours. Une consultation de sénologie est prévue dans dix jours.";
+function chargerExempleLibre(){
+ if(micSession||!canReplace())return;
+ if(audioURL)URL.revokeObjectURL(audioURL);
+ audioURL='';audioName='';texteSansAudio=true;
+ changeText(exempleLibre);
+ render();
+ $('#dict').focus();
+}
 function showDictation(){
  const live=!!micSession;
+ const sansAudio=texteSansAudio;
  return heading('Dictée du médecin','Relisez ou collez le texte, puis préparez le formulaire.')+
  '<details class="mode"><summary>'+ (connecte?'Moteur SDC · HAPI local':'Mode démonstration · calcul local')+'</summary><label>Préremplissage des prescriptions <select onchange="changerMode(this.value===\'hapi\')"><option value="local" '+(!connecte?'selected':'')+'>Démonstration locale</option><option value="hapi" '+(connecte?'selected':'')+'>HAPI local · port 8090</option></select></label></details>'+
 
- '<div class="dict-grid"><section class="panel audio-panel"><h2>Enregistrement</h2><div class="sound"><p>'+safe(audioName||'Exemple de sénologie')+'</p><audio id="player" aria-label="Écouter la dictée" controls preload="metadata" src="'+(audioURL||sampleAudio)+'"></audio></div><div class="tools"><button id="mic" class="button" onclick="'+(live?'stopMic()':'startMic()')+'">'+(live?'Arrêter la dictée':'Dicter au micro')+'</button><button type="button" class="edit-link" onclick="this.nextElementSibling.click()" '+(live?'disabled':'')+'>Importer un audio</button><input hidden id="audioFile" type="file" accept="audio/*" onchange="loadAudio(this.files[0])" '+(live?'disabled':'')+'></div><p id="micMessage" role="status">'+(live?'Enregistrement en cours…':'')+'</p></section>'+
- '<section class="panel text-panel"><h2><label for="dict">Transcription</label></h2><p class="caption">'+(audioURL?'Relisez la transcription en écoutant l’audio et corrigez-la si nécessaire.':'Le texte de la dictée d’exemple est prêt à être relu.')+'</p><textarea id="dict" rows="8" '+(live?'disabled ':'')+'oninput="changeText(this.value)">'+safe(transcript)+'</textarea><button class="button primary" id="prepare" onclick="prepare()" '+(!transcript.trim()||live?'disabled':'')+'>Préparer la relecture</button></section></div>';
+ '<div class="dict-grid"><section class="panel audio-panel"><h2>Enregistrement</h2><div class="sound"><p>'+safe(audioName||(sansAudio?'Saisie sans audio':'Exemple de sénologie'))+'</p><audio id="player" aria-label="Écouter la dictée" controls preload="metadata" '+(sansAudio?'hidden':'src="'+(audioURL||sampleAudio)+'"')+'></audio></div><div class="tools"><button id="mic" class="button" onclick="'+(live?'stopMic()':'startMic()')+'">'+(live?'Arrêter la dictée':'Dicter au micro')+'</button><button type="button" class="edit-link" onclick="this.nextElementSibling.click()" '+(live?'disabled':'')+'>Importer un audio</button><input hidden id="audioFile" type="file" accept="audio/*" onchange="loadAudio(this.files[0])" '+(live?'disabled':'')+'></div><p id="micMessage" role="status">'+(live?'Enregistrement en cours…':'')+'</p></section>'+
+ '<section class="panel text-panel"><h2><label for="dict">Transcription</label></h2>'+btn('Charger une dictée libre fictive','chargerExempleLibre()',live)+'<p class="caption">'+(audioURL?'Relisez la transcription en écoutant l’audio et corrigez-la si nécessaire.':sansAudio?'Texte libre · le worker local proposera les rubriques à vérifier.':'Le texte de la dictée d’exemple est prêt à être relu.')+'</p><textarea id="dict" rows="8" '+(live?'disabled ':'')+'oninput="changeText(this.value)">'+safe(transcript)+'</textarea><button class="button primary" id="prepare" onclick="prepare()" '+(!transcript.trim()||live?'disabled':'')+'>Préparer la relecture</button></section></div>';
 }
 
 
-const questionnaireSDC={"resourceType": "Questionnaire", "id": "sortie-senologie", "url": "https://example.org/fhir/Questionnaire/sortie-senologie", "version": "0.3.0", "status": "draft", "title": "Lettre de sortie en sénologie", "subjectType": ["Patient"], "item": [{"linkId": "prescription", "text": "Prescription de sortie", "type": "group", "repeats": true, "item": [{"linkId": "produit", "text": "Produit prescrit", "type": "string", "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.medication.ofType(CodeableConcept).text"}}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.medicationCodeableConcept.text"}, {"linkId": "duree-jours", "text": "Durée en jours", "type": "quantity", "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and code='d').first()"}}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.dosageInstruction.timing.repeat.boundsDuration"}, {"linkId": "rx-id", "type": "string", "text": "Identifiant de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.id", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.id"}}]}, {"linkId": "rx-subject", "type": "reference", "text": "Patiente de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.subject", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.subject"}}]}, {"linkId": "rx-status", "type": "string", "text": "Statut de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.status", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.status"}}]}, {"linkId": "rx-intent", "type": "string", "text": "Intention de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.intent", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.intent"}}]}], "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemPopulationContext", "valueExpression": {"name": "rx", "language": "text/fhirpath", "expression": "%brouillon.entry.resource.ofType(MedicationRequest)"}}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext", "valueCode": "MedicationRequest"}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest"}], "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext", "extension": [{"url": "name", "valueCoding": {"system": "https://example.org/fhir/CodeSystem/contexte-poc", "code": "brouillon"}}, {"url": "type", "valueCode": "Bundle"}, {"url": "description", "valueString": "Document de sortie fictif transmis en mémoire."}]}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext", "extension": [{"url": "name", "valueCoding": {"system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext", "code": "patient"}}, {"url": "type", "valueCode": "Patient"}, {"url": "description", "valueString": "Patiente fictive du document."}]}]};
+const questionnaireSDC={"resourceType": "Questionnaire", "id": "sortie-senologie", "url": "https://example.org/fhir/Questionnaire/sortie-senologie", "version": "0.4.0", "status": "draft", "title": "Lettre de sortie en sénologie", "subjectType": ["Patient"], "item": [{"linkId": "prescription", "text": "Prescription de sortie", "type": "group", "repeats": true, "item": [{"linkId": "produit", "text": "Produit prescrit", "type": "string", "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.medication.ofType(CodeableConcept).text"}}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.medicationCodeableConcept.text"}, {"linkId": "duree-jours", "text": "Durée du traitement", "type": "quantity", "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.dosageInstruction.timing.repeat.bounds.ofType(Duration).where(system='http://unitsofmeasure.org' and (code='d' or code='wk' or code='mo')).first()"}}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.dosageInstruction.timing.repeat.boundsDuration"}, {"linkId": "rx-id", "type": "string", "text": "Identifiant de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.id", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.id"}}]}, {"linkId": "rx-subject", "type": "reference", "text": "Patiente de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.subject", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.subject"}}]}, {"linkId": "rx-status", "type": "string", "text": "Statut de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.status", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.status"}}]}, {"linkId": "rx-intent", "type": "string", "text": "Intention de la prescription", "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest.intent", "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden", "valueBoolean": true}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression", "valueExpression": {"language": "text/fhirpath", "expression": "%rx.intent"}}]}], "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemPopulationContext", "valueExpression": {"name": "rx", "language": "text/fhirpath", "expression": "%brouillon.entry.resource.ofType(MedicationRequest)"}}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext", "valueCode": "MedicationRequest"}], "definition": "http://hl7.org/fhir/StructureDefinition/MedicationRequest#MedicationRequest"}], "extension": [{"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext", "extension": [{"url": "name", "valueCoding": {"system": "https://example.org/fhir/CodeSystem/contexte-poc", "code": "brouillon"}}, {"url": "type", "valueCode": "Bundle"}, {"url": "description", "valueString": "Document de sortie fictif transmis en mémoire."}]}, {"url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext", "extension": [{"url": "name", "valueCoding": {"system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext", "code": "patient"}}, {"url": "type", "valueCode": "Patient"}, {"url": "description", "valueString": "Patiente fictive du document."}]}]};
 const modeleBrouillon={"resourceType": "Bundle", "type": "document", "identifier": {"system": "https://example.org/fhir/documents", "value": "brouillon-demo-1"}, "timestamp": "2026-11-24T12:00:00+01:00", "entry": [{"fullUrl": "http://localhost:8090/fhir/Composition/brouillon", "resource": {"resourceType": "Composition", "id": "brouillon", "status": "preliminary", "type": {"text": "Lettre de sortie"}, "subject": {"reference": "http://localhost:8090/fhir/Patient/patiente-demo"}, "date": "2026-11-24T12:00:00+01:00", "author": [{"reference": "http://localhost:8090/fhir/Practitioner/demo"}], "title": "Brouillon de sortie fictif", "section": [{"title": "Prescriptions", "entry": [{"reference": "http://localhost:8090/fhir/MedicationRequest/produit-a"}, {"reference": "http://localhost:8090/fhir/MedicationRequest/produit-b"}]}]}}, {"fullUrl": "http://localhost:8090/fhir/Patient/patiente-demo", "resource": {"resourceType": "Patient", "id": "patiente-demo", "name": [{"family": "Martin", "given": ["Camille"]}]}}, {"fullUrl": "http://localhost:8090/fhir/Practitioner/demo", "resource": {"resourceType": "Practitioner", "id": "demo", "name": [{"text": "Médecin de démonstration"}]}}, {"fullUrl": "http://localhost:8090/fhir/MedicationRequest/produit-a", "resource": {"resourceType": "MedicationRequest", "id": "produit-a", "status": "draft", "intent": "order", "subject": {"reference": "http://localhost:8090/fhir/Patient/patiente-demo"}, "medicationCodeableConcept": {"text": "Produit A"}, "dosageInstruction": [{"timing": {"repeat": {"boundsDuration": {"value": 2, "unit": "jours", "system": "http://unitsofmeasure.org", "code": "d"}}}}]}}, {"fullUrl": "http://localhost:8090/fhir/MedicationRequest/produit-b", "resource": {"resourceType": "MedicationRequest", "id": "produit-b", "status": "draft", "intent": "order", "subject": {"reference": "http://localhost:8090/fhir/Patient/patiente-demo"}, "medicationCodeableConcept": {"text": "Produit B"}}}]};
 const baseFHIR = 'http://localhost:8090/fhir';
 const profilHDR = 'http://hl7.eu/fhir/hdr/StructureDefinition/bundle-eu-hdr';
@@ -414,17 +515,24 @@ let reponseSDC = null;
 let depot = null;
 let operation = false;
 
-function jours(texte) {
-  const m = /^\s*([1-9]\d*)\s*(?:jours?)?\s*$/i.exec(texte);
-  return m && Number(m[1]) <= 2147483647 ? Number(m[1]) : null;
+function duree(texte){
+  const m=/^\s*([1-9]\d*)\s+(jours?|semaines?|mois)\s*$/i.exec(texte);
+  if(!m||Number(m[1])>2147483647)return null;
+  const value=Number(m[1]), unite=m[2].toLowerCase();
+  const code=unite.startsWith('j')?'d':unite.startsWith('s')?'wk':'mo';
+  const unit=code==='mo'?'mois':(code==='d'?'jour':'semaine')+(value===1?'':'s');
+  return {value,unit,system:codeSystemJours,code};
 }
-const quantite = n => ({value:n, unit:'jours', system:codeSystemJours, code:'d'});
+const libelleDuree=q=>q.value+' '+q.unit;
+const memeDuree=(a,b)=>!!a&&!!b&&a.system===b.system&&a.code===b.code&&a.value===b.value;
 const reponseItem = (g,id) => g.item?.find(i => i.linkId === id)?.answer?.[0];
 async function proposerPassages(texte) {
   const reponse = await fetch('http://127.0.0.1:8001/structurer', {
     method: 'POST', body: new URLSearchParams({texte}),
-    signal: AbortSignal.timeout(190000)
-  }).catch(() => { throw Error("Le service de structuration ne répond pas sur le port 8001."); });
+    signal: AbortSignal.timeout(420000)
+  }).catch(e => {
+    if(e.name==='TimeoutError')throw Error('Structuration trop longue. Réessayez avec un extrait plus court.');
+    throw Error("Le service de structuration ne répond pas sur le port 8001."); });
   const resultat = await reponse.json();
   if (!reponse.ok) throw Error(resultat.erreur || "La structuration a échoué.");
   repartirPropositions(texte, resultat);
@@ -464,7 +572,7 @@ function repartirPropositions(texte, resultat) {
   }
   for (const rx of resultat.prescriptions) {
     const valeur = [rx.produit, rx.dose || '', rx.rythme || '', rx.voie || '',
-      rx.duree_jours ? rx.duree_jours + ' jours' : '', rx.condition || ''];
+      rx.duree_texte || (rx.duree_jours ? rx.duree_jours + ' jours' : ''), rx.condition || ''];
     rows.push({name:'Prescription', med:true, source:rx.source, value:valeur,
       initial:[...valeur], done:false});
   }
@@ -482,11 +590,12 @@ async function preparerLignes() {
   });
   if (libres.length) await proposerPassages(libres.join('\n'));
   // Ne garder que les rubriques utiles, puis demander la synthèse obligatoire pour HDR.
-  if (!rows.some(r=>!r.med && r.name!=='Passage libre' && r.source)) rows=rows.filter(r=>r.med||r.source);
+  if (!libres.length && !rows.some(r=>!r.med && r.name!=='Passage libre' && r.source)) rows=rows.filter(r=>r.med||r.source);
   if (!rows.some(r=>r.name==='Synthèse du séjour')) rows.push({name:'Synthèse du séjour',source:'',initial:'',value:'',done:false});
   for (const r of rows) {
     if(r.med) r.rxId='rx-'+crypto.randomUUID();
     r.meaning = r.med||!clinical.has(r.name)||!r.value ? '' : unsure(r.value)?'Information incertaine':isNeg(r.value)?'Absence explicite':'';
+    r.initialMeaning=r.meaning;
   }
 }
 function fabriquerBrouillon() {
@@ -498,18 +607,19 @@ function fabriquerBrouillon() {
   for(const r of rows.filter(r=>r.med)){
     const fullUrl=baseFHIR+'/MedicationRequest/'+r.rxId;
     const rx={resourceType:'MedicationRequest',id:r.rxId,status:'draft',intent:'order',subject:{reference:patient.fullUrl},medicationCodeableConcept:{text:r.value[0]}};
-    if(r.value[4] && !jours(r.value[4])) throw Error('Vérifiez la durée de '+r.value[0]+' dans le texte. Le scénario attend un nombre entier de jours.');
-    if(r.value[4]) rx.dosageInstruction=[{timing:{repeat:{boundsDuration:quantite(jours(r.value[4]))}}}];
+    if(r.value[4] && !duree(r.value[4])) throw Error('Vérifiez la durée de '+r.value[0]+' dans le texte. Indiquez le nombre et son unité (jours, semaines ou mois).');
+    if(r.value[4]) rx.dosageInstruction=[{timing:{repeat:{boundsDuration:duree(r.value[4])}}}];
     b.entry.push({fullUrl,resource:rx}); c.section[0].entry.push({reference:fullUrl});
   }
   return b;
 }
-async function fhir(chemin,body,options={}) {
+async function fhir(chemin,body,options={},validation=false) {
   const response=await fetch(baseFHIR+chemin,{method:body?'POST':'GET',headers:{Accept:'application/fhir+json',...(body?{'Content-Type':'application/fhir+json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(25000),...options});
   const resource=await response.json();
   const resources=[resource,...(resource.parameter||[]).map(p=>p.resource)];
   const outcomes=resources.flatMap(r=>r?[r,...(r.contained||[])]:[]).filter(r=>r.resourceType==='OperationOutcome');
   const issue=outcomes.flatMap(r=>r.issue||[]).find(i=>['error','fatal'].includes(i.severity));
+  if(validation&&resource.resourceType==='OperationOutcome'&&(response.ok||issue))return resource;
   if(issue||!response.ok) throw Error(issue?.diagnostics||issue?.details?.text||'HAPI : HTTP '+response.status);
   return resource;
 }
@@ -527,8 +637,8 @@ async function peupler() {
     const g=groupes.find(g=>reponseItem(g,'rx-id')?.valueString===r.rxId);
     const nom=g&&reponseItem(g,'produit')?.valueString;
     const q=g&&reponseItem(g,'duree-jours')?.valueQuantity;
-    if(!nom||nom!==r.value[0]||(q? q.code!=='d'||q.value!==jours(r.value[4]):!!r.value[4])) throw Error('Vérifiez le préremplissage des prescriptions.');
-    r.value[0]=nom; r.value[4]=q?q.value+' jours':''; r.initial=[...r.value];
+    if(!nom||nom!==r.value[0]||(q? !memeDuree(q,duree(r.value[4])):!!r.value[4])) throw Error('Vérifiez le préremplissage des prescriptions.');
+    r.value[0]=nom; r.value[4]=q?libelleDuree(q):''; r.initial=[...r.value];
   }
   return qr;
 }
@@ -553,7 +663,7 @@ async function prepare() {
 function groupeRelu(r,qr){
   const ancien=qr.item?.find(g=>reponseItem(g,'rx-id')?.valueString===r.rxId);
   const g=ancien?structuredClone(ancien):{linkId:'prescription',item:questionnaireSDC.item[0].item.map(i=>({linkId:i.linkId}))};
-  const valeurs={'rx-id':{valueString:r.rxId},'rx-subject':{valueReference:qr.subject},'rx-status':{valueString:'draft'},'rx-intent':{valueString:'order'},produit:{valueString:r.value[0]},'duree-jours':{valueQuantity:quantite(jours(r.value[4]))}};
+  const valeurs={'rx-id':{valueString:r.rxId},'rx-subject':{valueReference:qr.subject},'rx-status':{valueString:'draft'},'rx-intent':{valueString:'order'},produit:{valueString:r.value[0]},'duree-jours':{valueQuantity:duree(r.value[4])}};
   for(const i of g.item){
     if(!(i.linkId in valeurs)) continue;
     if(JSON.stringify(i.answer?.[0])!==JSON.stringify(valeurs[i.linkId])){
@@ -572,7 +682,7 @@ async function extraire(){
   const rx=new Map(t.entry.map(e=>[e.resource?.id,e.resource]));
   for(const r of lignes){
     const med=rx.get(r.rxId), d=med?.dosageInstruction?.[0]?.timing?.repeat?.boundsDuration;
-    if(med?.resourceType!=='MedicationRequest'||!/(^|\/)Patient\/patiente-demo$/.test(med.subject?.reference)||med.medicationCodeableConcept?.text!==r.value[0]||d?.value!==jours(r.value[4])||d?.code!=='d'||d?.system!==codeSystemJours)throw Error('La prescription extraite diffère de la prescription relue.');
+    if(med?.resourceType!=='MedicationRequest'||!/(^|\/)Patient\/patiente-demo$/.test(med.subject?.reference)||med.medicationCodeableConcept?.text!==r.value[0]||!memeDuree(d,duree(r.value[4])))throw Error('La prescription extraite diffère de la prescription relue.');
   }
   return rx;
 }
@@ -584,17 +694,84 @@ async function finish(){
   });
 }
 const validationBloquante=outcome=>outcome.resourceType!=='OperationOutcome'||!outcome.issue?.length||outcome.issue.some(i=>i.code==='not-supported'||i.code==='not-found'||i.severity==='error'||i.severity==='fatal');
+function texteNarratif(div){
+  // Uniquement les div de texte simple générées ici, sans modifier les attributs.
+  return div.replace(/^(<div xmlns="http:\/\/www.w3.org\/1999\/xhtml" lang="fr">)([^<]*)(<\/div>)$/,
+    (_,debut,texte,fin)=>debut+texte.replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"')+fin);
+}
+function memeContenu(a,b,champ){
+  if(a===b)return true;
+  if(champ==='div'&&typeof a==='string'&&typeof b==='string')return texteNarratif(a)===texteNarratif(b);
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k)&&memeContenu(a[k],b[k],k));
+}
+function verifierLettre(approuvee,copie,id){
+  if(copie.resourceType!=='Bundle'||copie.type!=='document'||copie.id!==id||
+     copie.identifier?.system!==approuvee.identifier.system||copie.identifier?.value!==approuvee.identifier.value){
+    throw Error('Bundle/'+id+' ne porte pas l’identité attendue. Dépôt non confirmé.');
+  }
+  const original=JSON.parse(JSON.stringify(approuvee));
+  const lu=structuredClone(copie);
+  delete lu.id;
+  if(lu.meta){
+    delete lu.meta.versionId;
+    delete lu.meta.lastUpdated;
+    if(!Object.keys(lu.meta).length)delete lu.meta;
+  }
+  // HAPI peut omettre l’id interne déjà porté par le fullUrl UUID.
+  original.entry.forEach(({fullUrl,resource},i)=>{
+    const entree=lu.entry?.[i];
+    if(resource.id && fullUrl==='urn:uuid:'+resource.id && entree?.fullUrl===fullUrl &&
+       entree.resource && !Object.hasOwn(entree.resource,'id'))delete resource.id;
+  });
+  if(!memeContenu(original,lu))throw Error('Le contenu de Bundle/'+id+' diffère de la lettre approuvée. Dépôt non confirmé.');
+}
+async function lireLettre(id,approuvee){
+  const copie=await fhir('/Bundle/'+encodeURIComponent(id),null,{cache:'no-store'});
+  verifierLettre(approuvee,copie,id);
+  return copie;
+}
+let controleHDR=null;
+function telechargerControle(){
+  if(!valid||controleHDR?.document!==bundle)return;
+  const rapport={...controleHDR.rapport, depot:depot?.document===bundle?'Bundle/'+depot.id:null};
+  const lien=document.createElement('a');
+  lien.href=URL.createObjectURL(new Blob([JSON.stringify(rapport,null,2)],{type:'application/json'}));
+  lien.download='controle-HDR-'+bundle.identifier.value+'.json';
+  lien.click();
+  setTimeout(()=>URL.revokeObjectURL(lien.href),5000);
+}
+function resumeControle(){
+  if(controleHDR?.document!==bundle)return '';
+  const {controles}=controleHDR.rapport;
+  const lignes=controles.map(c=>'<li>'+safe(c.type)+' · '+c.erreurs+' erreur(s) · '+c.avertissements+' avertissement(s)'+(c.bloquant?' · bloquant':'')+'</li>').join('');
+  return '<section><h3>Contrôle HDR 1.0.0</h3><ul>'+lignes+'</ul>'+
+   '<p class="caption">Les avertissements terminologiques restent à vérifier. Le rapport peut contenir des données du cas fictif.</p>'+
+   btn('Télécharger le rapport HDR','telechargerControle()')+'</section>';
+}
+async function controlerHDR(documentFHIR){
+  const rapport={identifiant:documentFHIR.identifier,date:new Date().toISOString(),controles:[]};
+  controleHDR={document:documentFHIR,rapport};
+  for(const [type,profil,resource] of [['Composition',profilComposition,documentFHIR.entry[0].resource],['Bundle',profilHDR,documentFHIR]]){
+    const guide=await fhir('/StructureDefinition?url='+encodeURIComponent(profil)+'&version=1.0.0');
+    if(!guide.entry?.some(e=>e.resource?.url===profil&&e.resource.version==='1.0.0'))throw Error('Profil HDR 1.0.0 indisponible. Le document reste disponible en téléchargement.');
+    const cible=profil+'|1.0.0';
+    const outcome=await fhir('/'+type+'/$validate?profile='+encodeURIComponent(cible),resource,{},true);
+    const issues=outcome.issue||[];
+    rapport.controles.push({type,profil:cible,bloquant:validationBloquante(outcome),
+      erreurs:issues.filter(i=>['error','fatal'].includes(i.severity)).length,
+      avertissements:issues.filter(i=>i.severity==='warning').length,issues});
+  }
+  if(rapport.controles.some(c=>c.bloquant))throw Error('Contrôle HDR bloquant. Consultez le rapport avant de corriger la lettre.');
+  return rapport;
+}
 async function deposer(){
   if(!valid||!connecte||depot?.document===bundle)return;
   await enCours('Contrôle du profil HDR…',async()=>{
     const meta=await fhir('/metadata');
     if(!meta.rest?.some(x=>x.resource?.some(r=>r.type==='Bundle'&&r.interaction?.some(i=>i.code==='create')))) throw Error('Cet entrepôt ne permet pas de déposer un Bundle. Le téléchargement reste disponible.');
-    for(const [type,profil,resource] of [['Composition',profilComposition,bundle.entry[0].resource],['Bundle',profilHDR,bundle]]){
-      const guide=await fhir('/StructureDefinition?url='+encodeURIComponent(profil)+'&version=1.0.0');
-      if(!guide.entry?.some(e=>e.resource?.url===profil&&e.resource.version==='1.0.0'))throw Error('Profil HDR 1.0.0 indisponible. Le document reste disponible en téléchargement.');
-      const outcome=await fhir('/'+type+'/$validate?profile='+encodeURIComponent(profil+'|1.0.0'),resource);
-      if(validationBloquante(outcome))throw Error('Contrôle HDR en erreur ou non confirmé. Dépôt suspendu.');
-    }
+    try{await controlerHDR(bundle)}finally{render()}
     const identifier = bundle.identifier;
     const condition = 'identifier=' + encodeURIComponent(identifier.system + '|' + identifier.value);
     const transaction = {
@@ -611,19 +788,17 @@ async function deposer(){
     if (result.type !== 'transaction-response' || !/^20[01]\b/.test(response?.status || '') || !match) {
       throw Error("HAPI n’a pas confirmé le dépôt de la lettre.");
     }
-    const saved = await fhir('/Bundle/' + encodeURIComponent(match[1]));
-    if (saved.resourceType !== 'Bundle' || saved.type !== 'document' ||
-        saved.identifier?.system !== identifier.system || saved.identifier?.value !== identifier.value) {
-      throw Error("La lettre relue dans HAPI ne correspond pas au document approuvé.");
-    }
+    const saved = await lireLettre(match[1],bundle);
     depot={document:bundle,id:saved.id};render();
   });
 }
 async function rouvrir(){
   if(!valid||depot?.document!==bundle)return;
   await enCours('Lecture depuis HAPI…',async()=>{
-    const b=await fhir('/Bundle/'+encodeURIComponent(depot.id));
-    if(b.type!=='document'||b.identifier?.value!==bundle.identifier.value)throw Error('Le document reçu ne correspond pas à la lettre.');
+    $('#copie-serveur').replaceChildren();
+    let b;
+    try{b=await lireLettre(depot.id,bundle)}
+    catch(e){depot=null;render();throw e}
     const pre=document.createElement('pre');pre.textContent=JSON.stringify(b,null,2);$('#copie-serveur').replaceChildren(pre);$('#copie-serveur').focus();
   });
 }
@@ -636,8 +811,8 @@ function changerMode(v){
 function etatDepot(){
   if(!valid)return '';
   if(!connecte)return '<p class="caption">Export de démonstration · profil HDR non vérifié · aucun dépôt.</p>';
-  if(depot?.document===bundle)return '<p class="caption">Contrôle HDR effectué · dépôt confirmé.</p>'+btn('Rouvrir la lettre enregistrée','rouvrir()')+'<div id="copie-serveur" tabindex="-1"></div>';
-  return '<p class="caption">Document assemblé · profil HDR non vérifié · aucun dépôt confirmé.</p>'+btn('Contrôler et déposer dans HAPI','deposer()');
+  if(depot?.document===bundle)return resumeControle()+'<p class="caption">Contrôle HDR effectué · dépôt confirmé. Bundle/'+safe(depot.id)+'</p>'+btn('Rouvrir la lettre enregistrée','rouvrir()')+'<div id="copie-serveur" tabindex="-1"></div>';
+  return resumeControle()+'<p class="caption">Document assemblé · aucun dépôt confirmé.</p>'+btn('Contrôler et déposer dans HAPI','deposer()');
 }
 function decisionsChamps(r){
   const avant=r.med?r.initial:[r.initial], apres=r.med?r.value:[r.value];
@@ -645,33 +820,48 @@ function decisionsChamps(r){
     if(r.deleted)return avant[i]?'Retiré':'';
     if(!avant[i])return val?'Ajouté':'';
     if(!val)return 'Retiré';
-    if(r.med && i===4 && jours(avant[i])===jours(val))return 'Accepté';
+    if(r.med && i===4 && memeDuree(duree(avant[i]),duree(val)))return 'Accepté';
     return avant[i]===val && !(i===0&&r.codingChanged)?'Accepté':'Corrigé';
   });
 }
 let valeurTerminologie='', rechercheEnCours=0;
 const suggestionsParLigne=new WeakMap();
-async function searchCode(i,v){
-  const cible=$('#codes'+i),r=rows[i],mot=v.trim(),numero=++rechercheEnCours;
-  cible.replaceChildren();suggestionsParLigne.delete(r);
-  if(mot.length<2)return;
-  if(/produit fictif c/i.test(r.value)){cible.textContent='Ce produit fictif conserve son libellé. Pour tester une substance réelle, corrigez d’abord le texte de la rubrique.';return;}
+async function searchCode(i){
+  const cible=$('#codes'+i),r=rows[i],mot=$('#lookup'+i).value.trim();
+  clearSuggestions(i);
+  const numero=rechercheEnCours;
+  if(!mention(r)||produitFictif(mention(r))||produitFictif(mot)){
+    cible.textContent='Complétez le texte à coder. Un produit fictif reste sans code SNOMED CT.';return;
+  }
+  if(mot.length<2||mot.length>80){cible.textContent='Saisissez un terme de 2 à 80 caractères.';return;}
   let liste;
   try{
     if(connecte){
-      if(!valeurTerminologie){cible.textContent='Le jeu de valeurs des substances reste à configurer dans « Fonctionnement de la maquette ».';return;}
-      await new Promise(resolve=>setTimeout(resolve,300));
-      if(numero!==rechercheEnCours)return;
-      const url=new URLSearchParams({url:valeurTerminologie,filter:mot,count:'12'});
-      const vs=await fhir('/ValueSet/$expand?'+url);
+      cible.textContent='Recherche en cours…';
+      const system='http://snomed.info/sct';
+      const localVS=r.name==='Allergies'&&valeurTerminologie;
+      const url=new URLSearchParams({url:localVS||system+'?fhir_vs=isa/'+domaines[r.name][1],filter:mot,count:'12',displayLanguage:'fr'});
+      let vs;
+      if(localVS){
+        vs=await fhir('/ValueSet/$expand?'+url);
+      }else{
+        const response=await fetch('https://tx.fhir.org/R4/ValueSet/$expand?'+url,{
+          headers:{Accept:'application/fhir+json'},referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)
+        });
+        if(!response.ok)throw Error('Serveur de terminologie indisponible.');
+        vs=await response.json();
+      }
       if(vs.resourceType!=='ValueSet'||!vs.expansion)throw Error('Réponse terminologique inattendue.');
-      liste=(vs.expansion.contains||[]).filter(c=>c.system&&c.code&&c.display&&!c.inactive&&!c.abstract).map(c=>({...c,label:c.display}));
+      const version=vs.expansion.parameter?.find(p=>p.name==='used-codesystem'&&p.valueUri?.startsWith(system+'|'))?.valueUri.split('|')[1];
+      liste=(vs.expansion.contains||[])
+        .filter(c=>c.system&&c.code&&c.display&&!c.inactive&&!c.abstract&&(localVS||c.system===system))
+        .map(c=>({...c,label:c.display,version:c.version||(c.system===system?version:undefined)}));
     }else{
       liste=options.filter(o=>o.system==='http://snomed.info/sct'&&norm(o.label).includes(norm(mot)));
     }
     if(numero!==rechercheEnCours||!cible.isConnected)return;
     suggestionsParLigne.set(r,liste);
-    cible.innerHTML=liste.length?liste.map((o,k)=>btn(safe(o.label),'chooseCode('+i+','+k+')')).join(''):'Aucune substance trouvée.';
+    cible.innerHTML=liste.length?liste.map((o,k)=>btn(safe(o.label+' · '+o.code),'chooseCode('+i+','+k+')')).join(''):'Aucun résultat. Essayez un terme anglais ou plus court.';
   }catch(e){if(numero===rechercheEnCours && cible.isConnected)cible.textContent='Recherche indisponible. '+e.message;}
 }
 

@@ -1,0 +1,26 @@
+{
+  "document": 382,
+  "entree": "151487fd0a6e1008ea192810e1aa9f964a3cc370b9e8700bc06977421d7694c1",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "secondes": 20.3,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T13:31:06.668792Z",
+    "response": " {\"motif\":\"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire\",\"cote\":\"gauche\",\"allergies\":null,\"conclusion\":\"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.\",\"controle\":\"10/11/2025\",\"prescriptions\":[{\"nom\":\"doliprane\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null},{\"nom\":\"ketoprofene\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null},{\"nom\":\"acupan\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 20297671200,
+    "load_duration": 7944500,
+    "prompt_eval_count": 1284,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 1149248000,
+    "eval_count": 187,
+    "eval_duration": 19105744000
+  }
+}

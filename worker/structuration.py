@@ -51,6 +51,13 @@ INDICES = {
     "dispositif_implantable": r"\b(?:dispositif implantable|implant\w*|prothèse)\b",
 }
 
+REVUE_SORTIE = re.compile(
+    r"\b(?:je l['’]ai|nous l['’]avons|(?:la patiente|elle) a été)\s+"
+    r"(?:revu|examiné|réévalué)e?\b[^.!?]*\bavant (?:sa |la )?sortie\b", re.I)
+SUIVI_FUTUR = re.compile(
+    r"\b(?:nous ferons le point|je ferai le point|nous reverrons|"
+    r"nous discuterons|je la reverrai)\b", re.I)
+
 
 def rubrique_explicite(passage):
     if re.match(r"\s*je dicte\b", passage, re.I):
@@ -58,6 +65,10 @@ def rubrique_explicite(passage):
     allergie = bool(re.search(INDICE_ALLERGIE, passage, re.I))
     indices = [nom for nom, motif in INDICES.items()
                if re.search(motif, passage, re.I)]
+    if REVUE_SORTIE.search(passage) and "synthese" not in indices:
+        indices.append("synthese")
+    if SUIVI_FUTUR.search(passage) and "planification_soins" not in indices:
+        indices.append("planification_soins")
     prescription = bool(re.search(
         r"\b(?:je\s+(?:lui\s+)?prescri\w*|prescription|traitement de sortie|ordonnance de sortie)\b|^\s*[àa] la sortie\s*[, :]",
         passage, re.I,
@@ -127,6 +138,9 @@ CONSIGNE_FAITS = (
     '"Au départ, elle devra prendre le produit Y" => {"faits":[{"rubrique":"prescription",'
     '"citation":"Au départ, elle devra prendre le produit Y"}]}. '
     'Un médicament à prendre après la sortie est une prescription, jamais un traitement habituel. '
+    'Conserve dans chaque citation la négation, le doute et la date du fait. '
+    'Une intervention prévue relève de planification_soins. Un traitement arrêté, '
+    'refusé ou seulement envisagé ne constitue pas une prescription de sortie. '
     'Ne crée aucun fait absent. Une phrase purement introductive donne faits=[].'
 )
 
@@ -173,7 +187,7 @@ DOSE = re.compile(
 RX_DEMO = re.compile(
     r"(?:[àa] la sortie\s*[:,]?\s*)?(?:le\s+)?(?P<produit>produit (?:fictif )?[a-z])"
     r"(?:\s*,?\s*(?P<rythme>le matin|le soir|à midi))?"
-    r"(?:\s*,?\s*pendant\s+" + DUREE + r")?[.!]?",
+    r"(?:(?:\s*,?\s*pendant\s+|\s*,\s*)" + DUREE + r")?[.!]?",
     re.I,
 )
 
@@ -195,7 +209,7 @@ def prescriptions_demo_multiples(passage):
         propositions.append({
             "produit": match["produit"], "dose": None,
             "rythme": match["rythme"], "voie": None, "condition": None,
-            "duree_jours": duree_dictee(source), "source": source,
+            "duree_jours": jours_demo(match), "source": source,
         })
     # Une durée placée après le dernier produit peut qualifier toute la liste.
     if any(rx["duree_jours"] is None for rx in propositions[:-1]):
@@ -205,13 +219,46 @@ def prescriptions_demo_multiples(passage):
     return propositions
 
 
+def jours_demo(match):
+    nombre = match["nombre"]
+    if not nombre:
+        return None
+    jours = int(nombre) if nombre.isdigit() else JOURS.index(nombre.lower()) + 1
+    return jours if jours <= 2147483647 else None
+
+
+def plusieurs_durees(source):
+    return len(re.findall(r"\b(?:\d+|une|" + "|".join(JOURS) +
+                          r")\s+(?:jours?|semaines?|mois)\b", source, re.I)) > 1
+
+
+def duree_longue(source):
+    """Conserver les semaines et mois explicites sans conversion en jours."""
+    motif = (r"\b(?:pendant|durant|pour|sur|durée\s*(?:de|:)?)\s+(?:encore\s+)?"
+             r"([1-9]\d*|une|" + "|".join(JOURS) + r")\s+(semaines?|mois)\b")
+    matches = re.findall(motif, source.lower())
+    if len(matches) != 1 or plusieurs_durees(source):
+        return None
+    nombre, unite = matches[0]
+    valeur = int(nombre) if nombre.isdigit() else JOURS.index("un" if nombre == "une" else nombre) + 1
+    return f"{valeur} {unite}" if valeur <= 2147483647 else None
+
+
 def duree_dictee(source):
-    match = re.search(r"\b(?:pendant|durant|pour|sur|durée\s*(?:de|:)?)\s*" + DUREE, source, re.I)
+    if plusieurs_durees(source):
+        return None
+    match = re.search(r"\b(?:pendant|durant|pour|sur|durée\s*(?:de|:)?)\s*(?:encore\s+)?" + DUREE, source, re.I)
     if not match:
         return None
     nombre = match["nombre"].lower()
     jours = int(nombre) if nombre.isdigit() else JOURS.index(nombre) + 1
     return jours if jours <= 2147483647 else None
+
+
+def contient_terme(source, terme):
+    """Éviter notamment de lire « 5 mg » à l'intérieur de « 15 mg »."""
+    debut = r"(?<!\w)(?<!\d[.,])" if terme[:1].isdigit() else r"(?<!\w)"
+    return bool(terme and re.search(debut + re.escape(terme) + r"(?!\w)", source, re.I))
 
 
 def verifier_prescription(proposition, passage, source_complete=False):
@@ -228,18 +275,18 @@ def verifier_prescription(proposition, passage, source_complete=False):
                                 passage, re.I)
         if nom_fictif:
             produit = nom_fictif.group()
-    if len(produit) < 2 or produit.casefold() not in passage.casefold():
+    if len(produit) < 2 or not contient_terme(passage, produit):
         return None
     # Une citation tronquée par le modèle est remplacée par le passage original.
     source = source.strip() if isinstance(source, str) else ""
-    if source_complete or not source or source not in passage or produit.casefold() not in source.casefold():
+    if source_complete or not source or source not in passage or not contient_terme(source, produit):
         source = passage
     prescription_verifiee = {"source": source, "produit": produit,
                               "duree_jours": duree_dictee(source)}
     for champ in ("dose", "rythme", "voie", "condition"):
         valeur = proposition.get(champ)
         prescription_verifiee[champ] = (valeur.strip() if isinstance(valeur, str)
-                                        and valeur.strip().casefold() in source.casefold() else None)
+                                        and contient_terme(source, valeur.strip()) else None)
     return prescription_verifiee
 
 
@@ -276,7 +323,26 @@ def passages_dictee(texte):
     return passages
 
 
+NEGATION_RX = re.compile(
+    r"\b(?:aucun\w*|pas|jamais|arrêt\w*|suspend\w*|suspens\w*|interromp\w*|"
+    r"contre-indiqu\w*|refus\w*|annul\w*|envisag\w*)\b|"
+    r"\b(?:sans|absence de|non)\s+(?:traitement|prescription|ordonnance|prescrit\w*)\b|"
+    r"\bne\s+(?:plus|rien)\b|\bn['’]\w+\s+plus\b", re.I)
+ACTE_FUTUR = re.compile(
+    r"\b(?:prévu\w*|programmé\w*|planifié\w*|sera réalisé\w*|à réaliser|à prévoir|"
+    r"doit être réalisé\w*|à programmer|demain|sera effectué\w*)\b", re.I)
+ACTE_ECARTE = re.compile(
+    r"\b(?:annulé\w*|reporté\w*|refusé\w*|(?:non|pas) (?:été )?(?:réalisé|effectué|pratiqué)\w*|"
+    r"pas (?:été )?fait\w*|pas eu lieu)\b|"
+    r"\b(?:pas de |pas d['’]|aucune? |sans )" + INDICES["actes_examens"], re.I)
+DIAGNOSTIC_INCERTAIN = re.compile(
+    r"\b(?:suspicion|suspect\w*|possible|probable|à confirmer|à exclure|"
+    r"absence de|pas de|aucune?)\b", re.I)
+
+
 def extraire_prescriptions_libres(passage):
+    if NEGATION_RX.search(passage):
+        return [], True
     extraction = demander_qwen(
         "Extrais uniquement les médicaments prescrits à la sortie. "
         "Pour chaque prescription, source = citation originale exacte. "
@@ -284,6 +350,7 @@ def extraire_prescriptions_libres(passage):
         "Produit = nom seul ; dose = quantité et unité ; rythme = fréquence ; "
         "voie = voie d'administration ; condition = indication 'si besoin'. "
         "Toute information absente vaut null. Durée en jours absente vaut null. "
+        "Exclus tout médicament arrêté, refusé, nié ou simplement envisagé. "
         "Ne déduis jamais une durée d'une autre prescription ni du contexte.",
         passage, schema_prescriptions,
     )
@@ -293,7 +360,10 @@ def extraire_prescriptions_libres(passage):
     retenues = [verifier_prescription(rx, passage, len(candidats) == 1)
                 for rx in candidats]
     retenues = [rx for rx in retenues if rx]
-    if re.search(r"\bet\b", passage, re.I):
+    # « matin et soir » décrit un rythme, pas deux produits.
+    coordination = re.sub(r"\bmatin et soir\b", "", passage, flags=re.I)
+    ambigu = bool(re.search(r"\bet\b", coordination, re.I))
+    if ambigu:
         for rx in retenues:
             rx["duree_jours"] = None
     if len(retenues) > 1:
@@ -301,9 +371,17 @@ def extraire_prescriptions_libres(passage):
             if sum(autre["produit"].casefold() in rx["source"].casefold()
                    for autre in retenues) > 1:
                 rx["duree_jours"] = None
+    if len(candidats) == len(retenues) == 1 and not ambigu:
+        rx = retenues[0]
+        doses = list(DOSE.finditer(passage))
+        if len(doses) == 1 and (not rx["dose"] or rx["dose"] in doses[0].group()):
+            rx["dose"] = doses[0].group()
+        longue = duree_longue(passage)
+        if longue and rx["duree_jours"] is None:
+            rx["duree_texte"] = longue
     a_relire = (not retenues or len(retenues) > 1
-                or bool(re.search(r"\bet\b", passage, re.I))
-                or any(rx["duree_jours"] is None
+                or ambigu
+                or any(rx["duree_jours"] is None and not rx.get("duree_texte")
                        and re.search(r"\b(?:pendant|durée)\b", rx["source"], re.I)
                        for rx in retenues))
     return retenues, a_relire
@@ -348,6 +426,9 @@ def completer_prescriptions_contextuelles(transcription, resultat):
         debut, fin = positions[i][0], positions[voisins[-1]][1]
         contexte = transcription[debut:fin]
         suite = transcription[positions[voisins[0]][0]:fin]
+        if (NEGATION_RX.search(suite) or re.search(INDICE_ALLERGIE, suite, re.I)
+                or any(re.search(motif, suite, re.I) for motif in INDICES.values())):
+            continue
         reponse = demander_qwen(
             "Tu vérifies si les phrases APRÈS une prescription décrivent les prises de CE médicament. "
             "Réponds meme_prescription uniquement si le lien est explicite ou non ambigu. "
@@ -366,7 +447,7 @@ def completer_prescriptions_contextuelles(transcription, resultat):
         preuves = {}
         for champ in ("dose", "rythme", "voie", "duree", "condition"):
             valeur = reponse.get(champ)
-            if isinstance(valeur, str) and valeur.strip() and valeur.strip() in suite:
+            if isinstance(valeur, str) and valeur.strip() in suite and contient_terme(suite, valeur.strip()):
                 preuves[champ] = valeur.strip()
         # Le modèle décide du rattachement ; les valeurs explicites se relisent dans
         # la dictée, même si sa citation JSON omet « pendant » ou la dose.
@@ -378,30 +459,61 @@ def completer_prescriptions_contextuelles(transcription, resultat):
         if rythme and "rythme" not in preuves:
             preuves["rythme"] = rythme.group()
         duree = duree_dictee(suite)
+        if plusieurs_durees(contexte):
+            continue
+        longue = duree_longue(suite)
+        if longue and duree is None and not rx.get("duree_jours") and not rx.get("duree_texte"):
+            rx["duree_texte"] = longue
         if re.search(DUREE, suite, re.I) and duree is None:
             continue
-        if not preuves and duree is None:
+        if not preuves and duree is None and not longue:
             continue
         for champ in ("dose", "rythme", "voie", "condition"):
             if champ in preuves and not rx.get(champ):
                 rx[champ] = preuves[champ]
-        if duree is not None and rx["duree_jours"] is None:
+        if duree is not None and rx["duree_jours"] is None and not rx.get("duree_texte"):
             rx["duree_jours"] = duree
         rx["source"] = contexte
-        autre_rubrique = (re.search(INDICE_ALLERGIE, suite, re.I)
-                          or any(re.search(motif, suite, re.I) for motif in INDICES.values()))
-        if not autre_rubrique:
-            for j in voisins:
-                if passages[j] in resultat["a_relire"]:
-                    resultat["a_relire"].remove(passages[j])
+        for j in voisins:
+            if passages[j] in resultat["a_relire"]:
+                resultat["a_relire"].remove(passages[j])
+
+
+def orientation_prudente(passage):
+    """Protéger le sens du passage complet avant que Qwen ne le découpe."""
+    if NEGATION_RX.search(passage) and not re.search(INDICE_ALLERGIE, passage, re.I):
+        if re.search(r"\b(?:prescri\w*|ordonnance|traitement de sortie|produit [a-z]\b|"
+                     r"prendre|reprendre|poursuivre|prise|arrêt\w*|suspend\w*|interromp\w*)\b",
+                     passage, re.I):
+            return "a_relire"
+    if DIAGNOSTIC_INCERTAIN.search(passage) and re.search(
+            r"\b(?:cancer|tumeur|lésion|carcinome|néoplasie|métastase)\w*\b", passage, re.I):
+        return "a_relire"
+    if re.search(INDICES["actes_examens"], passage, re.I):
+        if ACTE_ECARTE.search(passage):
+            return "a_relire"
+        if ACTE_FUTUR.search(passage):
+            # Un résultat attendu demain peut concerner un acte déjà effectué.
+            if re.search(r"\b(?:a été|réalisé\w* hier|effectué\w* hier|prescri\w*|allerg\w*|"
+                         r"résultat\w*|pas|jamais|aucune?)\b", passage, re.I):
+                return "a_relire"
+            return "planification_soins"
+    return None
 
 
 def structurer(transcription):
     resultat = {"synthese": None, "allergies": [], "prescriptions": [],
                 "champs": {}, "a_relire": [], "alertes": []}
     synthese = []
-    libres = []
+    # Une seule boucle conserve aussi l'ordre des mentions répétées.
     for passage in passages_dictee(transcription):
+        orientation = orientation_prudente(passage)
+        if orientation == "a_relire":
+            resultat["a_relire"].append(passage)
+            continue
+        if orientation:
+            resultat["champs"].setdefault(CHAMPS[orientation], []).append(passage)
+            continue
         multiples = prescriptions_demo_multiples(passage)
         if multiples:
             resultat["prescriptions"].extend(multiples)
@@ -415,21 +527,19 @@ def structurer(transcription):
             continue
         match = RX_DEMO.fullmatch(passage)
         if match:
-            nombre = match["nombre"]
-            duree = None
-            if nombre:
-                duree = int(nombre) if nombre.isdigit() else JOURS.index(nombre.lower()) + 1
             resultat["prescriptions"].append({
                 "produit": match["produit"], "dose": None,
                 "rythme": match["rythme"], "voie": None, "condition": None,
-                "duree_jours": duree, "source": passage,
+                "duree_jours": jours_demo(match), "source": passage,
             })
-        else:
-            libres.append(passage)
+            continue
 
-    for passage in libres:
         explicite = rubrique_explicite(passage)
         melange_possible = bool(re.search(r"[,;]|\b(?:et|puis)\b", passage, re.I))
+        # Deux sujets d'une même discussion à venir ne sont pas des actes réalisés.
+        if explicite == "planification_soins" and SUIVI_FUTUR.match(passage):
+            melange_possible = bool(re.search(r";|\bpuis\b|\bet\b(?!\s+sur\b)|,\s*(?:je|nous|elle|il)\b",
+                                              passage, re.I))
         faits = (extraire_faits(passage) if explicite in (None, "a_relire") or melange_possible
                  else [(explicite, passage)])
         # Une question ciblée repère aussi les réactions exprimées sans le mot « allergie ».
@@ -479,6 +589,9 @@ def structurer(transcription):
             elif rubrique in CHAMPS:
                 resultat["champs"].setdefault(CHAMPS[rubrique], []).append(citation)
             elif rubrique == "prescription":
+                if NEGATION_RX.search(passage):
+                    resultat["a_relire"].append(passage)
+                    continue
                 retenues, a_relire = extraire_prescriptions_libres(citation)
                 resultat["prescriptions"].extend(retenues)
                 if a_relire:

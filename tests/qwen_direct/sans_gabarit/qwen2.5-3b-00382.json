@@ -1,0 +1,26 @@
+{
+  "document": 382,
+  "entree": "151487fd0a6e1008ea192810e1aa9f964a3cc370b9e8700bc06977421d7694c1",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 3.82,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:32:00.6691742Z",
+    "response": " {\"motif\": \"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire\", \"cote\": \"gauche\", \"allergies\": null, \"conclusion\": \"Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.\", \"controle\": null, \"prescriptions\": [{\"nom\": \"doliprane\", \"dose\": \"1 comprimé 8h\", \"rythme\": null, \"duree\": null, \"condition\": \"si fièvre\"}, {\"nom\": \"ketoprofene\", \"dose\": \"1 comprimé 8h\", \"rythme\": null, \"duree\": null, \"condition\": \"si douleurs postopératoires\"}, {\"nom\": \"acupan\", \"dose\": \"1 application 24h\", \"rythme\": null, \"duree\": null, \"condition\": \"si douleurs postopératoires\"}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3813897000,
+    "load_duration": 5158100,
+    "prompt_eval_count": 1284,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 294296000,
+    "eval_count": 244,
+    "eval_duration": 3494797000
+  }
+}

@@ -1,0 +1,4 @@
+# Cache du corpus public, téléchargé et contrôlé par tests/evaluer_partages.py
+/tests/dictee/dev-partages.zip
+__pycache__/
+.venv-audio/

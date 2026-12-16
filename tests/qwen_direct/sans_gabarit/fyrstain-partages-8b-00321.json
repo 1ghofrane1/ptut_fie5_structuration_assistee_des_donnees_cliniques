@@ -1,0 +1,26 @@
+{
+  "document": 321,
+  "entree": "0e6b148377173c31652935530552682bbd67f99f7717902ef4f793d8d117c7c9",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "02f159e81c5bc26360f34752b6dc41a57d5e5009e83425d6550f42bd088a8d4a",
+  "secondes": 67.54,
+  "brut": {
+    "model": "fyrstain-partages:8b",
+    "created_at": "2026-12-16T14:05:10.0142286Z",
+    "response": " ```json\n{\n  \"motif\": \"Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue\",\n  \"cote\": \"gauche\",\n  \"allergies\": null,\n  \"conclusion\": \"Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée\",\n  \"controle\": \"15/10/2025\",\n  \"prescriptions\": [\n    {\n      \"nom\": \"Paracétamol\",\n      \"dose\": \"1 g\",\n      \"rythme\": \"×3/j pendant 5 jours si douleur\",\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Renutryl\",\n      \"dose\": \"2 flacons/j\",\n      \"rythme\": null,\n      \"duree\": \"pendant 1 mois\",\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Alendronate\",\n      \"dose\": \"70 mg/sem\",\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Vitamine D3\",\n      \"dose\": \"80 000 UI/mois\",\n      \"rythme\": null,\n      \"duree\": null,\n      \"condition\": null\n    },\n    {\n      \"nom\": \"Tardyferon\",\n      \"dose\": \"50 mg\",\n      \"rythme\": \"1 cp/j pendant 3 mois\",\n      \"duree\": null,\n      \"condition\": null\n    }\n  ]\n}\n```",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 67539879200,
+    "load_duration": 9599100,
+    "prompt_eval_count": 2475,
+    "prompt_eval_cached_count": 535,
+    "prompt_eval_duration": 2976661000,
+    "eval_count": 434,
+    "eval_duration": 64447219000
+  }
+}

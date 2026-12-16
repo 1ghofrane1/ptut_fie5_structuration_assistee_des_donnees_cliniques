@@ -1,0 +1,26 @@
+{
+  "document": 54,
+  "entree": "9e09be5b30dc338600050f60b664e3d9b32b12c23c1c1b5505afa8d28d90216a",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "seed": 42
+  },
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "secondes": 3.23,
+  "brut": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-12-16T13:31:35.5938426Z",
+    "response": " {\"motif\": \"Changement de prothèse bilatérale\", \"cote\": \"bilatéral\", \"allergies\": null, \"conclusion\": \"Suites opératoires simples\", \"controle\": null, \"prescriptions\": [{\"nom\": \"PARACETAMOL\", \"dose\": \"1000 mg\", \"rythme\": \"1 par jour\", \"duree\": null, \"condition\": \"si douleurs\"}, {\"nom\": \"contention mammaire\", \"dose\": null, \"rythme\": null, \"duree\": null, \"condition\": null}, {\"nom\": \"soins infirmiers post-opératoires\", \"dose\": null, \"rythme\": \"1 par jour\", \"duree\": \"pendant cicatrisation complète\", \"condition\": null}]}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3231190100,
+    "load_duration": 7851800,
+    "prompt_eval_count": 1023,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 525087999,
+    "eval_count": 187,
+    "eval_duration": 2693232000
+  }
+}

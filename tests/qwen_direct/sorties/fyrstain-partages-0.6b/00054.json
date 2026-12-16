@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "fyrstain-partages:0.6b",
+    "digest": "83b1004810484a51ac83b4674303ce61f5bf8c6fb11fa259a79449baf2ad9fe9",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 54,
+  "entree": "9e09be5b30dc338600050f60b664e3d9b32b12c23c1c1b5505afa8d28d90216a",
+  "secondes": 4.291,
+  "brut": {
+    "model": "fyrstain-partages:0.6b",
+    "created_at": "2026-12-16T13:20:54.9161164Z",
+    "message": {
+      "role": "assistant",
+      "content": "To the complete report of the hospitalization, extract the information of the discharge in gynecology. Only answer by a valid JSON object, without comments or Markdown, with exactly these keys:\n{\"motif\":null,\"cote\":null,\"allergies\":null,\"conclusion\":null,\"controle\":null,\"prescriptions\":[]}\nUse null for a missing field. The values are strings, except for prescriptions which is a list.\nmotif : copy exactly the line of the hospitalization reason after the two-points.\ncote : \"left\", \"right\" or \"bilateral\" only if the side of the intervention is explicitly mentioned in the reason or conclusion. Otherwise null.\nallergies : copy the line dedicated to the allergy, including the word Allergie or Allergies, without the space. If only a common rubric exists between the antecedents and allergies, return null.\nconclusion : copy only the first line of the content of the conclusion, without the title, even if it contains several phrases.\ncontrole : date in the format JJ/MM/AAAA of the postoperative consultation or the surgical control after discharge. Otherwise null.\nprescriptions : only list the named products in the discharge treatment, including nutrition supplements. Exclude classes without a named product, treatments and devices. Separate the products even if they are on the same line.\nEach product must have exactly the keys {\"nom\":null,\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":null}. Copy the name alone, the dosage with its unit, the frequency as it is written (including the maximum mentions and abbreviations), the duration with unit without \"during\" or the date of the end alone, and the condition starting with \"if\". If the dosage and the number of doses are indicated, keep the dosage in dose and the prescription of the dose in rythme. Do not invent any value and do not calculate the durations.\n<compte_rendu>\nHospitalization report of Gynecology\n\nMadame Sylvia Loiseau, 22 years old, is hospitalized in the Gynecology service on 04/09/2020 to 07/09/2020 .\n\nHospitalization reason : Change of bilateral prosthesis\n\nMedical history, surgical history, family history, allergies\n\nNo\n\nLifestyle\n\nIn studies in commerce school\n\nLiving with her parents\n\nTreatment at the entrance\n\nNo\n\nHistory of the disease :\n\nSurveaved after bilateral MRMI for CDH1 mutation of a peri-prothetic coque of type T4, retracting the protheses and responsible for a luxation in the inner part with pain.\n\nChirurgic intervention performed on : 04/09\n\nCf operative reports and histological reports attached.\n\nEvolution in the service :\n\nSimple postoperative follow-up.\n\nAblation of compression bandages and drains at 48 hours after the operation\n\nBandages clean\n\nSoft and indolent\n\nDischarge on J4 before a satisfactory clinical state\n\nTreatment of discharge\n\nAntalgic treatment post-op by PARACETAMOL\n\nMammography prescription\n\nInfirm care post-op at 48 hours every 48 hours until complete healing\n\nPostoperative appointment scheduled with Dr BARDET on 16/09/2020\n\nConclusion\n\nChange of bilateral prosthesis with a peri-prothetic coque of type T4 after mastectomy reconstruction bilatérale by prosthesis, in the context of a CDH1 mutation.\n\nSimple postoperative follow-up\n\nRAD with 4 days of hospitalization with simple antalgics, bandages by IDE /48h, consignes of reconsult"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4289479100,
+    "load_duration": 6868900,
+    "prompt_eval_count": 1031,
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_duration": 50779000,
+    "eval_count": 768,
+    "eval_duration": 4160624000
+  }
+}
