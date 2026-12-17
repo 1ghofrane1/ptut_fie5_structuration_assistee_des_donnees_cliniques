@@ -1,0 +1,64 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 294,
+  "entree": "d122c4f93146f178e8cfccc356d47a9977fcf5f896f81558233a7484b241cef2",
+  "secondes": 5.062,
+  "appels": [
+    3.952,
+    1.109
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Dekesel présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nNous l'autorisons à regagner son domicile le lendemain de l'intervention.\nhystéroscopie pour endométrectomie dans un contexte d'hyperplasie glandulaire de l'endomètre, suites simples.",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "hystéroscopie pour endométrectomie",
+        "Patiente de 55 ans, ayant présenté il y a deux mois un épisode de métrorragies post-ménopausiques,"
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : 0"
+      ],
+      "Actes et examens": [
+        "L'échographie visualise un épaississement endométrial de 15mm, la pipelle de Cornier réalisait retrouve seulement une hyperplasie glandulaire endométriale.",
+        "Nous avons donc programmé une hystéroscopie pour endométrectomie et analyse anatomopathologique."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Martine Dekesel, 55 ans, est hospitalisée dans le service de Gynécologie du 15 au 16/11.",
+      "Médicaux : asthme (VENTOLINE en si besoin), glaucome",
+      "Chirurgicaux : ligaments genou droit,",
+      "Gynéco-obstétricaux : G1P1 (1 AVB), FCV à jour, mammographie à jour, ménopausée depuis 5 ans sans THS",
+      "Aucune intoxication alcoolo-tabagique",
+      "Mode de vie : factrice, vit avec son mari en appartement,",
+      "Signataire : Dr Claudine Manson.",
+      "Antalgiques de palier 1"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

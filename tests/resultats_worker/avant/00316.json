@@ -1,0 +1,105 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 316,
+  "entree": "77fc14feb8fd0b240fa2a3b04461a0ea827c526ec5576d585e66f47022a7750c",
+  "secondes": 88.096,
+  "appels": [
+    0.799,
+    1.142,
+    0.458,
+    0.613,
+    0.473,
+    0.67,
+    1.906,
+    0.794,
+    2.548,
+    0.911,
+    0.54,
+    0.853,
+    3.483,
+    0.992,
+    0.663,
+    0.961,
+    0.512,
+    0.831,
+    2.514,
+    0.813,
+    0.528,
+    0.851,
+    3.927,
+    0.647,
+    5.092,
+    3.832,
+    2.799,
+    1.052,
+    0.516,
+    0.789,
+    2.808,
+    0.94,
+    4.301,
+    3.33,
+    0.957,
+    19.502,
+    0.493,
+    0.764,
+    3.319,
+    1.031,
+    4.354,
+    2.429,
+    0.498,
+    0.857
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "récepteurs hormonaux positifs, Her2 négatif et Ki67 10%\n-   Suites opératoires simples\n-   Douleurs soulagées par les antalgiques usuels\n-   Sortie autorisée le 30/03/2025\nSuites opératoires simples, retour à domicile à J2",
+    "allergies": [
+      "Allergies: non connue"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "Motif d'hospitalisation: Zonectomie quadrant supéro externe sein droit",
+        "-   Appendicectomie et cholécystectomie il y a des années",
+        "Patiente de 78 ans s'étant auto palpée un nodule au niveau du quadrant supéro-externe du sein droit, correspond à un cancer du sein.",
+        "carcinome canalaire in situ sans composant infiltrante sur la biopsie",
+        "La lésion radiologique décrite mesure 10 mm sur le rayon de 10 heures du sein droit, à 10 cm du mamelon.",
+        "Indication à une prise en charge chirurgicale.",
+        "Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit."
+      ],
+      "Actes et examens": [
+        "-   RAC serré",
+        "Histologie: carcinome canalaire in situ sans composant infiltrante sur la biopsie, récepteurs hormonaux positifs, Her2 négatif et Ki67 10%.",
+        "Ablation du pansement compressif à J2, cicatrice propre, un hématome localisé.",
+        "Conclusion: Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit."
+      ],
+      "Traitement habituel": [
+        "-   HTA sous trithérapie",
+        "-   TRIPLIXAM"
+      ],
+      "Planification des soins": [
+        "-   Ablation du pansement compressif à J2, cicatrice propre, un hématome localisé.",
+        "-   Sécher la cicatrice en tamponnant, fils résorbable"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Michelle Cabrera-vilmen, 78 ans, est hospitalisée dans le service de Gynécologie du 28/03/2021 au 30/03/2025.",
+      "Antécédents médicaux:",
+      "Antécédents chirurgicaux",
+      "Mode de vie: Ancienne couturière, vie seule en maison de plain-pied",
+      "Traitement à l'entrée:",
+      "Histoire de la maladie",
+      "Evolution dans le service",
+      "Traitement de sortie:",
+      "-   Antalgiques",
+      "Signataire : Dr Jacky Vanacker."
+    ],
+    "alertes": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "229e1645b92ad1a7e4acd8666c51f56528c5bc3b8596e9f26f975edb4d89a599"
+  },
+  "document": 99,
+  "entree": "fc6ea9e0c06af9d246b9688e470d2d614fa2c48b05dbafa52c6c48b2b1d5951f",
+  "secondes": 11.556,
+  "appels": [
+    7.77,
+    3.78
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Pradier présentant des constantes stables ainsi que des douleurs bien soulagées par des antalgiques de palier adapté.\nLe pansement compressif est retiré à J2, laissant apparaître un sein souple avec une cicatrice fine et non inflammatoire sans collection ni hématome en regard et une prothèse bien en place.\nDevant cette bonne évolution, nous autorisons Mme Pradier à regagner son domicile le 02/11.\nRMD par prothèse, RAD J2",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g/6h",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "/6h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "reconstruction mammaire différée par prothèse",
+        "Patiente de 58 ans, ayant bénéficié en 2024 d'une mastectomie droite avec ganglion sentinelle pour CCIS étendu et volonté d'une chirurgie radicale de la part de la patiente."
+      ],
+      "Traitement habituel": [
+        "LOSARTAN 50 mg/jour",
+        "Désir désormais d'une reconstruction mammaire différée par prothèse."
+      ],
+      "Actes et examens": [
+        "A son arrivée Mme Pradier ne présente aucune plainte et est bien à jeun, son bila pré-opératoire réalisé la veille est sans particularité ; elle est donc transférée au bloc opératoire pour son intervention.",
+        "Le drain de redon donne une quantité non inquiétante de liquide sérosanglant, il sera retiré lorsque sa production sera inférieure à 20cc par 24h."
+      ],
+      "Surveillance et contacts": [
+        "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ."
+      ],
+      "Planification des soins": [
+        "Soins infirmiers tous les 2 jours",
+        "Retrait de la boucle du surjet à J15 si non tombée",
+        "Retrait du drain de redon si < 20cc/j"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Mayssen Pradier, 58 ans, est hospitalisée dans le service de Gynécologie du 30/11 au 02/11.",
+      "Médicaux : CCIS sein droit 2024 (chirurgie seule), HTA sous LOSARTAN",
+      "Chirurgicaux : mastectomie droite avec ganglion sentinelle",
+      "Gynéco-obstétricaux : G1P0 (1 FCS)",
+      "Mode de vie : retraitée de la fonction publique, aucun toxique, vit seule",
+      "Signataire : Dr Etiennette Delcroix."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins infirmiers",
+        "intervenant": "infirmier",
+        "lieu": null,
+        "frequence": "tous les 2 jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins infirmiers tous les 2 jours"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "rubriques-demo",
+  "url": "urn:example:centre-demo:rubriques",
+  "version": "1.0.0",
+  "name": "RubriquesCentreDemo",
+  "title": "Rubriques de la lettre sans code LOINC retenu",
+  "status": "draft",
+  "experimental": true,
+  "content": "complete",
+  "concept": [
+    {"code": "sejour", "display": "Séjour et correspondance"},
+    {"code": "surveillance-et-contacts", "display": "Surveillance et contacts"},
+    {"code": "evenement-indesirable", "display": "Événement indésirable"},
+    {"code": "portage-bmr-ou-bhre", "display": "Portage BMR ou BHRe"},
+    {"code": "produits-sanguins", "display": "Produits sanguins"},
+    {"code": "dispositif-implantable", "display": "Dispositif implantable"},
+    {"code": "passage-libre", "display": "Passage libre"},
+    {"code": "relecture", "display": "Relecture clinique"}
+  ]
+}

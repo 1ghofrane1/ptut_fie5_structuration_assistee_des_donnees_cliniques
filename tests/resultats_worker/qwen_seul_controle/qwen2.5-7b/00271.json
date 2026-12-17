@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 271,
+  "entree": "a963d289409c4ba13a819a755bc0073498988a07cd1dd7d4789aaa6f8d02bba9",
+  "secondes": 20.126,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T16:50:04.5982431Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"motif\": \"chirurgie programmée\",\n    \"cote\": \"bilatéral\",\n    \"allergies\": null,\n    \"conclusion\": \"mastoplastie bilatérale de réduction sans complication\",\n    \"controle\": \"05/01/2026\",\n    \"prescriptions\": [\n        {\n            \"nom\": \"PARACETAMOL\",\n            \"dose\": \"1g\",\n            \"rythme\": \"1 cp x 4 / jour pendant 10 jours\",\n            \"duree\": null,\n            \"condition\": \"si douleurs\"\n        },\n        {\n            \"nom\": \"ACUPAN\",\n            \"dose\": \"30 mg\",\n            \"rythme\": \"1 cp x 3 / jour pendant 5 jours\",\n            \"duree\": \"si douleurs persistantes\",\n            \"condition\": null\n        }\n    ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 20124608100,
+    "load_duration": 5324500,
+    "prompt_eval_count": 1089,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 1316997000,
+    "eval_count": 201,
+    "eval_duration": 18771254000
+  }
+}

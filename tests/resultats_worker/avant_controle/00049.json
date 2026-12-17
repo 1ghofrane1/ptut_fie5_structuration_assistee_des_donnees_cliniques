@@ -1,0 +1,121 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 49,
+  "entree": "6ef17ed9b74318f3aad2c73199a8475ae553fb0d6a30216ca037ac0bb9e0ed6a",
+  "secondes": 88.65,
+  "appels": [
+    0.678,
+    1.113,
+    0.439,
+    0.609,
+    0.644,
+    0.624,
+    0.849,
+    2.877,
+    0.9,
+    2.099,
+    0.875,
+    2.47,
+    0.778,
+    2.625,
+    0.789,
+    0.476,
+    0.844,
+    0.504,
+    0.799,
+    0.559,
+    0.809,
+    2.569,
+    0.793,
+    2.428,
+    0.771,
+    0.478,
+    0.802,
+    0.517,
+    0.871,
+    4.062,
+    0.661,
+    2.508,
+    0.885,
+    3.012,
+    0.997,
+    0.486,
+    0.817,
+    2.837,
+    0.943,
+    3.397,
+    0.979,
+    2.873,
+    0.848,
+    17.462,
+    2.382,
+    0.778,
+    0.342,
+    0.623,
+    4.003,
+    0.981,
+    1.856,
+    0.782,
+    0.518,
+    0.769,
+    0.475,
+    0.782
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nPas de complications hémorragique ou infectieuse\nSortie d'hospitalisation à J2 post opératoire devant bon état clinique.\nSuites simples",
+    "allergies": [
+      "Antécédents médicaux, chirurgicaux, familiaux, allergies :"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "Motif d'hospitalisation : Hypertrophie mammaire bilatérale",
+        "- Cholecystectomie en 2001",
+        "- Migraines avec aura",
+        "- Ménopause il y a 2 ans",
+        "prise en charge pour une hypertrophie mammaire bilatérale",
+        "Indication à une prise en charge chirurgicale.",
+        "Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique"
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée",
+        "PARACETAMOL"
+      ],
+      "Actes et examens": [
+        "mammoplastie bilatérale de réduction",
+        "Prise en charge chirurgicale : Mastoplastie bilatérale de réduction"
+      ],
+      "Planification des soins": [
+        "Pansement propres",
+        "Consultation post-opératoire prévue le 26/05/2025",
+        "Consignes de reconsultation aux UGO",
+        "Refection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Dalhia LE BORGNE, 51 ans, est hospitalisée dans le service de Gynécologie du 05/04/2025 au 07/04/2025",
+      "- G1P1 : 1 césarienne en 1993",
+      "- Pas d'antécédent familial notable",
+      "Mode de vie :",
+      "Vit avec son conjoint",
+      "Pas de notion de violence",
+      "Pas de consommation de toxique",
+      "Aucun",
+      "Histoire de la maladie :",
+      "Evolution dans le service",
+      "Traitement de sortie",
+      "Conclusion",
+      "RAD à J2",
+      "Dr Paulette Gimenez ubeda."
+    ],
+    "alertes": []
+  }
+}

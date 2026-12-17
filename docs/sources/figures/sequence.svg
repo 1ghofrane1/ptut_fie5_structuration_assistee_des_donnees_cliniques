@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 534" font-family="Lato,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333F4C"/></marker></defs><path d="M60 40L60 528" stroke="#9aa3ab" stroke-dasharray="3 4"/>
+<path d="M215 40L215 528" stroke="#9aa3ab" stroke-dasharray="3 4"/>
+<path d="M370 40L370 528" stroke="#9aa3ab" stroke-dasharray="3 4"/>
+<path d="M525 40L525 528" stroke="#9aa3ab" stroke-dasharray="3 4"/>
+<path d="M670 40L670 528" stroke="#9aa3ab" stroke-dasharray="3 4"/>
+<rect x="5" y="8" width="110" height="32" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="60.0" y="29.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Praticien</text>
+<rect x="160" y="8" width="110" height="32" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="215.0" y="29.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Navigateur</text>
+<rect x="315" y="8" width="110" height="32" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="370.0" y="29.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Worker IA</text>
+<rect x="470" y="8" width="110" height="32" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="525.0" y="29.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">HAPI FHIR</text>
+<rect x="615" y="8" width="110" height="32" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="670.0" y="29.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Terminologie</text>
+<path d="M60 70L215 70" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="137.5" y="64.0" text-anchor="middle" font-size="12" fill="#26303a">dicte, importe ou colle</text>
+<path d="M215 99L370 99" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="292.5" y="93.0" text-anchor="middle" font-size="12" fill="#26303a">POST /transcrire</text>
+<path d="M370 128L215 128" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)" stroke-dasharray="5 4"/>
+<text x="292.5" y="122.0" text-anchor="middle" font-size="12" fill="#26303a">texte</text>
+<path d="M215 157L370 157" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="292.5" y="151.0" text-anchor="middle" font-size="12" fill="#26303a">POST /structurer</text>
+<path d="M370 186L215 186" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)" stroke-dasharray="5 4"/>
+<text x="292.5" y="180.0" text-anchor="middle" font-size="12" fill="#26303a">propositions et sources</text>
+<path d="M215 215L525 215" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="370.0" y="209.0" text-anchor="middle" font-size="12" fill="#26303a">Questionnaire/$populate</text>
+<path d="M525 244L215 244" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)" stroke-dasharray="5 4"/>
+<text x="370.0" y="238.0" text-anchor="middle" font-size="12" fill="#26303a">QuestionnaireResponse préremplie</text>
+<path d="M60 273L215 273" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="137.5" y="267.0" text-anchor="middle" font-size="12" fill="#26303a">relit et corrige</text>
+<path d="M215 302L670 302" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="442.5" y="296.0" text-anchor="middle" font-size="12" fill="#26303a">ValueSet/$expand, recherche d’un code</text>
+<path d="M60 331L215 331" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="137.5" y="325.0" text-anchor="middle" font-size="12" fill="#26303a">approuve la lettre</text>
+<path d="M215 360L525 360" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="370.0" y="354.0" text-anchor="middle" font-size="12" fill="#26303a">QuestionnaireResponse/$extract</text>
+<path d="M525 389L215 389" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)" stroke-dasharray="5 4"/>
+<text x="370.0" y="383.0" text-anchor="middle" font-size="12" fill="#26303a">MedicationRequest</text>
+<path d="M215 418L525 418" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="370.0" y="412.0" text-anchor="middle" font-size="12" fill="#26303a">$validate, Composition puis Bundle</text>
+<path d="M525 447L670 447" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="597.5" y="441.0" text-anchor="middle" font-size="12" fill="#26303a">codes à vérifier</text>
+<path d="M215 476L525 476" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="370.0" y="470.0" text-anchor="middle" font-size="12" fill="#26303a">dépôt, si aucune erreur</text>
+<path d="M215 505L525 505" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="370.0" y="499.0" text-anchor="middle" font-size="12" fill="#26303a">GET Bundle/{id}, comparaison</text></svg>

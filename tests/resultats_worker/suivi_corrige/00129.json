@@ -1,0 +1,172 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 129,
+  "entree": "ed1af912a270b91ca43999b1a23292894fca61abcb45ef975f84a83e0831d0fd",
+  "secondes": 10.931,
+  "appels": [
+    4.873,
+    6.052
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Groupe sanguin A+\nLa patiente est restée stable sur le plan hémodynamique, apyrétique tout au long du séjour, non douloureuse.\nPas d'autres saignements extériorisés en dehors des métrorragies qui se sont taries sous Exacyl.\nSortie autorisée le 14 juin 2020.\nPatiente de 84 ans, hospitalisée pour anémie symptomatique à 8,1g/dL sur ménométrorragies d'origine indéterminée. Transfusion de 1 CGR et EXACYL 1g 3 fois par jour pendant 48h. Résultats pipelle en attente. Organisation du suivi gynécologique selon résultat des prélèvements, la patiente sera informée de la date et du lieu de rendez-vous. Contrôle biologique NFS et ferritine dans 3 mois.",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin",
+        "produit": "TARDYFERON",
+        "dose": "80 mg",
+        "rythme": "2 comprimés/jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin",
+        "produit": "DOLIPRANE",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin",
+        "produit": "SPASFON",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Métrorragies postménopausiques abondantes.",
+        "Patiente de 84 ans adressée par le remplaçant de son médecin traitant, pour métrorragies de grande abondance avec caillots depuis 1 semaine.",
+        "Métrorragies initialement peu abondantes, mais majoration depuis 72h, de couleur rouge vif avec caillots. Pas de fièvre."
+      ],
+      "Traitement habituel": [
+        "LYRICA",
+        "SKENAN",
+        "ACTISKENAN",
+        "EFFEXOR",
+        "IMOVANE",
+        "BRONCHODUAL, FLIXOTIDE"
+      ],
+      "Actes et examens": [
+        "Asthénie intense, pâleur cutanée TRC<3s",
+        "Tachycarde mais PAM>65 mm Hg",
+        "Abdomen souple, pas de défense ni de contracture, sensible en fosse iliaque gauche sans défense",
+        "Speculum: métrorragies rouges actives peu abondantes, pas de saignement actif, col semblant sain",
+        "BDC régulier sans souffle MV +/+ sans BSA",
+        "Bilan biologique : anémie à 8,1g/dL avec ferritine à 10 µg/L pas d'antériorité dans le dossier",
+        "Echographie pelvienne : Endomètre épaissi 17 mm, doute sur un polype au fond de la cavité",
+        "Hospitalisation en chirurgie gynécologique pour surveillance et transfusion d'un culot sanguin avec début Exacyl 1g 3x/j"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation du service de Gynécologie",
+      "Madame Andree Cochez, 84 ans, est hospitalisée dans le service de Gynécologie du 12 juin 2020 au 14 juin 2020.",
+      "Médicaux :",
+      "Cancer du sein droit pris en charge par chirurgie, radiothérapie, chimiothérapie et",
+      "hormonothérapie, en 1996",
+      "Syndrome dépressif",
+      "Névrite vestibulaire en 2016",
+      "Pseudo polyarthrite rhizomélique en 2020",
+      "Tassement de la vertèbre T11",
+      "Asthme",
+      "Obésité IMC : 31",
+      "Chirurgicaux :",
+      "Cataracte œil droit",
+      "Colo-fibroscopie",
+      "Mastectomie et curage axillaire droits",
+      "Gynéco-obstétricaux :",
+      "G3P2",
+      "Ménopausée depuis 1996 (chimiothérapie)",
+      "Mode de vie : Habite seule dans son domicile à côté de Rouen autonome dans les actes de la vie quotidienne, passage aide ménagère 2h/semaine.",
+      "Une consultation de gynécologie est prévue à la réception des résultats de la biopsie à la pipelle de cornier pour discuter de la prise en charge et éventuellement discuter une hystéroscopie.",
+      "Signataire : Dr Roger Robert.",
+      "Transfusion d'un CGR à son arrivée, bon rendement transfusionnel, Hb à 9,3g/dL le jour de la sortie avec amendement des signes fonctionnels d'anémie.",
+      "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin"
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "message": "TARDYFERON : date de début ou de reprise à vérifier.",
+        "sources": [
+          "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin"
+        ]
+      },
+      {
+        "type": "incertain",
+        "message": "DOLIPRANE : date de début ou de reprise à vérifier.",
+        "sources": [
+          "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin"
+        ]
+      },
+      {
+        "type": "incertain",
+        "message": "SPASFON : date de début ou de reprise à vérifier.",
+        "sources": [
+          "Reprise des traitements habituels, TARDYFERON 80 mg 2 comprimés/jour, DOLIPRANE et SPASFON si besoin"
+        ]
+      }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+      {
+        "type": "examen",
+        "libelle": "Biopsie",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Résultat en attente",
+        "source": "Résultats pipelle en attente."
+      },
+      {
+        "type": "examen",
+        "libelle": "Bilan biologique",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "dans 3 mois",
+          "valeur": 3,
+          "unite": "mois",
+          "date": null,
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "À réaliser",
+        "source": "Contrôle biologique NFS et ferritine dans 3 mois."
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "gynécologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévue",
+        "source": "Une consultation de gynécologie est prévue à la réception des résultats de la biopsie à la pipelle de cornier pour discuter de la prise en charge et éventuellement discuter une hystéroscopie."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

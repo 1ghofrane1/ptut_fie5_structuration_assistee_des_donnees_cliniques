@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 309,
+  "entree": "400a16e8df2806db9d9d28da232fb3da71659d352295ec1969943a8ce929296e",
+  "secondes": 12.772,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T16:14:05.0468104Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"motif\": \"tumorectomie et curage axillaire gauches\",\n    \"cote\": \"gauche\",\n    \"allergies\": null,\n    \"conclusion\": \"Tumorectomie QSI gauche et curage axillaire gauche. RAD à J3, suites simples.\",\n    \"controle\": null,\n    \"prescriptions\": [\n        {\n            \"nom\": \"Antalgiques de palier 1\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": null,\n            \"condition\": null\n        }\n    ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 12770869600,
+    "load_duration": 62344700,
+    "prompt_eval_count": 1045,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 764324000,
+    "eval_count": 135,
+    "eval_duration": 11898361000
+  }
+}

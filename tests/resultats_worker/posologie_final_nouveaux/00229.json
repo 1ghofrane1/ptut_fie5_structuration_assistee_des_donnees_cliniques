@@ -1,0 +1,102 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 229,
+  "entree": "a83ae9aebbcc939121d3d157a6b1b756229cb22b7f29de2257bbe1489883d2da",
+  "secondes": 9.12,
+  "appels": [
+    4.534,
+    4.581
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Cicatrices saines à J1.\nSortie autorisée le lendemain de l'intervention.\nmastoplasie unilatérale de symétrisation droite sans complication.",
+    "allergies": [
+      "Allergie : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "Antalgie : PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours, ACUPAN 30 mg x 3 / jour si douleur persistante pendant 3 jours",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": 10
+      },
+      {
+        "source": "Antalgie : PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours, ACUPAN 30 mg x 3 / jour si douleur persistante pendant 3 jours",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "quantite": null,
+        "rythme": "x 3 / jour",
+        "voie": null,
+        "condition": "si douleur persistante",
+        "duree_jours": 3
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Proposition de chirurgie de symétrisation du sein droit par mastoplasie unilatérale de symétrisation."
+      ],
+      "Traitement habituel": [
+        "LEVOTHYROX 75 mcg - VENLAFAXINE 75 mg"
+      ],
+      "Actes et examens": [
+        "Mammographie de surveillance septembre 2025 : ACR 2 bilatéral",
+        "Chirurgie programmée le 03/10/2025, sous anesthésie générale : mastoplasie unilatérale de symétrisation droite , sans complication."
+      ],
+      "Planification des soins": [
+        "Soutien-gorge de contention à porter nuit et jour pendant 1 mois."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Bernadette Medina, 49 ans, est hospitalisée dans le service de Gynécologie du 03/10/2025 au 04/10/2025.",
+      "Cancer du sein droit",
+      "Syndrome dépressif",
+      "Hypothyroïdie",
+      "Appendicectomie",
+      "G2P2 - 2 AVB, non ménopausée",
+      "non connue",
+      "Mode de vie : infirmière libérale, vit avec son mari et ses enfants.",
+      "Activité physique : natation 30 minutes 2 fois par semaine, marche quotidienne.",
+      "Patiente âgée de 49 ans, non ménopausée, prise en charge en 2020 d'un cancer du sein gauche de type non spécifique triple négatif pris en charge par chimiothérapie néoadjuvante, chirurgie conservatrice et procédure du ganglion sentinelle et radiothérapie adjuvante. Il n'y a pas d'argument clinique et radiologique en faveur d'une récidive mais il existe une asymétrie mammaire importante.",
+      "Anxyolyse par ATARAX 25 mg au coucher.",
+      "Antalgie usuelle de palier 1 et 2 satisfaisante.",
+      "Signataire : Dr Daniele Juillet.",
+      "Reprise des traitements habituels"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : non connue"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "03/10/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-10-03",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 372" font-family="Lato,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333F4C"/></marker></defs><rect x="6" y="22" width="688" height="344" fill="none" stroke="#333F4C" stroke-width="1.2"/>
+<text x="14" y="15" text-anchor="start" font-size="13" font-weight="700" fill="#26303a">Bundle, type = document</text>
+<rect x="24" y="40" width="200" height="308" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="199.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700"></text>
+<text x="124" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#26303a">Composition</text>
+<text x="124" y="79" text-anchor="middle" font-size="12" font-weight="400" fill="#26303a">titre, date, auteur, patiente</text>
+<rect x="34" y="92" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="106.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Synthèse du séjour</text>
+<text x="124.0" y="122.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">8648-8</text>
+<rect x="310" y="92" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="114.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">texte narratif</text>
+<path d="M214 109L310 109" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="103.0" text-anchor="middle" font-size="12" fill="#26303a">texte</text>
+<rect x="34" y="134" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="148.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Actes et examens</text>
+<text x="124.0" y="164.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">10185-7</text>
+<rect x="310" y="134" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="156.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Procedure</text>
+<path d="M214 151L310 151" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="145.0" text-anchor="middle" font-size="12" fill="#26303a">entry</text>
+<rect x="34" y="176" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="190.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Allergies</text>
+<text x="124.0" y="206.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">48765-2</text>
+<rect x="310" y="176" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="198.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">AllergyIntolerance, non confirmée</text>
+<path d="M214 193L310 193" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="187.0" text-anchor="middle" font-size="12" fill="#26303a">entry</text>
+<rect x="34" y="218" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="232.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Prescriptions de sortie</text>
+<text x="124.0" y="248.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">75311-1</text>
+<rect x="310" y="218" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="240.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">MedicationRequest, une par produit</text>
+<path d="M214 235L310 235" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="229.0" text-anchor="middle" font-size="12" fill="#26303a">entry</text>
+<rect x="34" y="260" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="274.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Résultats en attente</text>
+<text x="124.0" y="290.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">30954-2</text>
+<rect x="310" y="260" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="282.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">DiagnosticReport</text>
+<path d="M214 277L310 277" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="271.0" text-anchor="middle" font-size="12" fill="#26303a">entry</text>
+<rect x="34" y="302" width="180" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="124.0" y="316.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Planification des soins</text>
+<text x="124.0" y="332.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">18776-5</text>
+<rect x="310" y="302" width="230" height="34" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="425.0" y="324.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">CarePlan, puis ServiceRequest</text>
+<path d="M214 319L310 319" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="262.0" y="313.0" text-anchor="middle" font-size="12" fill="#26303a">entry</text>
+<rect x="566" y="92" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="114.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Patient</text>
+<rect x="566" y="134" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="156.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Practitioner</text>
+<rect x="566" y="176" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="198.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Organization</text>
+<rect x="566" y="218" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="240.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Encounter</text>
+<rect x="566" y="260" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="282.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Condition</text>
+<rect x="566" y="302" width="114" height="34" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="623.0" y="324.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Provenance</text>
+<text x="623" y="79" text-anchor="middle" font-size="12" font-weight="400" fill="#26303a">autres entrées</text></svg>

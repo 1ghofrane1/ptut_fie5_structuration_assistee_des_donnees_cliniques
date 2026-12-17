@@ -1,0 +1,86 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 103,
+  "entree": "171c3eab3d026d3e0920d057d2c3fef54797099e9906f2e888216cbbf505c12d",
+  "secondes": 4.651,
+  "appels": [
+    3.41,
+    1.237
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nLe pansement compressif est retiré à J1, au matin, laissant apparaître une cicatrice et un sein souples et non inflammatoires, sans hématome ni collection en regard.\nDevant cette bonne évolution, nous autorisons Mme Manteau à regagner son domicile le 23/10, à J1 de son intervention.\nTumorectomie UQI gauche pour CCIS, RAD à J1",
+    "allergies": [
+      "Allergies : PENICILLINE"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "tumorectomie sein gauche",
+        "Patiente de 57 ans, découverte lors d'un bilan organisé d'un foyer de CCIS à l'UQI du sein gauche. Tumorectomie programmée."
+      ],
+      "Traitement habituel": [
+        "NICORETTE",
+        "ENALAPRIL 20 mg 1-0-0"
+      ],
+      "Actes et examens": [
+        "A son arrivée, Mme Manteau ne présente aucune plainte, est bien à jeun. Son bilan pré-opératoire est sans particularité.",
+        "Elle est donc transférée au bloc opératoire pour son intervention."
+      ],
+      "Planification des soins": [
+        "Consultation post-opératoire le 21/11/2025"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Thamara Manteau, 57 ans, est hospitalisée dans le service de Gynécologie du 22/10/2025 au 23/10/2025.",
+      "Médicaux : SOPK, syndrome de Gougerot-Sjögren, hypertension artérielle essentielle sous ENALAPRIL",
+      "Chirurgicaux : PTH bilatérale, cataracte bilatérale, ATT dans l'enfance",
+      "Gynéco-obstétricaux : G0, RS-",
+      "Mode de vie : vit seule, au chômage, consommation tabagique sévère (80 PA)",
+      "Signataire : Dr Ilyes Mortellier.",
+      "Antalgiques de palier 1"
+    ],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+      {
+        "statut": "confirmée",
+        "citation": "Allergies : PENICILLINE"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "21/11/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-11-21",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire le 21/11/2025"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": null,
+      "coherente": null,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

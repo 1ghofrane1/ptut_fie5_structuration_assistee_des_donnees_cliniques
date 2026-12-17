@@ -1,0 +1,102 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "229e1645b92ad1a7e4acd8666c51f56528c5bc3b8596e9f26f975edb4d89a599"
+  },
+  "document": 228,
+  "entree": "11ddefe1a5e34245d0341c21fa8e6eda99978eb75be738b8091f89e168c87601",
+  "secondes": 9.987,
+  "appels": [
+    5.583,
+    4.377
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Gestion antalgique sans particularité.\nCicatrices sans particularités à J1.\nSortie autorisée à J1.\nMastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication",
+    "allergies": [
+      "Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "Antalgie usuelle : PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours, ACUPAN 30 mg x 3 / jour si douleurs persistantes pendant 5 jours.",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": 10
+      },
+      {
+        "source": "Antalgie usuelle : PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours, ACUPAN 30 mg x 3 / jour si douleurs persistantes pendant 5 jours.",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "quantite": null,
+        "rythme": "x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs persistantes",
+        "duree_jours": 5
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 68 ans suivie dans le cadre d'un cancer du sein droit."
+      ],
+      "Traitement habituel": [
+        "ATORVASTATINE"
+      ],
+      "Actes et examens": [
+        "Indication à la réalisation d'une mastectomie partielle droite selon une technique d'oncoplasie en T inversé associée à un curage lymphonodal axillaire.",
+        "Chirurgie programmée le 03/10/2025 sous anesthésie générale : mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Murielle Boutoille, 67 ans, est hospitalisée dans le service de Gynécologie du 03/10/2025 au 04/10/2025.",
+      "Hypercholestérolémie",
+      "Cholécystectomie 1999",
+      "Appendicectomie 1980",
+      "G3P3 - 3 AVB, ménopause 55 ans.",
+      "non connu",
+      "Mode de vie : enseignante retraitée, vit seule à domicile. Autonome pour tous les gestes de la vie quotidienne.",
+      "Pour rappel, masse du quadrant inféro-interne du sein droit de 3 cm environ. Le bilan radiologique retrouve une lésion de 3,5 cm de grand axe classé ACR 5 associée à des adénopathies axillaires. L'analyse anatomopathologique retrouve un carcinome canalaire infiltrant, récepteurs hormonaux positifs, Her2 négatif, Ki67 15% et la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome. Il existe une composante in situ associée. Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance.",
+      "Signataire : Dr Laure Loie."
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "sources": [
+          "Pour rappel, masse du quadrant inféro-interne du sein droit de 3 cm environ. Le bilan radiologique retrouve une lésion de 3,5 cm de grand axe classé ACR 5 associée à des adénopathies axillaires. L'analyse anatomopathologique retrouve un carcinome canalaire infiltrant, récepteurs hormonaux positifs, Her2 négatif, Ki67 15% et la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome. Il existe une composante in situ associée. Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance."
+        ],
+        "message": "Contexte, négation ou incertitude à vérifier avant classement."
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : non connue"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "03/10/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-10-03",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 326,
+  "entree": "19c14900e5b59c1c19d94bc3b14aee8805acae77a39eca7fa6a714c957c0b521",
+  "secondes": 20.565,
+  "appels": [
+    9.564,
+    7.261,
+    3.737
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Entrée le soir, vérification du dossier anesthésique.\nSuites immédiates simples, douleur bien contrôlée.\nSurveillance stable, pas de fièvre.\nDébit des drains : 70 cc (mammaire) / 50 cc (axillaire).\nPansement propre.\nAntalgie par PARACÉTAMOL et KETOPROFENE IV puis relais per os.\nMobilisation douce du bras homolatéral.\nAbolition des nausées, appétit repris.\nBon état général, cicatrice propre.\nSortie prévue à J3 de l'intervention après ablation du dernier drain et pansement final.\nDouleur bien contrôlée, cicatrice sèche.\nAucune complication observée.\nSortie autorisée ce jour.\nMastectomie partielle droite avec curage axillaire complet réalisée sous anesthésie générale. Suites simples.",
+    "allergies": [
+      "Allergies : pas d'allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACÉTAMOL 1 g ×3/j si douleur",
+        "produit": "PARACÉTAMOL",
+        "dose": "1 g",
+        "rythme": "×3/j",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": null
+      },
+      {
+        "source": "AMLODIPINE 5 mg/j",
+        "produit": "AMLODIPINE",
+        "dose": "5 mg",
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein droit par mastectomie partielle avec curage lymphonodal axillaire.",
+        "Découverte d'un nodule mammaire droit lors du dépistage de septembre 2025."
+      ],
+      "Traitement habituel": [
+        "AMLODIPINE 5 mg/j",
+        "PARACETAMOL 1 g si douleur",
+        "OXAZEPAM 10 mg le soir si anxiété"
+      ],
+      "Actes et examens": [
+        "Les examens successifs (mammographie, échographie, biopsie) ont confirmé un carcinome canalaire infiltrant RH+ HER2-, avec adénopathie axillaire métastatique cytologiquement prouvée.",
+        "La RCP du 22/10/2025 a conclu à une indication chirurgicale conservatrice avec curage axillaire.",
+        "Constantes :",
+        "TA : 142/76 mmHg",
+        "FC : 78 bpm",
+        "T° : 36,8 °C",
+        "Poids : 64 kg -- Taille : 1,62 m -- IMC : 24,4 kg/m²",
+        "Sein droit : nodule ferme rétroaréolaire, 2 cm, mobile.",
+        "Axillaire : adénopathie palpable de 2 cm.",
+        "Cardio-pulmonaire : auscultation normale.",
+        "Pas d'œdème ni de déficit fonctionnel articulaire majeur.",
+        "Hb 13,2 g/dL, leucocytes 7,8 G/L, plaquettes 245 G/L",
+        "Créatinine : 74 µmol/L",
+        "Ionogramme : normal",
+        "Crase sans particularité",
+        "GS : A négatif",
+        "Mastectomie partielle droite avec curage axillaire complet réalisée sous anesthésie générale.",
+        "Deux drains aspiratifs posés (aire mammaire et axillaire).",
+        "Bilan biologique post-opératoire : Hb 12,9 g/dL, plaquettes 238 G/L, ionogramme normal.",
+        "Diminution nette du drainage (30 cc au total).",
+        "Drain mammaire retiré, maintien du drain axillaire jusqu'au lendemain.",
+        "Drain axillaire retiré (débit < 30 cc/24h)."
+      ],
+      "Planification des soins": [
+        "Soins de pansement par IDE à domicile toutes les 48h jusqu'à cicatrisation complète",
+        "Mobilisation douce de l'épaule droite",
+        "Consultation post-opératoire prévue le 10/12/2025.",
+        "Consultation oncologique programmée pour discussion de radiothérapie adjuvante."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Roselyne Cordier, 76 ans, est hospitalisée dans le service de Gynécologie du 17/11/2025 au 21/11/2025 .",
+      "Médicaux : Hypertension artérielle essentielle, équilibrée, polyarthrite rhumatoïde, troubles anxieux phobiques sous anxiolytique occasionnel.",
+      "Chirurgicaux : Pas d'antécédents chirurgicaux",
+      "Gynéco-obstétricaux : G0, ménopausée à l'âge de 49 ans sans THM.",
+      "Retraitée, ancienne institutrice.",
+      "Vit seule, pas d'entourage proche.",
+      "Pas d'intoxication éthylo-tabagique.",
+      "Activité physique modérée.",
+      "Décrit quelques nausées, prise alimentaire possible mais petites quantités.",
+      "Signataire : Dr Jean-Pierre Tutin."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : pas d'allergie connue"
+      }
+    ]
+  }
+}

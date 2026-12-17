@@ -2,3 +2,6 @@
 /tests/dictee/dev-partages.zip
 __pycache__/
 .venv-audio/
+
+# Réponses gardées par le relais terminologique
+infra/terminologie/cache/

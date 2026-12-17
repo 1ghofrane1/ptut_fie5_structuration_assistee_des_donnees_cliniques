@@ -1,0 +1,73 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 59,
+  "entree": "a58577cae2eff5b61659eb61ed7f2688881c881b8c3ac40bb599dbe86f444a9e",
+  "secondes": 7.178,
+  "appels": [
+    4.431,
+    2.745
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nAntalgiques simples efficaces\nRetrait du drain et du pansement compressif à J2 post opératoire\nPansement propre\nEtat clinique stable permettant un retour à domicile à J2\nMastectomie droite avec curage axillaire pour CCI du sein droit métastatique au niveau ganglionnaire axillaire\nSuites opératoires simples\nRAD à J3, antalgiques et pansements toutes les 48h jusqu'à cicatrisation complète, Consultation post opératoire le 13/03/2025\nDr Lenaic Waesberghe .",
+    "allergies": [
+      "Allergie : Aucune"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Mastectomie droite avec curage axillaire",
+        "Patiente de 43 ans présentant un cancer du sein droit dans le quadrant supéro-externe, sous la forme d'une masse de 18 mm dans le quadrant supéro-externe en échographie, adénopathie métastatique de même histologie."
+      ],
+      "Actes et examens": [
+        "Microbiopsie : CCI de grade II, RH+, HER2 x.",
+        "Intervention réalisée le 28/01/2025 : Mammectomie droite avec curage axillaire"
+      ],
+      "Planification des soins": [
+        "Pansements secs tous les 48h par IDE à domicile jusqu'à cicatrisation complète",
+        "Consultation post opératoire le 13/03/2025"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Odile Kauth. 43 ans, est hospitalisée dans le service de Gynécologie du 28/01/2025 au 30/01/2025",
+      "Familiaux :",
+      "Cancer du sein chez sa mère à 64 ans.",
+      "Personnels :",
+      "1 m 65, 104 kg.",
+      "Tabac : 30PA, non sevré",
+      "2 enfants par voie basse.",
+      "Appendicectomie.",
+      "Cholecystectomie.",
+      "Patiente non ménopausée, avec des cycles réguliers sans contraception",
+      "Pas de traitement médicamenteux en cours.",
+      "Vit seule en appartement",
+      "Professeur d'histoire-géographie",
+      "Pas de notion de violence"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : Aucune"
+      }
+    ]
+  }
+}

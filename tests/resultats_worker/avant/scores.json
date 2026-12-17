@@ -1,0 +1,2612 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "qwen_seul": {
+    "conformes": 10,
+    "strict": {
+      "Champs communs": {
+        "vp": 55,
+        "fn": 49,
+        "fp": 24,
+        "precision": 0.6962,
+        "rappel": 0.5288,
+        "f1": 0.6011
+      },
+      "Prescriptions": {
+        "vp": 35,
+        "fn": 34,
+        "fp": 22,
+        "precision": 0.614,
+        "rappel": 0.5072,
+        "f1": 0.5556
+      },
+      "Motif": {
+        "vp": 10,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091
+      },
+      "Allergies": {
+        "vp": 1,
+        "fn": 10,
+        "fp": 1,
+        "precision": 0.5,
+        "rappel": 0.0909,
+        "f1": 0.1538
+      },
+      "Conclusion": {
+        "vp": 9,
+        "fn": 3,
+        "fp": 1,
+        "precision": 0.9,
+        "rappel": 0.75,
+        "f1": 0.8182
+      },
+      "Les 10 champs de la référence": {
+        "vp": 71,
+        "fn": 52,
+        "fp": 24,
+        "precision": 0.7474,
+        "rappel": 0.5772,
+        "f1": 0.6514
+      }
+    },
+    "tolerant": {
+      "Champs communs": {
+        "vp": 72,
+        "fn": 32,
+        "fp": 25,
+        "precision": 0.7423,
+        "rappel": 0.6923,
+        "f1": 0.7164
+      },
+      "Prescriptions": {
+        "vp": 47,
+        "fn": 22,
+        "fp": 24,
+        "precision": 0.662,
+        "rappel": 0.6812,
+        "f1": 0.6714
+      },
+      "Motif": {
+        "vp": 12,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Allergies": {
+        "vp": 2,
+        "fn": 9,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.1818,
+        "f1": 0.3077
+      },
+      "Conclusion": {
+        "vp": 11,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.9167,
+        "rappel": 0.9167,
+        "f1": 0.9167
+      },
+      "Les 10 champs de la référence": {
+        "vp": 89,
+        "fn": 34,
+        "fp": 27,
+        "precision": 0.7672,
+        "rappel": 0.7236,
+        "f1": 0.7448
+      }
+    },
+    "prescriptions": {
+      "nom": {
+        "correct": 21,
+        "oublié": 1,
+        "différent": 0,
+        "ajouté": 6
+      },
+      "dose": {
+        "correct": 16,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "rythme": {
+        "correct": 5,
+        "oublié": 0,
+        "différent": 11,
+        "ajouté": 1
+      },
+      "duree": {
+        "correct": 3,
+        "oublié": 3,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "condition": {
+        "correct": 2,
+        "oublié": 3,
+        "différent": 2,
+        "ajouté": 2
+      }
+    },
+    "allergies": {
+      "correct": 3,
+      "absence d'allergie non relevée": 9
+    },
+    "temps": {
+      "mediane": 23.34,
+      "min": 7.62,
+      "max": 48.93,
+      "total": 284.3
+    },
+    "cas": {
+      "47": {
+        "reponse": {
+          "motif": "Mastectomie droite avec curage axillaire",
+          "cote": "droite",
+          "allergies": "Allergie à l'ASPARTAME et à la ROVAMYCINE.",
+          "conclusion": "Mastectomie droite avec curage axillaire pour CCI bifocal du sein droit métastatique au niveau ganglionnaire axillaire",
+          "controle": "03/05/2023",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Pansements",
+              "dose": null,
+              "rythme": "sec tous les 48h par IDE",
+              "duree": "jusqu'à cicatrisation complète",
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 23.94,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Pansements"
+          ],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "54": {
+        "reponse": {
+          "motif": "Changement de prothèse bilatérale",
+          "cote": "bilatéral",
+          "allergies": null,
+          "conclusion": "Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.",
+          "controle": "16/09/2020",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": "post-opératoire",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": " contention mammaire",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 20.64,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {
+              "ajouté": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            " contention mammaire"
+          ],
+          "details": [
+            "PARACETAMOL, rythme : attendu « rien », obtenu « post-opératoire »"
+          ]
+        },
+        "allergie": "correct"
+      },
+      "99": {
+        "reponse": {
+          "motif": "reconstruction mammaire différée par prothèse",
+          "cote": null,
+          "allergies": null,
+          "conclusion": "RMD par prothèse, RAD J2",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 7.622,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "103": {
+        "reponse": {
+          "motif": "tumorectomie sein gauche",
+          "cote": "gauche",
+          "allergies": "PENICILLINE",
+          "conclusion": "Tumorectomie UQI gauche pour CCIS, RAD à J1",
+          "controle": "21/11/2025",
+          "prescriptions": [
+            {
+              "nom": "Antalgiques de palier 1",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 14.263,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Antalgiques de palier 1"
+          ],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "113": {
+        "reponse": {
+          "motif": "changement de prothèse du sein droit",
+          "cote": "droit",
+          "allergies": null,
+          "conclusion": "Changement de prothèse du sein droit sans complication",
+          "controle": "14/10/2025",
+          "prescriptions": [
+            {
+              "nom": "LOVENOX",
+              "dose": "4000 UI",
+              "rythme": "1 injection par jour",
+              "duree": "15/09/2025",
+              "condition": null
+            },
+            {
+              "nom": "DOLIPRANE",
+              "dose": "1g",
+              "rythme": "1 toutes les 6h",
+              "duree": null,
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "1 toutes les 6h",
+              "duree": null,
+              "condition": "si douleurs"
+            }
+          ]
+        },
+        "secondes": 25.565,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "correct": 3
+            },
+            "duree": {
+              "correct": 1
+            },
+            "condition": {
+              "correct": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "165": {
+        "reponse": {
+          "motif": "tumorectomie UQI sein gauche et curage axillaire",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Tumorectomie avec curage axillaire, RAD à J3",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 12.834,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "183": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire",
+          "cote": "droite",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire infiltrant du QSE du sein droit T2N1 traité par mastectomie totale et curage axillaire.",
+          "controle": "03/03/2026",
+          "prescriptions": [
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "× 3/j",
+              "duree": null,
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "Tramadol",
+              "dose": "50 mg",
+              "rythme": "si douleurs intenses, maximum 3/j",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 26.719,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "correct": 1,
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {
+              "ajouté": 1,
+              "oublié": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "Paracétamol, condition : attendu « rien », obtenu « si douleurs »",
+            "Tramadol, rythme : attendu « maximum 3/j », obtenu « si douleurs intenses, maximum 3/j »",
+            "Tramadol, condition : attendu « si douleurs intenses », obtenu « rien »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "313": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.",
+          "controle": "11/12/2025",
+          "prescriptions": [
+            {
+              "nom": "PARACÉTAMOL",
+              "dose": "1 g",
+              "rythme": "×3/j si douleur",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "AMLODIPINE",
+              "dose": "5 mg",
+              "rythme": "j",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "PERINDOPRIL",
+              "dose": "4 mg",
+              "rythme": "j",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Collyre oculaire",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 39.031,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 1
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "différent": 3
+            },
+            "duree": {},
+            "condition": {
+              "oublié": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Collyre oculaire"
+          ],
+          "details": [
+            "PARACÉTAMOL, rythme : attendu « ×3/j », obtenu « ×3/j si douleur »",
+            "PARACÉTAMOL, condition : attendu « si douleur », obtenu « rien »",
+            "AMLODIPINE, rythme : attendu « /j », obtenu « j »",
+            "PERINDOPRIL, rythme : attendu « /j », obtenu « j »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "316": {
+        "reponse": {
+          "motif": "Zonectomie quadrant supéro externe sein droit",
+          "cote": "droit",
+          "allergies": null,
+          "conclusion": "Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "TRIPLIXAM",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Antalgiques",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 14.987,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 2
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "TRIPLIXAM",
+            "Antalgiques"
+          ],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "321": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée.",
+          "controle": "15/10/2025",
+          "prescriptions": [
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "×3/j pendant 5 jours si douleur",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Renutryl",
+              "dose": "2 flacons",
+              "rythme": "j",
+              "duree": "1 mois",
+              "condition": null
+            },
+            {
+              "nom": "Alendronate",
+              "dose": "70 mg",
+              "rythme": "sem",
+              "duree": null,
+              "condition": "70 mg/sem + Vitamine D3 80 000 UI/mois"
+            },
+            {
+              "nom": "Tardyferon",
+              "dose": "50 mg",
+              "rythme": "1 cp/j",
+              "duree": "3 mois",
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 48.932,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 4,
+              "oublié": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 4
+            },
+            "rythme": {
+              "différent": 3,
+              "correct": 1
+            },
+            "duree": {
+              "oublié": 1,
+              "correct": 2
+            },
+            "condition": {
+              "oublié": 1,
+              "ajouté": 1
+            }
+          },
+          "oublies": [
+            "Vitamine D3"
+          ],
+          "ajoutes": [],
+          "details": [
+            "Paracétamol, rythme : attendu « ×3/j », obtenu « ×3/j pendant 5 jours si douleur »",
+            "Paracétamol, duree : attendu « 5 jours », obtenu « rien »",
+            "Paracétamol, condition : attendu « si douleur », obtenu « rien »",
+            "Renutryl, rythme : attendu « /j », obtenu « j »",
+            "Alendronate, rythme : attendu « /sem », obtenu « sem »",
+            "Alendronate, condition : attendu « rien », obtenu « 70 mg/sem + Vitamine D3 80 000 UI/mois »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "382": {
+        "reponse": {
+          "motif": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.",
+          "controle": "10/11/2025",
+          "prescriptions": [
+            {
+              "nom": "doliprane",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "ketoprofene",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "acupan",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 26.979,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "385": {
+        "reponse": {
+          "motif": "chirurgie programmée",
+          "cote": "droite",
+          "allergies": null,
+          "conclusion": "Mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "x 4 / jour si douleur pendant 10 jours",
+              "duree": null,
+              "condition": "si douleur pendant 10 jours"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "x 3 / jour si douleurs persistantes pendant 5 jours",
+              "duree": null,
+              "condition": "si douleurs persistantes pendant 5 jours"
+            }
+          ]
+        },
+        "secondes": 22.746,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "différent": 2
+            },
+            "duree": {
+              "oublié": 2
+            },
+            "condition": {
+              "différent": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « x 4 / jour », obtenu « x 4 / jour si douleur pendant 10 jours »",
+            "PARACETAMOL, duree : attendu « 10 jours », obtenu « rien »",
+            "PARACETAMOL, condition : attendu « si douleur », obtenu « si douleur pendant 10 jours »",
+            "ACUPAN, rythme : attendu « x 3 / jour », obtenu « x 3 / jour si douleurs persistantes pendant 5 jours »",
+            "ACUPAN, duree : attendu « 5 jours », obtenu « rien »",
+            "ACUPAN, condition : attendu « si douleurs persistantes », obtenu « si douleurs persistantes pendant 5 jours »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      }
+    }
+  },
+  "worker": {
+    "conformes": 12,
+    "strict": {
+      "Champs communs": {
+        "vp": 43,
+        "fn": 61,
+        "fp": 56,
+        "precision": 0.4343,
+        "rappel": 0.4135,
+        "f1": 0.4236
+      },
+      "Prescriptions": {
+        "vp": 35,
+        "fn": 34,
+        "fp": 28,
+        "precision": 0.5556,
+        "rappel": 0.5072,
+        "f1": 0.5303
+      },
+      "Motif": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 12,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Allergies": {
+        "vp": 8,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.6667,
+        "rappel": 0.7273,
+        "f1": 0.6957
+      },
+      "Conclusion": {
+        "vp": 0,
+        "fn": 12,
+        "fp": 12,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Les 10 champs de la référence": {
+        "vp": 43,
+        "fn": 80,
+        "fp": 56,
+        "precision": 0.4343,
+        "rappel": 0.3496,
+        "f1": 0.3874
+      }
+    },
+    "tolerant": {
+      "Champs communs": {
+        "vp": 49,
+        "fn": 55,
+        "fp": 50,
+        "precision": 0.4949,
+        "rappel": 0.4712,
+        "f1": 0.4828
+      },
+      "Prescriptions": {
+        "vp": 35,
+        "fn": 34,
+        "fp": 28,
+        "precision": 0.5556,
+        "rappel": 0.5072,
+        "f1": 0.5303
+      },
+      "Motif": {
+        "vp": 2,
+        "fn": 10,
+        "fp": 10,
+        "precision": 0.1667,
+        "rappel": 0.1667,
+        "f1": 0.1667
+      },
+      "Allergies": {
+        "vp": 11,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.9167,
+        "rappel": 1.0,
+        "f1": 0.9565
+      },
+      "Conclusion": {
+        "vp": 1,
+        "fn": 11,
+        "fp": 11,
+        "precision": 0.0833,
+        "rappel": 0.0833,
+        "f1": 0.0833
+      },
+      "Les 10 champs de la référence": {
+        "vp": 49,
+        "fn": 74,
+        "fp": 50,
+        "precision": 0.4949,
+        "rappel": 0.3984,
+        "f1": 0.4414
+      }
+    },
+    "prescriptions": {
+      "nom": {
+        "correct": 13,
+        "oublié": 9,
+        "différent": 0,
+        "ajouté": 7
+      },
+      "dose": {
+        "correct": 11,
+        "oublié": 1,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "rythme": {
+        "correct": 3,
+        "oublié": 1,
+        "différent": 8,
+        "ajouté": 0
+      },
+      "duree": {
+        "correct": 4,
+        "oublié": 2,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "condition": {
+        "correct": 2,
+        "oublié": 1,
+        "différent": 2,
+        "ajouté": 2
+      }
+    },
+    "allergies": {
+      "correct": 11,
+      "allergie inventée": 1
+    },
+    "temps": {
+      "mediane": 131.21,
+      "min": 88.1,
+      "max": 395.25,
+      "total": 1967.3
+    },
+    "cas": {
+      "47": {
+        "reponse": {
+          "motif": "Cancer du sein chez sa mère à 70 ans.\nCancer de l'utérus chez sa mère également, col ou corps ?\nTabagisme actif 20 cigarettes par jour environ, mais vient de diminuer.\nHypercholestérolémie.\nLombalgie ancienne.\nCanal carpien.\nGynéco-obstétricaux : 4 enfants dont 3 césariennes et 1 AVB.\nPatiente ménopausée à 48 ans.\nVit à Lille avec son mari.\nPatiente ancienne femme de ménage de profession\nAdénopathie suspecte ponctionnée en échographie.",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies\nAllergie à l'ASPARTAME et à la ROVAMYCINE.",
+          "conclusion": "Décédée.\nMédicaux : 1 m 70, 120 kg.\nSuites opératoires simples\nAntalgiques simples, pas de douleur\nEtat clinique stable permettant un retour à domicile à J3\nSuites opératoires simples",
+          "controle": null,
+          "prescriptions": []
+        },
+        "secondes": 141.366,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "oublié": 1,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [
+            "PARACETAMOL"
+          ],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 71,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Daphne Djedje, 76 ans, est hospitalisée dans le service de Gynécologie du 14/03/2023 au 17/03/2023",
+          "Motif d'hospitalisation : Mastectomie droite avec curage axillaire",
+          "Familiaux :",
+          "Personnels :",
+          "Mode de vie :",
+          "Patiente de 76 ans.",
+          "Histoire de la maladie :",
+          "Patiente de 76 ans, obésité morbide, 1 m 70 / 120 kg, présentant un cancer du sein droit dans le quadrant supéro-externe, sous la forme d'une masse de 22 mm plus lésion satellite de 7 mm dans le quadrant supéro-externe en échographie, mais lésion T3N0 de 6 cm à l'examen clinique.",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Conclusion",
+          "Signataire : Dr Maite Callan."
+        ],
+        "oublies_ou": {
+          "PARACETAMOL": "autre rubrique"
+        },
+        "sources": {}
+      },
+      "54": {
+        "reponse": {
+          "motif": "Survenue après MRMI bilatérale pour mutation CDH1 d'une coque péri-prothétique de type T4, rétractant les prothèses et responsable d'une luxation en interne avec des douleurs.\nSeins souples et indolores\nChangement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique\nmastectomie reconstruction mammaire immédiate bilatérale par prothèse",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies",
+          "conclusion": "Vit chez ses parents\nSuites opératoires simples.\nSortie d'hospitalisation à J4 devant un état clinique satisfaisant\ndans le cadre d'une mutation CDH1\nSuites opératoires simples\n4 jours d'hospitalisation",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 112.389,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "allergie inventée",
+        "appels": 54,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Sylvia Loiseau, 22 ans, est hospitalisée dans le service de Gynécologie du 04/09/2020 au 07/09/2020 .",
+          "Motif d'hospitalisation : Changement de prothèse bilatérale",
+          "Aucun",
+          "Mode de vie",
+          "En études en école de commerce",
+          "Histoire de la maladie :",
+          "Evolution dans le service :",
+          "Traitement de sortie",
+          "Ordonnance contention mammaire",
+          "Conclusion",
+          "Signataire : Dr May Bardet."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "Ordonnance traitement antalgique post-opératoire par PARACETAMOL"
+        }
+      },
+      "99": {
+        "reponse": {
+          "motif": "Médicaux : CCIS sein droit 2024 (chirurgie seule), HTA sous LOSARTAN\nGynéco-obstétricaux : G1P0 (1 FCS)\nretraitée de la fonction publique\naucun toxique\nmastectomie droite avec ganglion sentinelle pour CCIS étendu",
+          "cote": null,
+          "allergies": "Aucune allergie connue",
+          "conclusion": "vit seule\nvolonté d'une chirurgie radicale de la part de la patiente\nLes suites opératoires sont simples, Mme Pradier présentant des constantes stables ainsi que des douleurs bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Pradier à regagner son domicile le 02/11.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "LOSARTAN",
+              "dose": "50 mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 123.169,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "LOSARTAN"
+          ],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 54,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Mayssen Pradier, 58 ans, est hospitalisée dans le service de Gynécologie du 30/11 au 02/11.",
+          "Motif d'hospitalisation : reconstruction mammaire différée par prothèse",
+          "Antécédents :",
+          "Traitement à l'entrée :",
+          "Histoire de la maladie :",
+          "Evolution dans le service",
+          "Le pansement compressif est retiré à J2, laissant apparaître un sein souple avec une cicatrice fine et non inflammatoire sans collection ni hématome en regard et une prothèse bien en place.",
+          "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ.",
+          "Traitement de sortie",
+          "Soins infirmiers tous les 2 jours",
+          "Conclusion",
+          "Signataire : Dr Etiennette Delcroix."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "LOSARTAN": "LOSARTAN 50 mg/jour",
+          "PARACETAMOL": "PARACETAMOL 1g/6h"
+        }
+      },
+      "103": {
+        "reponse": {
+          "motif": "Médicaux : SOPK, syndrome de Gougerot-Sjögren, hypertension artérielle essentielle sous ENALAPRIL\nPTH bilatérale\ncataracte bilatérale\nATT dans l'enfance\nGynéco-obstétricaux : G0, RS-\nMode de vie : vit seule, au chômage, consommation tabagique sévère (80 PA)\nPatiente de 57 ans, découverte lors d'un bilan organisé d'un foyer de CCIS à l'UQI du sein gauche.\nA son arrivée, Mme Manteau ne présente aucune plainte, est bien à jeun.",
+          "cote": null,
+          "allergies": "Allergies : PENICILLINE",
+          "conclusion": "Les suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Manteau à regagner son domicile le 23/10, à J1 de son intervention.",
+          "controle": null,
+          "prescriptions": []
+        },
+        "secondes": 95.533,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 46,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Thamara Manteau, 57 ans, est hospitalisée dans le service de Gynécologie du 22/10/2025 au 23/10/2025.",
+          "Motif d'hospitalisation : tumorectomie sein gauche",
+          "Antécédents",
+          "Histoire de la maladie",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Conclusion",
+          "Signataire : Dr Ilyes Mortellier."
+        ],
+        "oublies_ou": {},
+        "sources": {}
+      },
+      "113": {
+        "reponse": {
+          "motif": "Obstétricaux : G3P2 2 AVB\ncarcinome infiltrant type non spécifique du sein droit, RH+, HER2-, IP 35%\nRétractation du sein droit.",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies\nPas d'allergie",
+          "conclusion": "Suites opératoires simples avec ablation de redon le 11/09/2025\nCicatrice propre, présence d'une ecchymose, absence d'hématome ou de désunion\nRetour à domicile autorisé le 11/09/2025",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "LOVENOX",
+              "dose": "4000 UI",
+              "rythme": "1 injection par jour",
+              "duree": null,
+              "condition": "jusqu'au 15/09/2025 inclus"
+            }
+          ]
+        },
+        "secondes": 101.433,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "oublié": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "correct": 1
+            },
+            "duree": {
+              "oublié": 1
+            },
+            "condition": {
+              "ajouté": 1
+            }
+          },
+          "oublies": [
+            "DOLIPRANE",
+            "ACUPAN"
+          ],
+          "ajoutes": [],
+          "details": [
+            "LOVENOX, duree : attendu « 15/09/2025 », obtenu « rien »",
+            "LOVENOX, condition : attendu « rien », obtenu « jusqu'au 15/09/2025 inclus »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 44,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Madeleine Dubillot, 77 ans, est hospitalisée dans le service de Gynécologie du 07/09 au 11/09/2025.",
+          "Motif d'hospitalisation : changement de prothèse du sein droit",
+          "-   Médical : hypertension artérielle, hypercholestérolémie, surpoids (IMC 28)",
+          "Mode de vie : vit avec son mari, maison avec étage, 2 enfants dans la région et présents, autonome dans la vie quotidienne",
+          "Histoire de la maladie",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Kinésithérapie",
+          "Signataire : Dr Zorica Payssot."
+        ],
+        "oublies_ou": {
+          "DOLIPRANE": "autre rubrique",
+          "ACUPAN": "autre rubrique"
+        },
+        "sources": {
+          "LOVENOX": "LOVENOX 4000 UI : 1 injection par jour jusqu'au 15/09/2025 inclus"
+        }
+      },
+      "165": {
+        "reponse": {
+          "motif": "Gynéco-obstétricaux : G0, RS-, ménopausée depuis l'âge de 50 sans THM.",
+          "cote": null,
+          "allergies": "Aucune allergie connue",
+          "conclusion": "Les suites opératoires sont simples, Mme Bosquet présentant des constantes stables ainsi\nque des douleurs bien soulagées par des antalgiques de palier adapté.\nLa cicatrice mammaire est également satisfaisante.\nDevant cette bonne évolution, nous autorisons Mme Bosquet à regagner son domicile le",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 138.614,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 67,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Ani Bosquet, 84 ans, est hospitalisée dans le service de Gynécologie du 23/11/2025 au 26/11/2025.",
+          "Motif d'hospitalisation : tumorectomie UQI sein gauche et curage axillaire",
+          "Antécédents :",
+          "Mode de vie : vit seule, ancienne contrôleuse SNCF",
+          "Histoire de la maladie :",
+          "elle est donc",
+          "Evolution dans le service",
+          "26/11.",
+          "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont",
+          "confiées lors de son départ.",
+          "Traitement de sortie",
+          "Conclusion",
+          "Signataire : Dr Kimany Souchet."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "PARACETAMOL 1g/6h"
+        }
+      },
+      "183": {
+        "reponse": {
+          "motif": "hypertension essentielle\nhypercholestérolémie\nostéopénie\narthrose évolutive\npneumopathie ancienne résolue\nGynéco-obstétricaux : G3P3, ménopause naturelle à 49 ans, pas de THM.\nRetraitée (ancienne employée administrative).\nmastectomie totale droite + curage axillaire dans le cadre d'un cancer infiltrant du QSE droit T2N1 (RH+, HER2-, Ki67 20 %)\n> Aire axillaire droite sensible, ganglion palpable.",
+          "cote": null,
+          "allergies": "Allergies : Aucun antécédent allergique connu.",
+          "conclusion": "Vit seule, aidée ponctuellement par sa fille pour les courses.\nPas d'activité physique structurée.\nPoids 63 kg (IMC 24.3)\n> Pas de détresse respiratoire.\nMobilité des MS conservée.\nPassage de l'équipe mobile de gériatrie : bilan satisfaisant.\nApport d'informations concernant la prévention du lymphœdème.\nPansement propre, absence de signe d'infection.\nAutonomie satisfaisante pour le retour à domicile.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "Losartan",
+              "dose": "50 mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Atorvastatine",
+              "dose": "20 mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Vitamine D",
+              "dose": "mensuelle",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "si douleurs",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "3/j",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Tramadol",
+              "dose": "50 mg",
+              "rythme": "si douleurs intenses, maximum 3/j",
+              "duree": null,
+              "condition": "si douleurs intenses"
+            }
+          ]
+        },
+        "secondes": 246.022,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 4
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "différent": 2
+            },
+            "duree": {},
+            "condition": {
+              "correct": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Losartan",
+            "Atorvastatine",
+            "Vitamine D",
+            "Paracétamol"
+          ],
+          "details": [
+            "Paracétamol, rythme : attendu « × 3/j », obtenu « si douleurs »",
+            "Tramadol, rythme : attendu « maximum 3/j », obtenu « si douleurs intenses, maximum 3/j »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 104,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Dehlia Franzone, 84 ans, est hospitalisée dans le service de Gynécologie du 05/02/2026 au 08/02/2026.",
+          "Motif d'hospitalisation : Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire",
+          "Antécédents :",
+          "Mode de vie :",
+          "-   Non fumeuse, ne consomme pas d'alcool.",
+          "Traitements à l'entrée :",
+          "-   TA 136/74 mmHg, FC 72 bpm, SpO₂ 98 % à l'air ambiant",
+          "-   Température 36.7 °C",
+          "Evolution dans le service",
+          "Jour 1 -- 05/02/2026 : Arrivée dans le service.",
+          "-   Transfert en salle de réveil puis retour en service stable.",
+          "Jour 3 -- 07/02/2026",
+          "Jour 4 -- 08/02/2026 : Sortie",
+          "Traitement de sortie :",
+          "Consignes :",
+          "-   Prévention du lymphœdème",
+          "Signataire : Dr Jacky Pourtoyan."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "Losartan": "-   Losartan 50 mg/j",
+          "Atorvastatine": "-   Atorvastatine 20 mg/j",
+          "Vitamine D": "-   Vitamine D mensuelle",
+          "Paracétamol": "-   Paracétamol 1 g × 3/j",
+          "Tramadol": "-   Tramadol 50 mg si douleurs intenses, maximum 3/j"
+        }
+      },
+      "313": {
+        "reponse": {
+          "motif": "Hypertension artérielle essentielle\nAppendicectomie à l'âge de 13 ans\nreprise pour éventration au niveau de la cicatrice d'appendicectomie\nGynéco-obstétricaux : G4P4, ménopause à 48 ans, THM 3 ans.\nPas de suivi gynécologique depuis 15 ans.\nRetraitée, ancienne commerçante..\nDécouverte par la patiente, en août 2025, d'une masse du sein gauche.\nSein gauche : nodule ferme rétroaréolaire, 2 cm, mobile.\nAxillaire homolatéral : adénopathie palpable de 2 cm.\nPatiente victime d'une chute accidentelle dans sa chambre, lors d'un lever nocturne, avec choc occipital.\nHospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne.",
+          "cote": null,
+          "allergies": "Allergies : Pas d'allergie connue.",
+          "conclusion": "Veuve, aidée ponctuellement par deux de ses enfants.\nActivité physique absente.\nautonomie conservée\nscore MMS 28/30\nIMC 26 kg/m²\npas de dénutrition\nCrase sans particularité\nPassage de l'équipe gériatrique, RAS.\nSuites opératoires immédiates simples, douleur bien contrôlée.\nMobilisation douce du membre supérieur gauche.\nPatiente levée, autonome.\nAppétit conservé.\nPas de perte de connaissance.\nSortie différée d'un jour pour surveillance post-chute.\nÉtat stable, céphalée résolutive.\nCicatrice mammaire propre, pas de sérome.\nDouleur contrôlée.\nSuites simples.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACÉTAMOL",
+              "dose": "1 g",
+              "rythme": "3/j",
+              "duree": null,
+              "condition": "si douleur"
+            }
+          ]
+        },
+        "secondes": 260.111,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "oublié": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {
+              "correct": 1
+            }
+          },
+          "oublies": [
+            "AMLODIPINE",
+            "PERINDOPRIL"
+          ],
+          "ajoutes": [],
+          "details": [
+            "PARACÉTAMOL, rythme : attendu « ×3/j », obtenu « 3/j »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 139,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Jeannine Perret, 82 ans, est hospitalisée dans le service de Gynécologie du 18/11/2025 au 23/11/2025.",
+          "Motif d'hospitalisation : Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.",
+          "Antécédents :",
+          "Mode de vie :",
+          "-   Pas d'intoxication éthylo-tabagique.",
+          "Traitement à l'entrée :",
+          "Histoire de la maladie :",
+          "-   Constantes :",
+          "-   TA : 138/70 mmHg, FC : 72 bpm",
+          "-   T° : 36,8 °C",
+          "-   Cardio-pulmonaire : auscultation normale.",
+          "-   Bilan préopératoire (17/11/2025) :",
+          "-   Créatinine : 78 µmol/L",
+          "Evolution dans le service :",
+          "J0 (18/11/2025) :",
+          "-   Entrée en hospitalisation.",
+          "J1 (19/11/2025) :",
+          "J2 (20/11/2025) :",
+          "J3 (21/11/2025) :",
+          "J4 (22/11/2025) :",
+          "-   Examen clinique : conscience conservée, céphalée modérée, petite lésion superficielle du cuir chevelu, sans perte de connaissance prolongée.",
+          "J5 (23/11/2025) :",
+          "-   Sortie autorisée ce jour",
+          "Traitement de sortie :",
+          "Signataire : Dr Monique Mebli."
+        ],
+        "oublies_ou": {
+          "AMLODIPINE": "autre rubrique",
+          "PERINDOPRIL": "autre rubrique"
+        },
+        "sources": {
+          "PARACÉTAMOL": "-   PARACÉTAMOL 1 g ×3/j si douleur"
+        }
+      },
+      "316": {
+        "reponse": {
+          "motif": "Zonectomie quadrant supéro externe sein droit\nAppendicectomie et cholécystectomie il y a des années\nPatiente de 78 ans s'étant auto palpée un nodule au niveau du quadrant supéro-externe du sein droit, correspond à un cancer du sein.\ncarcinome canalaire in situ sans composant infiltrante sur la biopsie\nLa lésion radiologique décrite mesure 10 mm sur le rayon de 10 heures du sein droit, à 10 cm du mamelon.\nIndication à une prise en charge chirurgicale.\nPatiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit.",
+          "cote": null,
+          "allergies": "Allergies: non connue",
+          "conclusion": "récepteurs hormonaux positifs, Her2 négatif et Ki67 10%\nSuites opératoires simples\nDouleurs soulagées par les antalgiques usuels\nSortie autorisée le 30/03/2025\nSuites opératoires simples, retour à domicile à J2",
+          "controle": null,
+          "prescriptions": []
+        },
+        "secondes": 88.096,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 44,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Michelle Cabrera-vilmen, 78 ans, est hospitalisée dans le service de Gynécologie du 28/03/2021 au 30/03/2025.",
+          "Antécédents médicaux:",
+          "Antécédents chirurgicaux",
+          "Mode de vie: Ancienne couturière, vie seule en maison de plain-pied",
+          "Traitement à l'entrée:",
+          "Histoire de la maladie",
+          "Evolution dans le service",
+          "Traitement de sortie:",
+          "-   Antalgiques",
+          "Signataire : Dr Jacky Vanacker."
+        ],
+        "oublies_ou": {},
+        "sources": {}
+      },
+      "321": {
+        "reponse": {
+          "motif": "Médicaux : Ostéoporose sévère avec antécédent de fracture pathologique du col fémoral droit (2023), malnutrition protéino-énergétique grave actuellement prise en charge par diététicien et équipe de nutrition.\nChirurgicaux : Amygdalecotmie et appendicectomie dans l'enfance\nGynéco-obstétricaux : Ménarches 11 ans.\nG1P1, 1 césarienne pour stagnation à 3 cm, allaitement artificiel.\nMénopause 53 ans, sans THM.\nAncienne secrétaire, actuellement sans activité professionnelle.\nUne grossesse, un enfant adulte qui habite à l'étranger.\nActivité physique très limitée depuis fracture fémorale.\nDécouverte fortuite d'un foyer de microcalcifications à la mammographie de dépistage (mai 2025).\nEn raison de l'étendue des lésions (≈5 cm) et de la malnutrition sévère, la reconstruction immédiate a été écartée.\nPas d'adénopathie axillaire ni sus-claviculaire.\nCarcinome canalaire in situ, haut grade, type comédonique, étendu, sans effraction de la membrane basale.\nApyrétique.\nFatigue importante, mais tension stable.\nApyrétique.",
+          "cote": null,
+          "allergies": "Allergie : Pas d'allergie médicamenteuse connue.",
+          "conclusion": "Vit seule, en logement individuel.\nSuites simples, douleur bien contrôlée.\nPansement refait, cicatrice propre.\nPatiente stable, apyrétique, pansement sec.\nPatiente stable, apyrétique.\nCicatrice propre, non inflammatoire.\nDouleur modérée, contrôlée par paracétamol seul.\nMaintien de la surveillance en raison de la fragilité nutritionnelle.\nPatiente stable, apyrétique, alimentation orale bien tolérée.\nReprise d'autonomie partielle pour la toilette.\nPatiente stable, apyrétique.\nPlaie propre, cicatrisation satisfaisante.\nSortie validée après évaluation pluridisciplinaire.\nCarcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "Alendronate",
+              "dose": "70 mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "si douleur",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "3/j",
+              "duree": "5 jours",
+              "condition": "si douleur"
+            },
+            {
+              "nom": "Renutryl",
+              "dose": null,
+              "rythme": "2 flacons/j",
+              "duree": "1 mois",
+              "condition": null
+            },
+            {
+              "nom": "Tardyferon",
+              "dose": "50 mg",
+              "rythme": "1 cp/j",
+              "duree": "3 mois",
+              "condition": "pendant 3 mois"
+            }
+          ]
+        },
+        "secondes": 395.253,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 4,
+              "oublié": 1,
+              "ajouté": 1
+            },
+            "dose": {
+              "correct": 3,
+              "oublié": 1
+            },
+            "rythme": {
+              "différent": 2,
+              "oublié": 1,
+              "correct": 1
+            },
+            "duree": {
+              "oublié": 1,
+              "correct": 2
+            },
+            "condition": {
+              "oublié": 1,
+              "ajouté": 1
+            }
+          },
+          "oublies": [
+            "Vitamine D3"
+          ],
+          "ajoutes": [
+            "Paracétamol"
+          ],
+          "details": [
+            "Paracétamol, rythme : attendu « ×3/j », obtenu « si douleur »",
+            "Paracétamol, duree : attendu « 5 jours », obtenu « rien »",
+            "Paracétamol, condition : attendu « si douleur », obtenu « rien »",
+            "Renutryl, dose : attendu « 2 flacons », obtenu « rien »",
+            "Renutryl, rythme : attendu « /j », obtenu « 2 flacons/j »",
+            "Alendronate, rythme : attendu « /sem », obtenu « rien »",
+            "Tardyferon, condition : attendu « rien », obtenu « pendant 3 mois »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 195,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Simone Lebouil, 59 ans, est hospitalisée dans le service de Gynécologie du 17/09/2025 au 24/09/2025 .",
+          "Motif d'hospitalisation : Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.",
+          "Antécédents :",
+          "Mode de vie :",
+          "-   Assistance ménagère 2h/jour.",
+          "-   Non fumeuse, non alcoolisée.",
+          "Traitement à l'entrée :",
+          "Histoire de la maladie :",
+          "La décision de mastectomie totale sans curage axillaire a été validée en RCP.",
+          "-   Constantes :",
+          "-   TA : 110/70 mmHg",
+          "-   FC : 78 bpm",
+          "-   T° : 36,7 °C",
+          "-   SpO₂ : 98 % AA",
+          "-   Poids : 44 kg -- Taille : 1,60 m -- IMC : 17,2 kg/m²",
+          "-   Hb : 11,3 g/dL",
+          "-   Créatinine : 68 µmol/L",
+          "-   Glycémie : 6,8 mmol/L",
+          "> → Compatible avec état nutritionnel précaire, fonction rénale et hémostase normales.",
+          "Evolution dans le service",
+          "J1 -- 18/09/2025 :",
+          "-   Mastectomie totale gauche sans curage axillaire réalisée sous AG, sans incident.",
+          "J2 -- 19/09/2025 :",
+          "-   Début de réalimentation orale enrichie.",
+          "J3 -- 20/09/2025 :",
+          "J4 -- 21/09/2025 :",
+          "-   Apport oral correct.",
+          "J5 -- 22/09/2025 :",
+          "J6 -- 23/09/2025 :",
+          "J7 -- 24/09/2025 :",
+          "Traitement de sortie",
+          "Signataire : Dr Youcef Peel."
+        ],
+        "oublies_ou": {
+          "Vitamine D3": "autre rubrique"
+        },
+        "sources": {
+          "Alendronate": "-   Alendronate 70 mg/sem",
+          "Paracétamol": "-   Paracétamol 1 g ×3/j pendant 5 jours si douleur.",
+          "Renutryl": "-   Renutryl 2 flacons/j pendant 1 mois.",
+          "Tardyferon": "-   Tardyferon 50 mg, 1 cp/j pendant 3 mois"
+        }
+      },
+      "382": {
+        "reponse": {
+          "motif": "Médicaux : syndrome anxieux généralisé\nMode de vie G3P3, 3 AVB.\nPatiente de 62 ans, présentant un carcinome mammaire gauche.\nRétraction mamelonnaire en juin 2025.\nMammographie/échographie du 27/06/2025 : lésion tissulaire rétro-mamelonnaire gauche de 3-4 cm.\nPlusieurs adénopathies axillaires gauches.\nCliniquement, tumeur de 4 cm rétro-aréolaire de la jonction des quadrants internes gauches avec rétraction mamelonnaire.",
+          "cote": null,
+          "allergies": "Allergies : 0",
+          "conclusion": "Vit avec son conjoint dans une maison avec 1 étage.\nLes suites opératoires ont été simples",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "SERESTA",
+              "dose": "10mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 141.498,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "oublié": 3,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [
+            "doliprane",
+            "ketoprofene",
+            "acupan"
+          ],
+          "ajoutes": [
+            "SERESTA"
+          ],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 68,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Suzanne Khalikova, 62 ans, est hospitalisée dans le service de Gynécologie du 12/10/2025 au 16/10/2025.",
+          "Motif d'hospitalisation : Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+          "Antécédents",
+          "-   Familiaux : hypercholestérolémie chez la mère et le père",
+          "Histoire de la maladie",
+          "-   Constantes : apyrétique (37,1 °C), normotendue (138/87 mmHg, 85 bpm)",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "La patiente a pu quitter le service le 16/10/2025 avec une prescription de :",
+          "- Soins locaux par IDE",
+          "Conclusion",
+          "Signataire : Dr Mouloud Donneadieu."
+        ],
+        "oublies_ou": {
+          "doliprane": "autre rubrique",
+          "ketoprofene": "autre rubrique",
+          "acupan": "autre rubrique"
+        },
+        "sources": {
+          "SERESTA": "-   SERESTA 10mg"
+        }
+      },
+      "385": {
+        "reponse": {
+          "motif": "chirurgie programmée\nCholécystectomie 1999\nAppendicectomie 1998\nG3P3 - 3 AVB, non ménopausée\nPatiente âgée de 44 ans suivie dans le cadre d'un cancer du sein droit.\nPour rappel, masse du quadrant inféro-interne du sein droit de 3 cm environ.\nLe bilan radiologique retrouve une lésion de 3,5 cm de grand axe classé ACR 5 associée à des adénopathies axillaires.\nIl existe une composante in situ associée.\nSéjour marqué par une crise d'asthme résolutive après administration d'aérosol.",
+          "cote": null,
+          "allergies": "Allergies : non connue\nSéjour marqué par une crise d'asthme résolutive après administration d'aérosol.",
+          "conclusion": "Cicatrices sans particularités à J1.\nÉvolution favorable au décours.\nSortie autorisée à J2.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "x 4 / jour",
+              "duree": "10 jours",
+              "condition": "si douleur pendant 10 jours"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "3 / jour",
+              "duree": "5 jours",
+              "condition": "si douleurs persistantes pendant 5 jours"
+            }
+          ]
+        },
+        "secondes": 123.801,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "correct": 1,
+              "différent": 1
+            },
+            "duree": {
+              "correct": 2
+            },
+            "condition": {
+              "différent": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, condition : attendu « si douleur », obtenu « si douleur pendant 10 jours »",
+            "ACUPAN, rythme : attendu « x 3 / jour », obtenu « 3 / jour »",
+            "ACUPAN, condition : attendu « si douleurs persistantes », obtenu « si douleurs persistantes pendant 5 jours »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 55,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Emiline Poniewira, 44 ans, est hospitalisée dans le service de Gynécologie du 24/11/2025 au 26/11/2025.",
+          "Antécédents :",
+          "- Asthme",
+          "Antécédents familiaux : non connu",
+          "Mode de vie : enseignante, vit avec son mari et ses enfants",
+          "Histoire de la maladie :",
+          "L'analyse anatomopathologique retrouve un carcinome canalaire infiltrant, récepteurs hormonaux positifs, Her2 négatif, Ki67 15% et la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome.",
+          "Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance.",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Antalgie usuelle :",
+          "Signataire : Dr Gilbert Grillat."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "-   PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours,",
+          "ACUPAN": "-   ACUPAN 30 mg x 3 / jour si douleurs persistantes pendant 5 jours."
+        }
+      }
+    }
+  },
+  "rappel_texte_brut": {
+    "conformes": 10,
+    "strict": {
+      "Champs communs": {
+        "vp": 67,
+        "fn": 37,
+        "fp": 29,
+        "precision": 0.6979,
+        "rappel": 0.6442,
+        "f1": 0.67
+      },
+      "Prescriptions": {
+        "vp": 46,
+        "fn": 23,
+        "fp": 28,
+        "precision": 0.6216,
+        "rappel": 0.6667,
+        "f1": 0.6434
+      },
+      "Motif": {
+        "vp": 10,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091
+      },
+      "Allergies": {
+        "vp": 1,
+        "fn": 10,
+        "fp": 1,
+        "precision": 0.5,
+        "rappel": 0.0909,
+        "f1": 0.1538
+      },
+      "Conclusion": {
+        "vp": 10,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091
+      },
+      "Les 10 champs de la référence": {
+        "vp": 81,
+        "fn": 42,
+        "fp": 29,
+        "precision": 0.7364,
+        "rappel": 0.6585,
+        "f1": 0.6953
+      }
+    },
+    "tolerant": {
+      "Champs communs": {
+        "vp": 77,
+        "fn": 27,
+        "fp": 32,
+        "precision": 0.7064,
+        "rappel": 0.7404,
+        "f1": 0.723
+      },
+      "Prescriptions": {
+        "vp": 51,
+        "fn": 18,
+        "fp": 32,
+        "precision": 0.6145,
+        "rappel": 0.7391,
+        "f1": 0.6711
+      },
+      "Motif": {
+        "vp": 12,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Allergies": {
+        "vp": 2,
+        "fn": 9,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.1818,
+        "f1": 0.3077
+      },
+      "Conclusion": {
+        "vp": 12,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Les 10 champs de la référence": {
+        "vp": 92,
+        "fn": 31,
+        "fp": 34,
+        "precision": 0.7302,
+        "rappel": 0.748,
+        "f1": 0.739
+      }
+    },
+    "prescriptions": {
+      "nom": {
+        "correct": 22,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 6
+      },
+      "dose": {
+        "correct": 16,
+        "oublié": 1,
+        "différent": 0,
+        "ajouté": 1
+      },
+      "rythme": {
+        "correct": 6,
+        "oublié": 1,
+        "différent": 10,
+        "ajouté": 1
+      },
+      "duree": {
+        "correct": 3,
+        "oublié": 2,
+        "différent": 1,
+        "ajouté": 3
+      },
+      "condition": {
+        "correct": 4,
+        "oublié": 1,
+        "différent": 2,
+        "ajouté": 5
+      }
+    },
+    "allergies": {
+      "correct": 3,
+      "absence d'allergie non relevée": 9
+    },
+    "temps": {
+      "mediane": 19.26,
+      "min": 8.19,
+      "max": 42.59,
+      "total": 242.3
+    },
+    "cas": {
+      "47": {
+        "reponse": {
+          "motif": "Mastectomie droite avec curage axillaire",
+          "cote": "droite",
+          "allergies": "Allergie à l'ASPARTAME et à la ROVAMYCINE.",
+          "conclusion": "Mastectomie droite avec curage axillaire pour CCI bifocal du sein droit métastatique au niveau ganglionnaire axillaire",
+          "controle": "03/05/2023",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Pansements secs",
+              "dose": null,
+              "rythme": "toutes les 48h",
+              "duree": "jusqu'à cicatrisation complète",
+              "condition": "par IDE à domicile"
+            }
+          ]
+        },
+        "secondes": 22.25,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Pansements secs"
+          ],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "54": {
+        "reponse": {
+          "motif": "Changement de prothèse bilatérale",
+          "cote": null,
+          "allergies": null,
+          "conclusion": "Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.",
+          "controle": "16/09/2020",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1 g",
+              "rythme": "3 à 4 fois par jour",
+              "duree": "4 jours",
+              "condition": "si douleur"
+            },
+            {
+              "nom": " contention mammaire",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 17.44,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {
+              "ajouté": 1
+            },
+            "rythme": {
+              "ajouté": 1
+            },
+            "duree": {
+              "ajouté": 1
+            },
+            "condition": {
+              "ajouté": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [
+            " contention mammaire"
+          ],
+          "details": [
+            "PARACETAMOL, dose : attendu « rien », obtenu « 1 g »",
+            "PARACETAMOL, rythme : attendu « rien », obtenu « 3 à 4 fois par jour »",
+            "PARACETAMOL, duree : attendu « rien », obtenu « 4 jours »",
+            "PARACETAMOL, condition : attendu « rien », obtenu « si douleur »"
+          ]
+        },
+        "allergie": "correct"
+      },
+      "99": {
+        "reponse": {
+          "motif": "reconstruction mammaire différée par prothèse",
+          "cote": null,
+          "allergies": null,
+          "conclusion": "RMD par prothèse, RAD J2",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 8.19,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "103": {
+        "reponse": {
+          "motif": "tumorectomie sein gauche",
+          "cote": "gauche",
+          "allergies": "PENICILLINE",
+          "conclusion": "Tumorectomie UQI gauche pour CCIS, RAD à J1",
+          "controle": "21/11/2025",
+          "prescriptions": [
+            {
+              "nom": "Antalgiques de palier 1",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 10.31,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Antalgiques de palier 1"
+          ],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "113": {
+        "reponse": {
+          "motif": "changement de prothèse du sein droit",
+          "cote": null,
+          "allergies": null,
+          "conclusion": "Changement de prothèse du sein droit sans complication",
+          "controle": "14/10/2025",
+          "prescriptions": [
+            {
+              "nom": "LOVENOX",
+              "dose": "4000 UI",
+              "rythme": "1 injection par jour",
+              "duree": "15/09/2025",
+              "condition": "si"
+            },
+            {
+              "nom": "DOLIPRANE",
+              "dose": "1g",
+              "rythme": "1 toutes les 6h",
+              "duree": null,
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "1 toutes les 6h",
+              "duree": null,
+              "condition": "si douleurs"
+            }
+          ]
+        },
+        "secondes": 18.22,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "correct": 3
+            },
+            "duree": {
+              "correct": 1
+            },
+            "condition": {
+              "ajouté": 1,
+              "correct": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "LOVENOX, condition : attendu « rien », obtenu « si »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "165": {
+        "reponse": {
+          "motif": "tumorectomie UQI sein gauche et curage axillaire",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Tumorectomie avec curage axillaire, RAD à J3",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 12.57,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « /6h », obtenu « 6h »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "183": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire",
+          "cote": "droit",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire infiltrant du QSE du sein droit T2N1 traité par mastectomie totale et curage axillaire",
+          "controle": "03/03/2026",
+          "prescriptions": [
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "× 3/j",
+              "duree": null,
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "Tramadol",
+              "dose": "50 mg",
+              "rythme": "si douleurs intenses, maximum 3/j",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 22.35,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "correct": 1,
+              "différent": 1
+            },
+            "duree": {},
+            "condition": {
+              "ajouté": 1,
+              "oublié": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "Paracétamol, condition : attendu « rien », obtenu « si douleurs »",
+            "Tramadol, rythme : attendu « maximum 3/j », obtenu « si douleurs intenses, maximum 3/j »",
+            "Tramadol, condition : attendu « si douleurs intenses », obtenu « rien »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "313": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.",
+          "controle": "11/12/2025",
+          "prescriptions": [
+            {
+              "nom": "PARACÉTAMOL",
+              "dose": "1 g",
+              "rythme": "×3/j si douleur",
+              "duree": null,
+              "condition": "si douleur"
+            },
+            {
+              "nom": "AMLODIPINE",
+              "dose": "5 mg",
+              "rythme": "j",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "PERINDOPRIL",
+              "dose": "4 mg",
+              "rythme": "j",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Collyre oculaire",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 31.07,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 1
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "différent": 3
+            },
+            "duree": {},
+            "condition": {
+              "correct": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Collyre oculaire"
+          ],
+          "details": [
+            "PARACÉTAMOL, rythme : attendu « ×3/j », obtenu « ×3/j si douleur »",
+            "AMLODIPINE, rythme : attendu « /j », obtenu « j »",
+            "PERINDOPRIL, rythme : attendu « /j », obtenu « j »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "316": {
+        "reponse": {
+          "motif": "Zonectomie quadrant supéro externe sein droit",
+          "cote": "droit",
+          "allergies": null,
+          "conclusion": "Patiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "Antalgiques",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Sécher la cicatrice en tamponnant, fils résorbable",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 16.35,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 2
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Antalgiques",
+            "Sécher la cicatrice en tamponnant, fils résorbable"
+          ],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "321": {
+        "reponse": {
+          "motif": "Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Carcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée.",
+          "controle": "15/10/2025",
+          "prescriptions": [
+            {
+              "nom": "Paracétamol",
+              "dose": "1 g",
+              "rythme": "×3/j",
+              "duree": "5 jours si douleur",
+              "condition": "si douleur"
+            },
+            {
+              "nom": "Renutryl",
+              "dose": null,
+              "rythme": null,
+              "duree": "1 mois",
+              "condition": null
+            },
+            {
+              "nom": "Alendronate",
+              "dose": "70 mg",
+              "rythme": "1 cp/sem",
+              "duree": "30 jours",
+              "condition": "pendant 1 mois"
+            },
+            {
+              "nom": "Vitamine D3",
+              "dose": "80 000 UI",
+              "rythme": "1 cp/mois",
+              "duree": "30 jours",
+              "condition": "pendant 1 mois"
+            },
+            {
+              "nom": "Tardyferon",
+              "dose": "50 mg",
+              "rythme": "1 cp/j",
+              "duree": "3 mois",
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 42.59,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 5,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 4,
+              "oublié": 1
+            },
+            "rythme": {
+              "correct": 2,
+              "oublié": 1,
+              "différent": 2
+            },
+            "duree": {
+              "différent": 1,
+              "correct": 2,
+              "ajouté": 2
+            },
+            "condition": {
+              "correct": 1,
+              "ajouté": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "Paracétamol, duree : attendu « 5 jours », obtenu « 5 jours si douleur »",
+            "Renutryl, dose : attendu « 2 flacons », obtenu « rien »",
+            "Renutryl, rythme : attendu « /j », obtenu « rien »",
+            "Alendronate, rythme : attendu « /sem », obtenu « 1 cp/sem »",
+            "Alendronate, duree : attendu « rien », obtenu « 30 jours »",
+            "Alendronate, condition : attendu « rien », obtenu « pendant 1 mois »",
+            "Vitamine D3, rythme : attendu « /mois », obtenu « 1 cp/mois »",
+            "Vitamine D3, duree : attendu « rien », obtenu « 30 jours »",
+            "Vitamine D3, condition : attendu « rien », obtenu « pendant 1 mois »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "382": {
+        "reponse": {
+          "motif": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.",
+          "controle": "10/11/2025",
+          "prescriptions": [
+            {
+              "nom": "doliprane",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "ketoprofene",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "acupan",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 20.3,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "385": {
+        "reponse": {
+          "motif": "chirurgie programmée",
+          "cote": "droite",
+          "allergies": null,
+          "conclusion": "Mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication. Séjour marqué par une crise d'asthme résolutive après administration d'aérosol.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "x 4 / jour si douleur pendant 10 jours",
+              "duree": null,
+              "condition": "si douleur pendant 10 jours"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "x 3 / jour si douleurs persistantes pendant 5 jours",
+              "duree": null,
+              "condition": "si douleurs persistantes pendant 5 jours"
+            }
+          ]
+        },
+        "secondes": 20.68,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "différent": 2
+            },
+            "duree": {
+              "oublié": 2
+            },
+            "condition": {
+              "différent": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « x 4 / jour », obtenu « x 4 / jour si douleur pendant 10 jours »",
+            "PARACETAMOL, duree : attendu « 10 jours », obtenu « rien »",
+            "PARACETAMOL, condition : attendu « si douleur », obtenu « si douleur pendant 10 jours »",
+            "ACUPAN, rythme : attendu « x 3 / jour », obtenu « x 3 / jour si douleurs persistantes pendant 5 jours »",
+            "ACUPAN, duree : attendu « 5 jours », obtenu « rien »",
+            "ACUPAN, condition : attendu « si douleurs persistantes », obtenu « si douleurs persistantes pendant 5 jours »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      }
+    }
+  }
+}

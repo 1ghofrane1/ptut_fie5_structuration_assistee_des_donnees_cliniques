@@ -1,0 +1,73 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 178,
+  "entree": "ef4fe92aaec0359b36dbcd146879ace84aa6f9d794e8d785d406cea7e29895c0",
+  "secondes": 9.036,
+  "appels": [
+    1.155,
+    6.958,
+    0.916
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires ont été simples.\nLe retour à domicile est autorisé le jour même de l'intervention.",
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+      "Actes et examens": [
+        "Madame Françoise Bex a été opérée en ambulatoire dans le service le 26/08/2025 (cf compte-rendu opératoire), sous anesthésie générale : pamectomie sein droit, sans complication."
+      ],
+      "Planification des soins": [
+        "Une consultation post-opératoire est prévue le 12/09/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation du service de Gynécologie",
+      "Dr Anne-chantal Molinas ."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "12/09/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-09-12",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Une consultation post-opératoire est prévue le 12/09/2025."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": "droite",
+      "coherente": null,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "26/08/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-08-26",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

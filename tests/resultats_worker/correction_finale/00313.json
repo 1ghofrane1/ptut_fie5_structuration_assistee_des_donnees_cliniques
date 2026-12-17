@@ -1,0 +1,182 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "229e1645b92ad1a7e4acd8666c51f56528c5bc3b8596e9f26f975edb4d89a599"
+  },
+  "document": 313,
+  "entree": "c4f6b9f72db84e2d1833d61a6144387e068049e9118facbf791739928dc1418e",
+  "secondes": 24.998,
+  "appels": [
+    12.571,
+    6.19,
+    6.222
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Entrée en hospitalisation.\nSuites opératoires immédiates simples, douleur bien contrôlée.\nSurveillance normale.\nMobilisation douce du membre supérieur gauche.\nDiminution du drainage (50 cc au total).\nPatiente levée, autonome.\nPansement propre.\nÉtat stable, céphalée résolutive.\nCicatrice mammaire propre, pas de sérome.\nDouleur contrôlée.\nSortie autorisée ce jour\nCarcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.",
+    "allergies": [
+      "Allergies : Pas d'allergie connue."
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACÉTAMOL 1 g ×3/j si douleur",
+        "produit": "PARACÉTAMOL",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "×3/j",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": null
+      },
+      {
+        "source": "AMLODIPINE 5 mg/j",
+        "produit": "AMLODIPINE",
+        "dose": "5 mg",
+        "quantite": null,
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "PERINDOPRIL 4 mg/j",
+        "produit": "PERINDOPRIL",
+        "dose": "4 mg",
+        "quantite": null,
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.",
+        "Découverte par la patiente, en août 2025, d'une masse du sein gauche."
+      ],
+      "Traitement habituel": [
+        "AMLODIPINE 5 mg/j",
+        "PERINDOPRIL 4 mg/j",
+        "Collyre de prostaglandine (1 goutte œil droit le soir)"
+      ],
+      "Actes et examens": [
+        "Les examens d'imagerie et biopsies ont confirmé un carcinome canalaire infiltrant de grade II, RH+, HER2-, sans métastase.",
+        "La RCP du 15/10/2025 a retenu une indication chirurgicale conservatrice avec curage axillaire complet.",
+        "Constantes :",
+        "TA : 138/70 mmHg, FC : 72 bpm",
+        "T° : 36,8 °C",
+        "Sein gauche : nodule ferme rétroaréolaire, 2 cm, mobile.",
+        "Axillaire homolatéral : adénopathie palpable de 2 cm.",
+        "Examen controlatéral sans particularité.",
+        "Cardio-pulmonaire : auscultation normale.",
+        "Évaluation par l'équipe mobile de gériatrie : autonomie conservée, score MMS 28/30, IMC 26 kg/m², pas de dénutrition.",
+        "Hb 12,8 g/dL, leucocytes 7,1 G/L, plaquettes 285 G/L",
+        "Créatinine : 78 µmol/L",
+        "Ionogramme : normal",
+        "Crase sans particularité",
+        "GS : O positif",
+        "Bilan sanguin de contrôle : normal.",
+        "Passage de l'équipe gériatrique, RAS.",
+        "Préparation préopératoire classique.",
+        "Mastectomie partielle gauche avec curage axillaire complet sous anesthésie générale.",
+        "Deux drains aspiratifs mis en place.",
+        "Débit des drains : 90 cc (mammaire) / 60 cc (axillaire).",
+        "Bilan biologique post-opératoire : Hb 12,3 g/dL, plaquettes 255 G/L, ionogramme normal.",
+        "Examen clinique : conscience conservée, céphalée modérée, petite lésion superficielle du cuir chevelu, sans perte de connaissance prolongée.",
+        "Scanner cérébral réalisé en urgence : commotion cérébrale sans plaie intracrânienne ni hématome.",
+        "Surveillance neurologique stricte 24 h.",
+        "Drain axillaire retiré le soir.",
+        "Sortie différée d'un jour pour surveillance post-chute."
+      ],
+      "Événement indésirable": [
+        "Patiente victime d'une chute accidentelle dans sa chambre, lors d'un lever nocturne, avec choc occipital. Pas de perte de connaissance."
+      ],
+      "Planification des soins": [
+        "Soins de pansement par IDE à domicile toutes les 48h jusqu'à cicatrisation complète",
+        "Mobilisation douce de l'épaule gauche",
+        "Consultation post-opératoire prévue le 11/12/2025.",
+        "Consultation oncologique programmée pour discussion de radiothérapie"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Jeannine Perret, 82 ans, est hospitalisée dans le service de Gynécologie du 18/11/2025 au 23/11/2025.",
+      "Médicaux : Hypertension artérielle essentielle, équilibrée sous bithérapie, glaucome chronique à droite, sous collyre.",
+      "Chirurgicaux : Appendicectomie à l'âge de 13 ans, reprise pour éventration au niveau de la cicatrice d'appendicectomie.",
+      "Gynéco-obstétricaux : G4P4, ménopause à 48 ans, THM 3 ans. Pas de suivi gynécologique depuis 15 ans.",
+      "Retraitée, ancienne commerçante..",
+      "Veuve, aidée ponctuellement par deux de ses enfants.",
+      "Pas d'intoxication éthylo-tabagique.",
+      "Activité physique absente.",
+      "Appétit conservé.",
+      "Signataire : Dr Monique Mebli.",
+      "Collyre oculaire habituel"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : Pas d'allergie connue."
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": "Domicile",
+        "frequence": "toutes les 48h jusqu'à cicatrisation complète",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins de pansement par IDE à domicile toutes les 48h jusqu'à cicatrisation complète"
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "11/12/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-12-11",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire prévue le 11/12/2025."
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "oncologie / radiothérapie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévue",
+        "source": "Consultation oncologique programmée pour discussion de radiothérapie"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": "gauche",
+      "coherente": true,
+      "opere": "gauche"
+    },
+    "date_acte": {
+      "texte": "15/10/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-10-15",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "5acd5af9c5f1dc11edfd7cdd8d044a3d0135944f9cbb1311aca2d31f63f816de"
+  },
+  "document": 45,
+  "entree": "b7ff69c51dd8d7f1f2ab2e4e5f21d004923fffa507e0e860d07a3de2ded67d34",
+  "secondes": 16.021,
+  "appels": [
+    8.396,
+    7.606
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nAblation de la sonde vésicale à J1 avec bonne reprise de la diurèse\nReprise de l'alimentation et du transit à J1\nPansements propres\nClinique stable permettant un retour à domicile à J1 post opératoire\nPromontofixation par voie coelioscopique pour prolapsus C3H3R1\nSuites opératoires simples\nAblation de la SAD et reprise alimentation et transit à J1\nRAD avec AC préventifs 15 jours, antalgiques simples et consignes de reconsultation aux UGO",
+    "allergies": [
+      "Allergies: Iode, Augmentin et Tramadol"
+    ],
+    "prescriptions": [
+      {
+        "source": "LOVENOX 4000 UI /j pendant 15 jours",
+        "produit": "LOVENOX",
+        "dose": "4000 UI",
+        "quantite": null,
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 15
+      },
+      {
+        "source": "PARACETAMOL 1g toutes les 6h",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "toutes les 6h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "SPASFON 160mg toutes les 8h",
+        "produit": "SPASFON",
+        "dose": "160mg",
+        "quantite": null,
+        "rythme": "toutes les 8h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Promontofixation par voie coelioscopique",
+        "Présence d'un prolapsus génital, notions de boule vaginale et de pesanteur, avec une absence de symptômes urinaires depuis plusieurs mois.",
+        "On retrouve un prolapsus génital avec C3H3R1 sans incontinence urinaire d'effort sur table."
+      ],
+      "Traitement habituel": [
+        "Aucun"
+      ],
+      "Actes et examens": [
+        "Au toucher vaginal, l'utérus est mobile indolore, avec des annexes libres.",
+        "Intervention chirurgicale réalisée le : 29/07/2021 Cf comptes-rendus opératoire"
+      ],
+      "Planification des soins": [
+        "Consultation post opératoire prévue avec Dr BERTRAN le 15/09/2021"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Huguette Stampardo, 58 ans, est hospitalisée dans le service de Gynécologie du 29/07/2021 au 30/07/2021.",
+      "Médicaux:",
+      "Emphysème pulmonaire avec une intoxication tabagique de 45 paquets année",
+      "BPCO",
+      "Fracture humérus droit",
+      "Réduction mammaire bilatérale.",
+      "Chirurgicaux : Méniscectomie externe bilatérale",
+      "Gynéco-obstétricaux: G3P3:",
+      "3 AVB, allaitement maternel, ménopause a 48 ans pas de THS.",
+      "Familiaux: 0",
+      "Patiente veuve, vit seule à domicile, autonome pour les actes de la vie de tous les jours",
+      "Signataire : Dr Madeleine Bertran."
+    ],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+      {
+        "statut": "confirmée",
+        "citation": "Allergies: Iode, Augmentin et Tramadol"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": "Dr BERTRAN",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "15/09/2021",
+          "valeur": null,
+          "unite": null,
+          "date": "2021-09-15",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post opératoire prévue avec Dr BERTRAN le 15/09/2021"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": {
+      "texte": "29/07/2021",
+      "valeur": null,
+      "unite": null,
+      "date": "2021-07-29",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

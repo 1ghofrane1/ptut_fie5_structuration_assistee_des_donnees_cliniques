@@ -1,0 +1,83 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 204,
+  "entree": "781d47a798d60474ce70864024d5feee5d45640e83f864584180fffa920c770d",
+  "secondes": 8.757,
+  "appels": [
+    6.089,
+    2.664
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires marquées par des nausées et vomissements au réveil, résolutifs après mise en place d'un traitement symptomatique.\nReprise alimentaire dès le soir de l'intervention.\nAntalgie satisfaisante sous palier 1.\nCicatrice saine.\nSortie autorisée le lendemain de l'intervention, retour à domicile.\nMastectomie partielle du sein droit, sans complication.",
+    "allergies": [
+      "Allergie : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "Antalgie de palier 1 : PARACETAMOL 1g x 4 / jour si douleurs pendant 10 jours",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": 10
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 39 ans suivie dans les suites d'un cancer du sein gauche en 2020. Au cours de la surveillance, l'imagerie retrouve une lésion du sein droit de 20 mm, bien délimitée, classée ACR 3, palpable, à 2,5 cm de l'aréole sur le rayon de 9h. La biopsie retrouve un fibroadénome, sans pouvoir exclure une tumeur phyllode."
+      ],
+      "Traitement habituel": [
+        "LEVOTHYROX 75 mcg - VENLAFAXINE 75 mg"
+      ],
+      "Actes et examens": [
+        "Indication à la réalisation d'une mastectomie partielle droite.",
+        "Chirurgie programmée le 10/11/2025 sous anesthésie générale : mastectomie partielle du sein droit, sans complication."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Betsy Machado, 39 ans, est hospitalisée dans le service de Gynécologie du 10/11/2025 au 11/11/2025.",
+      "Cancer du sein droit",
+      "Syndrome dépressif",
+      "Hypothyroïdie",
+      "Appendicectomie",
+      "G2P2 - 2 AVB, non ménopausée",
+      "non connue",
+      "Mode de vie : infirmière libérale, vit seule. Ne pratique pas d'activité physique.",
+      "Signataire : Dr Lucette Zilbermann."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : non connue"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "à préciser",
+      "acte": "droite",
+      "coherente": null,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "10/11/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-11-10",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

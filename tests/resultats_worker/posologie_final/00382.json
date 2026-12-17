@@ -1,0 +1,140 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 382,
+  "entree": "33b16f9ac50f638cf83bce028ed4b21d6053b517709d23944b7f0793d387c458",
+  "secondes": 9.755,
+  "appels": [
+    4.566,
+    5.185
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires ont été simples\nMastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée.",
+    "allergies": [
+      "Allergies : 0"
+    ],
+    "prescriptions": [
+      {
+        "source": "Antalgiques : doliprane, ketoprofene, acupan",
+        "produit": "doliprane",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Antalgiques : doliprane, ketoprofene, acupan",
+        "produit": "ketoprofene",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Antalgiques : doliprane, ketoprofene, acupan",
+        "produit": "acupan",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+        "Patiente de 62 ans, présentant un carcinome mammaire gauche.",
+        "Rétraction mamelonnaire en juin 2025."
+      ],
+      "Traitement habituel": [
+        "SERESTA 10mg"
+      ],
+      "Actes et examens": [
+        "Mammographie/échographie du 27/06/2025 : lésion tissulaire rétro-mamelonnaire gauche de 3-4 cm.",
+        "Plusieurs adénopathies axillaires gauches. ACR5.",
+        "Microbiopsies mammaires et axillaires : carcinome infiltrant TNS SBR3 / RH +/ HER2 surexprimé / Ki67 à 45 % / N+",
+        "Cliniquement, tumeur de 4 cm rétro-aréolaire de la jonction des quadrants internes gauches avec rétraction mamelonnaire.",
+        "Bilan d'extension : négatif.",
+        "Pose de clip intra-tumoral.",
+        "Chimiothérapie première : 6 cures PERJETA-TRASTUZUMAB --DOCETAXEL -- CARBOPLATINE.",
+        "Chirurgie validée en RCP.",
+        "Repérage radiologique la veille de l'intervention permettant de placer un fil métallique au niveau du clip intra-tumoral.",
+        "Constantes : apyrétique (37,1 °C), normotendue (138/87 mmHg, 85 bpm)",
+        "Palpation abdominale ASDI",
+        "Examen cardiopulmonaire sans particularité",
+        "Retrait du redon à J3",
+        "Bio à J1 : Hb 12,1 g/dL, leucocytes 10,1 G/L, plaquettes 289 G/L"
+      ],
+      "Planification des soins": [
+        "Soins locaux par IDE",
+        "Rendez-vous post-opératoire fixé au 10/11/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Suzanne Khalikova, 62 ans, est hospitalisée dans le service de Gynécologie du 12/10/2025 au 16/10/2025.",
+      "Médicaux : syndrome anxieux généralisé",
+      "Chirurgicaux : annexectomie droite pour torsion ovarienne avec kyste de 10cm bénin en 2005",
+      "Familiaux : hypercholestérolémie chez la mère et le père",
+      "Mode de vie G3P3, 3 AVB. Vit avec son conjoint dans une maison avec 1 étage.",
+      "Signataire : Dr Mouloud Donneadieu.",
+      "La patiente a pu quitter le service le 16/10/2025 avec une prescription de :"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : 0"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins locaux",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins locaux par IDE"
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "10/11/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-11-10",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Rendez-vous confirmé",
+        "source": "Rendez-vous post-opératoire fixé au 10/11/2025."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": null,
+      "coherente": null,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

@@ -72,8 +72,11 @@ class StructurationTests(unittest.TestCase):
         passage = "Je prescris le produit Alpha 15 mg."
         verifier = structuration.verifier_prescription
         self.assertIsNone(verifier({"produit": "produit A"}, passage))
-        for dose in ("5 mg", "", "  "):
-            self.assertIsNone(verifier({"produit": "produit Alpha", "dose": dose}, passage)["dose"])
+        # La dose proposée par Qwen n'est jamais reprise : elle est relue dans le passage.
+        with patch.object(structuration, "demander_qwen",
+                          return_value={"prescriptions": [{"produit": "produit Alpha", "dose": "5 mg"}]}):
+            lignes, _ = structuration.extraire_prescriptions_libres(passage)
+        self.assertEqual(lignes[0]["dose"], "15 mg")
         self.assertFalse(structuration.contient_terme("1,5 mg", "5 mg"))
 
     def test_resultat_prevu_ne_devient_pas_une_biopsie_future(self):
@@ -102,7 +105,8 @@ class StructurationTests(unittest.TestCase):
                 sortie = {"prescriptions": [{"produit": "Produit A", "source": phrase}]}
                 with patch.object(structuration, "demander_qwen", return_value=sortie):
                     lignes, revoir = structuration.extraire_prescriptions_libres(phrase)
-                self.assertEqual(lignes[0]["dose"], "un comprimé")
+                self.assertIsNone(lignes[0]["dose"])
+                self.assertEqual(lignes[0]["quantite"], "un comprimé")
                 self.assertEqual(lignes[0]["duree_jours"], jours)
                 self.assertEqual(lignes[0].get("duree_texte"), autre)
                 self.assertEqual(revoir, jours is None and autre is None)
@@ -175,7 +179,8 @@ class StructurationTests(unittest.TestCase):
         self.assertEqual(rx["source"], source)
         self.assertEqual(rx["dose"], "1 g")
         self.assertEqual(rx["rythme"], "trois fois par jour")
-        self.assertIsNone(rx["voie"])
+        # La voie inventée est remplacée par celle qui est écrite dans la phrase.
+        self.assertEqual(rx["voie"], "orale")
         self.assertEqual(rx["duree_jours"], 5)
 
     def test_produit_invente_rejete(self):
@@ -259,7 +264,7 @@ class StructurationTests(unittest.TestCase):
         with patch.object(structuration, "demander_qwen", return_value=reponse):
             structuration.completer_prescriptions_contextuelles(texte, resultat)
         rx = resultat["prescriptions"][0]
-        self.assertEqual((rx["dose"], rx["rythme"], rx["duree_jours"]),
+        self.assertEqual((rx["quantite"], rx["rythme"], rx["duree_jours"]),
                          ("Un comprimé", "le soir", 3))
         self.assertEqual(rx["source"], texte)
         self.assertEqual(resultat["a_relire"], [])
@@ -288,7 +293,7 @@ class StructurationTests(unittest.TestCase):
         with patch.object(structuration, "demander_qwen", return_value=reponse):
             structuration.completer_prescriptions_contextuelles(texte, resultat)
         self.assertIsNone(resultat["prescriptions"][0]["duree_jours"])
-        self.assertEqual(resultat["prescriptions"][0]["dose"], "Un comprimé")
+        self.assertEqual(resultat["prescriptions"][0]["quantite"], "Un comprimé")
         self.assertEqual(resultat["a_relire"], [])
 
 

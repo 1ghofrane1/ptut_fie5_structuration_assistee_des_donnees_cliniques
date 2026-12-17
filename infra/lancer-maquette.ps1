@@ -14,7 +14,7 @@ do {
         $meta = Invoke-RestMethod "$base/metadata" -Headers $headers -TimeoutSec 8
         if ($meta.resourceType -eq 'CapabilityStatement') { break }
     } catch {}
-    if ((Get-Date) -ge $limite) { throw 'HAPI indisponible. Verifiez le conteneur ptut-fhir.' }
+    if ((Get-Date) -ge $limite) { throw 'HAPI indisponible. Lancez : docker compose -f infra/compose.yaml up -d' }
     Start-Sleep -Seconds 3
 } while ($true)
 

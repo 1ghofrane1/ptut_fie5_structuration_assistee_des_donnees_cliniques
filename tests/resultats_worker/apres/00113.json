@@ -1,0 +1,96 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 113,
+  "entree": "9fd439cb38dd6b490084c98b205d0f17946a77003919c8ad31b79243d4678918",
+  "secondes": 9.31,
+  "appels": [
+    3.617,
+    5.691
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples avec ablation de redon le 11/09/2025\nCicatrice propre, présence d'une ecchymose, absence d'hématome ou de désunion\nRetour à domicile autorisé le 11/09/2025\nChangement de prothèse du sein droit sans complication",
+    "allergies": [
+      "Pas d'allergie"
+    ],
+    "prescriptions": [
+      {
+        "source": "LOVENOX 4000 UI : 1 injection par jour jusqu'au 15/09/2025 inclus",
+        "produit": "LOVENOX",
+        "dose": "4000 UI",
+        "rythme": "1 injection par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "date_fin": "15/09/2025"
+      },
+      {
+        "source": "DOLIPRANE 1g : 1 toutes les 6h si douleurs",
+        "produit": "DOLIPRANE",
+        "dose": "1g",
+        "rythme": "1 toutes les 6h",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": null
+      },
+      {
+        "source": "ACUPAN 30 mg : 1 toutes les 6h si douleurs",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "1 toutes les 6h",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "changement de prothèse du sein droit",
+        "Patiente de 77 ans porteuse d'une prothèse du sein droit rétro musculaire (reconstruction post cancer). Rétractation du sein droit. Indication de changement de prothèse +/- capsulectomie."
+      ],
+      "Traitement habituel": [
+        "Amlodipine, Atorvastatine, Letrozole"
+      ],
+      "Actes et examens": [
+        "Pas de complication per opératoire (CF CRO)"
+      ],
+      "Planification des soins": [
+        "Kinésithérapie",
+        "IDE à domicile pour Lovenox tous les jours, et changement de pansement tous les 2 jours jusqu'à la consultation pansement de J10.",
+        "Consultation post-opératoire prévue le 14/10/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Madeleine Dubillot, 77 ans, est hospitalisée dans le service de Gynécologie du 07/09 au 11/09/2025.",
+      "Médical : hypertension artérielle, hypercholestérolémie, surpoids (IMC 28)",
+      "Chirurgical : PTH droite 2022, cataracte, appendicectomie dans l'enfance",
+      "Obstétricaux : G3P2 2 AVB",
+      "Gynéco : carcinome infiltrant type non spécifique du sein droit, RH+, HER2-, IP 35%, en 2021 traité par mastectomie totale avec RMI par prothèse rétropectorale + hormonothérapie.",
+      "Mode de vie : vit avec son mari, maison avec étage, 2 enfants dans la région et présents, autonome dans la vie quotidienne",
+      "Signataire : Dr Zorica Payssot."
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "message": "LOVENOX : arrêt prévu le 15/09/2025, durée à compléter.",
+        "sources": [
+          "LOVENOX 4000 UI : 1 injection par jour jusqu'au 15/09/2025 inclus"
+        ]
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Pas d'allergie"
+      }
+    ]
+  }
+}

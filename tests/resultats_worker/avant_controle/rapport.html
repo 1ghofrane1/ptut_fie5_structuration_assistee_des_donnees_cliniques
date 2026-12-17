@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen seul et Qwen avec le worker</title>
+<style>
+body{margin:0;background:#f4f6f7;color:#152e43;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 4%}h1{line-height:1.2}h2{margin-top:36px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #dbe3e7;padding:8px 10px;text-align:left;vertical-align:top;white-space:pre-line}
+th{background:#e6eeef}.scroll{overflow:auto}details{background:#fff;border:1px solid #dbe3e7;
+border-radius:8px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+</style><main>
+<h1>Qwen seul et Qwen avec le worker, sur 8 comptes rendus PARHAF</h1>
+<p>Mêmes 8 comptes rendus fictifs, mêmes références, même modèle (qwen2.5:7b), même poste.
+Worker mesuré : empreinte <code>b2a472d87db9</code>.</p>
+<h2>Précision, rappel et F1, lecture tolérante</h2>
+<p>On ignore les accents, les espaces et les libellés. Un motif, une allergie ou une conclusion est trouvé
+si la phrase attendue figure dans la réponse, même entourée d'autres phrases. « Champs communs » exclut le
+côté opéré et la date de contrôle, que le worker n'a pas de champ pour fournir.</p>
+<div class="scroll"><table><tr><th>Périmètre</th><th>Système</th><th>Précision</th><th>Rappel</th><th>F1</th><th>Corrects</th><th>Oubliés</th><th>Ajoutés</th></tr><tr><td>Champs communs</td><td>Qwen seul</td><td>68,3 %</td><td>73,2 %</td><td>70,7 %</td><td>41</td><td>15</td><td>19</td></tr><tr><td>Champs communs</td><td>Qwen avec worker</td><td>61,6 %</td><td>80,4 %</td><td>69,8 %</td><td>45</td><td>11</td><td>28</td></tr><tr><td>Prescriptions</td><td>Qwen seul</td><td>62,8 %</td><td>71,0 %</td><td>66,7 %</td><td>27</td><td>11</td><td>16</td></tr><tr><td>Prescriptions</td><td>Qwen avec worker</td><td>67,3 %</td><td>92,1 %</td><td>77,8 %</td><td>35</td><td>3</td><td>17</td></tr><tr><td>Motif</td><td>Qwen seul</td><td>75,0 %</td><td>100,0 %</td><td>85,7 %</td><td>6</td><td>0</td><td>2</td></tr><tr><td>Motif</td><td>Qwen avec worker</td><td>71,4 %</td><td>83,3 %</td><td>76,9 %</td><td>5</td><td>1</td><td>2</td></tr><tr><td>Allergies</td><td>Qwen seul</td><td>100,0 %</td><td>20,0 %</td><td>33,3 %</td><td>1</td><td>4</td><td>0</td></tr><tr><td>Allergies</td><td>Qwen avec worker</td><td>83,3 %</td><td>100,0 %</td><td>90,9 %</td><td>5</td><td>0</td><td>1</td></tr><tr><td>Conclusion</td><td>Qwen seul</td><td>87,5 %</td><td>100,0 %</td><td>93,3 %</td><td>7</td><td>0</td><td>1</td></tr><tr><td>Conclusion</td><td>Qwen avec worker</td><td>0,0 %</td><td>0,0 %</td><td>0,0 %</td><td>0</td><td>7</td><td>8</td></tr><tr><td>Les 10 champs de la référence</td><td>Qwen seul</td><td>53,9 %</td><td>73,2 %</td><td>62,1 %</td><td>41</td><td>15</td><td>35</td></tr><tr><td>Les 10 champs de la référence</td><td>Qwen avec worker</td><td>61,6 %</td><td>80,4 %</td><td>69,8 %</td><td>45</td><td>11</td><td>28</td></tr></table></div>
+<h2>Précision, rappel et F1, lecture stricte</h2>
+<p>Règle de la comparaison des modèles : copie exacte, et une réponse mal formée compte comme vide.
+Réponses bien formées : Qwen seul 6/8, worker 8/8.</p>
+<div class="scroll"><table><tr><th>Périmètre</th><th>Système</th><th>Précision</th><th>Rappel</th><th>F1</th><th>Corrects</th><th>Oubliés</th><th>Ajoutés</th></tr><tr><td>Champs communs</td><td>Qwen seul</td><td>63,6 %</td><td>50,0 %</td><td>56,0 %</td><td>28</td><td>28</td><td>16</td></tr><tr><td>Champs communs</td><td>Qwen avec worker</td><td>52,0 %</td><td>67,9 %</td><td>58,9 %</td><td>38</td><td>18</td><td>35</td></tr><tr><td>Prescriptions</td><td>Qwen seul</td><td>53,1 %</td><td>44,7 %</td><td>48,6 %</td><td>17</td><td>21</td><td>15</td></tr><tr><td>Prescriptions</td><td>Qwen avec worker</td><td>67,3 %</td><td>92,1 %</td><td>77,8 %</td><td>35</td><td>3</td><td>17</td></tr><tr><td>Motif</td><td>Qwen seul</td><td>83,3 %</td><td>83,3 %</td><td>83,3 %</td><td>5</td><td>1</td><td>1</td></tr><tr><td>Motif</td><td>Qwen avec worker</td><td>0,0 %</td><td>0,0 %</td><td>0,0 %</td><td>0</td><td>6</td><td>7</td></tr><tr><td>Allergies</td><td>Qwen seul</td><td>–</td><td>0,0 %</td><td>0,0 %</td><td>0</td><td>5</td><td>0</td></tr><tr><td>Allergies</td><td>Qwen avec worker</td><td>50,0 %</td><td>60,0 %</td><td>54,5 %</td><td>3</td><td>2</td><td>3</td></tr><tr><td>Conclusion</td><td>Qwen seul</td><td>100,0 %</td><td>85,7 %</td><td>92,3 %</td><td>6</td><td>1</td><td>0</td></tr><tr><td>Conclusion</td><td>Qwen avec worker</td><td>0,0 %</td><td>0,0 %</td><td>0,0 %</td><td>0</td><td>7</td><td>8</td></tr><tr><td>Les 10 champs de la référence</td><td>Qwen seul</td><td>50,0 %</td><td>50,0 %</td><td>50,0 %</td><td>28</td><td>28</td><td>28</td></tr><tr><td>Les 10 champs de la référence</td><td>Qwen avec worker</td><td>52,0 %</td><td>67,9 %</td><td>58,9 %</td><td>38</td><td>18</td><td>35</td></tr></table></div>
+<h2>Erreurs sur les prescriptions</h2>
+<p>La dose, le rythme, la durée et la condition sont comparés pour les produits retrouvés.</p>
+<div class="scroll"><table><tr><th>Information</th><th>Système</th><th>Correct</th><th>Oublié</th><th>Différent</th><th>Ajouté à tort</th></tr><tr><td>produit</td><td>Qwen seul</td><td>11</td><td>0</td><td>0</td><td>5</td></tr><tr><td>produit</td><td>Qwen avec worker</td><td>9</td><td>2</td><td>0</td><td>5</td></tr><tr><td>dose</td><td>Qwen seul</td><td>9</td><td>0</td><td>0</td><td>0</td></tr><tr><td>dose</td><td>Qwen avec worker</td><td>9</td><td>0</td><td>0</td><td>0</td></tr><tr><td>rythme</td><td>Qwen seul</td><td>4</td><td>0</td><td>4</td><td>0</td></tr><tr><td>rythme</td><td>Qwen avec worker</td><td>8</td><td>0</td><td>0</td><td>0</td></tr><tr><td>duree</td><td>Qwen seul</td><td>2</td><td>3</td><td>1</td><td>0</td></tr><tr><td>duree</td><td>Qwen avec worker</td><td>6</td><td>0</td><td>0</td><td>0</td></tr><tr><td>condition</td><td>Qwen seul</td><td>1</td><td>1</td><td>2</td><td>1</td></tr><tr><td>condition</td><td>Qwen avec worker</td><td>3</td><td>0</td><td>1</td><td>1</td></tr></table></div>
+<h2>Erreurs sur les allergies</h2>
+<p>On juge ici le sens : substance retrouvée, ou absence d'allergie bien conservée.</p>
+<div class="scroll"><table><tr><th>Nombre de dossiers</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>absence d&#x27;allergie non relevée</td><td>4</td><td>0</td></tr><tr><td>correct</td><td>4</td><td>7</td></tr><tr><td>allergie inventée</td><td>0</td><td>1</td></tr></table></div>
+<h2>Temps de traitement</h2>
+<div class="scroll"><table><tr><th>Système</th><th>Médiane par dossier</th><th>Minimum</th><th>Maximum</th><th>Total</th><th>Appels à Qwen</th></tr><tr><td>Qwen seul</td><td>21,6 s</td><td>6,5 s</td><td>31,2 s</td><td>158,0 s</td><td>8</td></tr><tr><td>Qwen avec worker</td><td>117,8 s</td><td>9,7 s</td><td>207,5 s</td><td>983,9 s</td><td>464</td></tr></table></div>
+<h2>Détail par compte rendu</h2>
+<details><summary>GYNECOLOGIE-00020 · Qwen seul 15,7 s · worker 111,4 s (48 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>plastie d&#x27;agrandissement mammaire</td><td>plastie d&#x27;agrandissement mammaire</td><td>plastie d&#x27;agrandissement mammaire
+Gynéco-obstétricaux : G0, sous contraception microprogestative, frottis à jour OK
+Atrophie mammaire avec gêne esthétique, demande d&#x27;augmentation mammaire par pose de prothèse.</td></tr><tr><td>cote</td><td>–</td><td>bilatéral</td><td>–</td></tr><tr><td>allergies</td><td>Aucune allergie connue</td><td>–</td><td>Aucune allergie connue</td></tr><tr><td>conclusion</td><td>Hospitalisation en gynécologie pour plastie mammaire d&#x27;agrandissement avec pose de prothèse dans un contexte d&#x27;atrophie mammaire bilatérale.</td><td>Hospitalisation en gynécologie pour plastie mammaire d&#x27;agrandissement avec pose de prothèse dans un contexte d&#x27;atrophie mammaire bilatérale.</td><td>A son arrivée dans le service, Mme Marchal ne présente aucune plainte, ses constantes sont stables et satisfaisantes.
+Les suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.
+Devant cette bonne évolution, nous autorisons Mme Marchal à regagner son domicile le 02/10.</td></tr><tr><td>controle</td><td>–</td><td>03/11/2025</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>PARACETAMOL | 1g | par 6h | – | –</td><td>PARACETAMOL | 1g | par 6h | – | –</td><td>PARACETAMOL | 1g | par 6h | – | –</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Micheline Marchal, 44 ans, est hospitalisée dans le service de Gynécologie du 29/09 au 02/10/2025.</li><li>Antécédents :</li><li>Médico-chirurgicaux : aucun</li><li>Mode de vie : infirmière libérale, vit seule à domicile</li><li>Histoire de la maladie :</li><li>Evolution dans le service</li><li>Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ.</li><li>Traitement de sortie</li><li>Soins infirmiers à domicile</li><li>Conclusion</li><li>Signataire : Dr Sloann Gallut.</li></ul></details><details><summary>GYNECOLOGIE-00031 · Qwen seul 23,5 s · worker 180,4 s (94 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche</td><td>Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche</td><td>Hernie hiatale.
+Hernie ombilicale.
+Hernie inguinale
+Gynécologique-obstétricaux : Patiente G2 P1
+1 fausse couche spontanée à la fin du premier trimestre de la grossesse
+une grossesse obtenue par FIV de déroulement normal, accouchement par césarienne, il a 19 ans, allaitement artificiel.
+Activité physique : très modérée du fait de ses prothèses de genou.
+Mode de vie : ancienne assistante maternelle en invalidité depuis 2020.
+Patiente très douloureuse
+À l&#x27;échographie, il est retrouvé une lésion de 12 mm sur le rayon de 02h00, à 5 cm du mamelon à gauche.
+Pas d&#x27;anomalie des creux axillaires.
+RH 100% marquage intense.
+Antalgie correcte par antalgiques simples</td></tr><tr><td>cote</td><td>–</td><td>gauche</td><td>–</td></tr><tr><td>allergies</td><td>Allergie : Aucune</td><td>–</td><td>Antécédents médicaux, chirurgicaux, familiaux, allergies
+Allergie : Aucune</td></tr><tr><td>conclusion</td><td>Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche</td><td>Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche</td><td>Mariée, bien entourée.
+Suites opératoires simples
+La patiente sort à J1 de la prise en charge devant un état clinique satisfaisant.
+Suites opératoires simples
+Etat clinique de la patiente permettant un RAD le lendemain de la prise en charge chirurgicale</td></tr><tr><td>controle</td><td>–</td><td>25/10/2024</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>PARACETAMOL | – | – | – | –</td><td>PARACETAMOL | – | – | – | –
+Pansement sec | – | tous les 2 jours | jusqu&#x27;à cicatrisation complète | par IDE</td><td>GAVISCON | 1 sachet | par repas | – | si besoin</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Raymonde Thily, 57 ans, est hospitalisée dans le service de Gynécologie du 03/09/2024 au 04/09/2024.</li><li>Motif d&#x27;hospitalisation : Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche</li><li>Médicaux :</li><li>-   Diabète de type II.</li><li>-   Asthme.</li><li>Chirurgicaux :</li><li>-   PTG x2</li><li>Familiaux : Aucun</li><li>Tabagisme : néant.</li><li>Alcool : néant.</li><li>Traitements à l&#x27;entrée :</li><li>Histoire de la maladie :</li><li>1 m 63 80 kg.</li><li>Evolution dans le service</li><li>Traitement de sortie</li><li>Conclusion</li><li>Signataire : Dr Paulette Bourg.</li></ul></details><details><summary>GYNECOLOGIE-00045 · Qwen seul 23,0 s · worker 155,2 s (70 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>Promontofixation par voie coelioscopique</td><td>Promontofixation par voie coelioscopique</td><td>Promontofixation par voie coelioscopique
+Emphysème pulmonaire avec une intoxication tabagique de 45 paquets année
+Fracture humérus droit
+Réduction mammaire bilatérale.
+Gynéco-obstétricaux: G3P3:
+3 AVB
+Présence d&#x27;un prolapsus génital
+On retrouve un prolapsus génital avec C3H3R1 sans incontinence urinaire d&#x27;effort sur table.</td></tr><tr><td>cote</td><td>–</td><td>bilatéral</td><td>–</td></tr><tr><td>allergies</td><td>Allergies: Iode, Augmentin et Tramadol</td><td>Allergies: Iode, Augmentin et Tramadol</td><td>Antécédents médicaux, chirurgicaux, familiaux, allergies
+Allergies: Iode, Augmentin et Tramadol</td></tr><tr><td>conclusion</td><td>Promontofixation par voie coelioscopique pour prolapsus C3H3R1</td><td>Promontofixation par voie coelioscopique pour prolapsus C3H3R1</td><td>allaitement maternel
+ménopause a 48 ans pas de THS
+Patiente veuve, vit seule à domicile, autonome pour les actes de la vie de tous les jours
+avec une absence de symptômes urinaires depuis plusieurs mois
+Suites opératoires simples
+Reprise de l&#x27;alimentation et du transit à J1
+Clinique stable permettant un retour à domicile à J1 post opératoire
+Suites opératoires simples
+reprise alimentation et transit à J1</td></tr><tr><td>controle</td><td>–</td><td>15/09/2021</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>LOVENOX | 4000 UI | /j | 15 jours | –
+PARACETAMOL | 1g | toutes les 6h | – | –
+SPASFON | 160mg | toutes les 8h | – | –</td><td>LOVENOX | 4000 UI | /j | 15 jours | –
+PARACETAMOL | 1g | toutes les 6h | – | –
+SPASFON | 160mg | toutes les 8h | – | –</td><td>LOVENOX | 4000 UI | /j | 15 jours | –
+PARACETAMOL | 1g | toutes les 6h | – | –
+SPASFON | 160mg | toutes les 8h | – | –</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Huguette Stampardo, 58 ans, est hospitalisée dans le service de Gynécologie du 29/07/2021 au 30/07/2021.</li><li>- Médicaux:</li><li>BPCO</li><li>- Familiaux: 0</li><li>Mode de vie :</li><li>Aucun</li><li>Histoire de la maladie</li><li>Evolution dans le service</li><li>Traitement de sortie</li><li>Conclusion</li><li>Signataire : Dr Madeleine Bertran.</li></ul></details><details><summary>GYNECOLOGIE-00049 · Qwen seul 14,5 s · worker 88,7 s (56 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>Hypertrophie mammaire bilatérale</td><td>Hypertrophie mammaire bilatérale</td><td>Hypertrophie mammaire bilatérale
+Cholecystectomie en 2001
+Migraines avec aura
+Ménopause il y a 2 ans
+prise en charge pour une hypertrophie mammaire bilatérale
+Indication à une prise en charge chirurgicale.
+Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique</td></tr><tr><td>cote</td><td>–</td><td>bilatéral</td><td>–</td></tr><tr><td>allergies</td><td>–</td><td>–</td><td>Antécédents médicaux, chirurgicaux, familiaux, allergies :</td></tr><tr><td>conclusion</td><td>Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique</td><td>Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique</td><td>Suites opératoires simples
+Pas de complications hémorragique ou infectieuse
+Sortie d&#x27;hospitalisation à J2 post opératoire devant bon état clinique.
+Suites simples</td></tr><tr><td>controle</td><td>–</td><td>26/05/2025</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>PARACETAMOL | – | – | – | –</td><td>PARACETAMOL | – | – | – | Refection de pansement par IDE 1 jour sur 2 jusqu&#x27;à cicatrisation complète</td><td>–</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Dalhia LE BORGNE, 51 ans, est hospitalisée dans le service de Gynécologie du 05/04/2025 au 07/04/2025</li><li>- G1P1 : 1 césarienne en 1993</li><li>- Pas d&#x27;antécédent familial notable</li><li>Mode de vie :</li><li>Vit avec son conjoint</li><li>Pas de notion de violence</li><li>Pas de consommation de toxique</li><li>Aucun</li><li>Histoire de la maladie :</li><li>Evolution dans le service</li><li>Traitement de sortie</li><li>Conclusion</li><li>RAD à J2</li><li>Dr Paulette Gimenez ubeda.</li></ul></details><details><summary>GYNECOLOGIE-00157 · Qwen seul 31,2 s · worker 207,5 s (87 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>–</td><td>cancer de l&#x27;endomètre</td><td>Madame Epiphanie Michelena, 77 ans, est hospitalisée dans le service de Gynécologie du 21/08/2025 au 26/08/2025 pour une hystérectomie totale avec annexectomie bilatérale et ganglions sentinelles pelviens dans un contexte de cancer de l&#x27;endomètre.
+Syndrome anxio-dépressif depuis 40 ans
+Arthrose cervicale
+AVC 2021
+Réduction mammaire 2000
+Hanche bilatérale (PTH)
+cancer digestif (oncle paternel)
+Gynécologiques : nulligeste, pas de contraception oestro-progestative, ménopause à l&#x27;âge de 51 ans, pas de traitement hormonal substitutif.
+Patiente adressée par Dr Binaje pour prise en charge d&#x27;un cancer de l&#x27;endomètre.
+A présenté des saignements d&#x27;origine rectale en février 2022.
+Puis métrorragies post-ménopausiques en mars 2022, pendant 3 mois.
+TDM thoraco-abdomino-pelvienne le 11/08 : absence d&#x27;argument pour une lésion à distance</td></tr><tr><td>cote</td><td>–</td><td>bilatéral</td><td>–</td></tr><tr><td>allergies</td><td>Allergie : non connue</td><td>–</td><td>Allergie : non connue</td></tr><tr><td>conclusion</td><td>Hystérectomie totale avec annexectomie bilatérale et procédure des ganglions sentinelles pelviens dans un contexte d&#x27;adénocarcinome endométrioïde de grade 1.</td><td>Hystérectomie totale avec annexectomie bilatérale et procédure des ganglions sentinelles pelviens dans un contexte d&#x27;adénocarcinome endométrioïde de grade 1.</td><td>Pas de suivi gynécologique</td></tr><tr><td>controle</td><td>–</td><td>22/09/2025</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>Lovenox | 4000 UI | – | 30 jours | –</td><td>Antalgiques | – | – | – | –
+Lovenox | 4000 UI | – | 30 jours | –
+Soins IDE | – | – | – | –
+Bas de contention | – | – | – | –</td><td>Kardégic | 160 | le matin | – | –
+Diazepam | 10 mg | – | – | –
+Mianserine | 10mg | 0-0-1 | – | –
+Immovane | 7.5mg | 0-0-1 | – | –
+Lovenox | 4000 UI | – | 30 jours | anticoagulation préventive</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Antécédents :</li><li>-   Médicaux :</li><li>-   Chirurgicaux :</li><li>-   Familiaux : Diabète, maladie cardio-vasculaire cardiaque</li><li>Traitement :</li><li>Histoire de la maladie</li><li>Traitement de sortie :</li><li>Les suites opératoires ont été simples et la patiente a pu quitter le service le 26/08/2022 avec une prescription de :</li><li>- Antalgiques</li><li>- Soins IDE</li><li>Conclusion :</li><li>En vous remerciant de votre confiance, je vous prie de croire, Cher Confrère, en mes sentiments les meilleurs.</li><li>Signataire : Dr Theresine De Maillard.</li></ul></details><details><summary>GYNECOLOGIE-00178 · Qwen seul 6,5 s · worker 9,7 s (6 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>–</td><td>pamectomie sein droit</td><td>–</td></tr><tr><td>cote</td><td>–</td><td>droite</td><td>–</td></tr><tr><td>allergies</td><td>–</td><td>–</td><td>–</td></tr><tr><td>conclusion</td><td>–</td><td>Le retour à domicile est autorisé le jour même de l&#x27;intervention.</td><td>Les suites opératoires ont été simples.
+Le retour à domicile est autorisé le jour même de l&#x27;intervention.</td></tr><tr><td>controle</td><td>–</td><td>12/09/2025</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>–</td><td>Aucun produit n&#x27;a été prescrit. | – | – | – | –</td><td>–</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation du service de Gynécologie</li><li>Dr Anne-chantal Molinas .</li></ul></details><details><summary>GYNECOLOGIE-00198 · Qwen seul 23,5 s · worker 124,3 s (52 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>chirurgie programmée</td><td>chirurgie programmée</td><td>chirurgie programmée
+Gynéco-obstétricaux : G0P0, non ménopausée
+Activité physique 3 fois par semaine pendant 30 min (footing ou natation)
+Le bilan d&#x27;extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.
+Indication de mastectomie totale droite et lymphadenectomie axillaire homolatérale
+Antalgie simple :</td></tr><tr><td>cote</td><td>–</td><td>droite</td><td>–</td></tr><tr><td>allergies</td><td>Allergies : non connue</td><td>–</td><td>Allergies : non connue</td></tr><tr><td>conclusion</td><td>mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein.</td><td>mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein</td><td>Cicatrices saines, laissées à l&#x27;air.
+Antalgie correcte pendant toute la durée du séjour.
+Retour à domicile autorisée le 11/11/2025, à J4.</td></tr><tr><td>controle</td><td>–</td><td>30/11/2025</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>PARACETAMOL | 1g | 1cp x 4 / jour | 10 jours | si douleurs
+ACUPAN | 30mg | 1cp x 3 / jour | 2 jours | si douleurs intenses</td><td>PARACETAMOL | 1g | 1cp x 4 / jour si douleurs pendant 10 jours | – | si douleurs pendant 10 jours
+ACUPAN | 30mg | 1cp x 3 / jour si douleurs intenses pendant 2 jours | – | si douleurs intenses pendant 2 jours</td><td>PARACETAMOL | 1g | 1cp x 4 / jour | 10 jours | si douleurs pendant 10 jours
+ACUPAN | 30mg | 1cp x 3 / jour | 2 jours | si douleurs intenses</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Sophiane Perrotin, 33 ans, est hospitalisée dans le service de Gynécologie du 08/11/2205 au 11/11/2025.</li><li>Antécédents</li><li>- Médicaux: aucun</li><li>- Chirurgicaux: aucun</li><li>- Familiaux : non connu</li><li>Mode de vie : enseignante, vit seule.</li><li>Histoire de la maladie</li><li>Patiente âgée de 33 ans suivie dans le cadre d&#x27;un cancer du sein droit découvert à l&#x27;autopalpation.</li><li>Evolution dans le service</li><li>Traitement de sortie</li><li>Signataire : Dr Joel Barbera sales.</li></ul></details><details><summary>GYNECOLOGIE-00271 · Qwen seul 20,1 s · worker 106,8 s (51 appels)</summary><div class="scroll"><table><tr><th>Champ</th><th>Référence</th><th>Qwen seul</th><th>Qwen avec worker</th></tr><tr><td>motif</td><td>chirurgie programmée</td><td>chirurgie programmée</td><td>chirurgie programmée
+Médicaux : obésité
+Patiente âgée de 32 ans suivie dans le cadre d&#x27;une hypertrophie mammaire bilatérale symptomatique éligible à une prise en charge chirurgicale de type mastoplastie bilatérale de réduction.
+Nausées et vomissements à J1 de l&#x27;intervention gênant la reprise de l&#x27;alimentation.
+Antalgie simple :</td></tr><tr><td>cote</td><td>–</td><td>bilatéral</td><td>–</td></tr><tr><td>allergies</td><td>–</td><td>–</td><td>–</td></tr><tr><td>conclusion</td><td>mastoplastie bilatérale de réduction sans complication.</td><td>mastoplastie bilatérale de réduction sans complication</td><td>Suites opératoires :
+Cicatrices saines.</td></tr><tr><td>controle</td><td>–</td><td>05/01/2026</td><td>–</td></tr><tr><td>prescriptions
+(nom | dose | rythme | durée | condition)</td><td>PARACETAMOL | 1g | 1 cp x 4 / jour | 10 jours | si douleurs
+ACUPAN | 30 mg | 1 cp x 3 / jour | 5 jours | si douleurs persistantes</td><td>PARACETAMOL | 1g | 1 cp x 4 / jour pendant 10 jours | – | si douleurs
+ACUPAN | 30 mg | 1 cp x 3 / jour pendant 5 jours | si douleurs persistantes | –</td><td>PARACETAMOL | 1g | 1 cp x 4 / jour | 10 jours | si douleurs
+ACUPAN | 30 mg | 1 cp x 3 / jour | 5 jours | si douleurs persistantes</td></tr></table></div><p>Passages que le worker envoie à la relecture :</p><ul><li>Compte rendu d&#x27;hospitalisation de Gynécologie</li><li>Madame Marie-marthe Peyrichout, 32 ans, est hospitalisée dans le service de Gynécologie du 03/12/2025 au 05/12/2025.</li><li>Antécédents :</li><li>Mode de vie : en couple, enseignante.</li><li>Histoire de la maladie :</li><li>Evolution dans le service</li><li>Introduction d&#x27;un traitement symptomatique.</li><li>Sortie autorisée le 05/12/2025.</li><li>Traitement de sortie</li><li>Signataire : Dr Dominique Beurdouche.</li></ul></details>
+<p>Source des textes : Health Data Hub, PARHAF, licence CC BY 4.0. Patients fictifs.</p>
+</main></html>

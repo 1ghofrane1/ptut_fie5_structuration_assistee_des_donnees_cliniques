@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Lato,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333F4C"/></marker></defs><rect x="10" y="10" width="180" height="56" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="100.0" y="35.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Transcription relue</text>
+<text x="100.0" y="51.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">navigateur, non enregistrée</text>
+<rect x="270" y="10" width="180" height="56" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="360.0" y="35.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Brouillon</text>
+<text x="360.0" y="51.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">propositions et sources</text>
+<rect x="530" y="10" width="180" height="56" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="620.0" y="35.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Questionnaire 0.4.0</text>
+<text x="620.0" y="51.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">prescriptions</text>
+<path d="M190 38L270 38" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="230.0" y="31.0" text-anchor="middle" font-size="12" fill="#26303a">Qwen</text>
+<rect x="270" y="130" width="180" height="56" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="360.0" y="155.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">QuestionnaireResponse</text>
+<text x="360.0" y="171.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">in-progress, puis completed</text>
+<path d="M360 66L360 130" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="368.0" y="102.0" text-anchor="start" font-size="12" fill="#26303a">$populate</text>
+<path d="M560 66L450 140" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<rect x="530" y="130" width="180" height="56" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="620.0" y="155.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">MedicationRequest</text>
+<text x="620.0" y="171.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">une par prescription</text>
+<path d="M450 158L530 158" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="490.0" y="151.0" text-anchor="middle" font-size="12" fill="#26303a">$extract</text>
+<rect x="10" y="130" width="180" height="56" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="100.0" y="155.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Décisions du médecin</text>
+<text x="100.0" y="171.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">toutes les rubriques</text>
+<path d="M190 158L270 158" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="230.0" y="152.0" text-anchor="middle" font-size="12" fill="#26303a">corrige</text>
+<rect x="170" y="250" width="380" height="66" fill="#333F4C" stroke="#333F4C" stroke-width="1.2"/>
+<text x="360.0" y="272.0" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Bundle document, Composition final</text>
+<text x="360.0" y="288.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="400">assemblé par le navigateur, contrôlé par $validate,</text>
+<text x="360.0" y="304.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="400">puis enregistré dans HAPI</text>
+<path d="M100 186L230 250" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<path d="M620 186L490 250" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<path d="M360 186L360 250" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="368.0" y="222.0" text-anchor="start" font-size="12" fill="#26303a">trace de relecture</text></svg>

@@ -1,0 +1,109 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 103,
+  "entree": "171c3eab3d026d3e0920d057d2c3fef54797099e9906f2e888216cbbf505c12d",
+  "secondes": 95.533,
+  "appels": [
+    0.796,
+    1.165,
+    0.442,
+    0.623,
+    2.282,
+    1.115,
+    0.483,
+    0.793,
+    3.88,
+    0.672,
+    4.109,
+    0.657,
+    2.706,
+    0.891,
+    3.856,
+    0.991,
+    2.468,
+    0.754,
+    2.147,
+    0.843,
+    3.565,
+    1.004,
+    0.497,
+    0.805,
+    3.08,
+    0.647,
+    2.833,
+    0.949,
+    3.064,
+    0.944,
+    3.479,
+    1.048,
+    0.497,
+    0.806,
+    4.487,
+    4.803,
+    3.917,
+    0.652,
+    17.184,
+    2.781,
+    0.823,
+    0.373,
+    0.648,
+    3.602,
+    0.508,
+    0.86
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Manteau à regagner son domicile le 23/10, à J1 de son intervention.",
+    "allergies": [
+      "Allergies : PENICILLINE"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "Médicaux : SOPK, syndrome de Gougerot-Sjögren, hypertension artérielle essentielle sous ENALAPRIL",
+        "PTH bilatérale",
+        "cataracte bilatérale",
+        "ATT dans l'enfance",
+        "Gynéco-obstétricaux : G0, RS-",
+        "Mode de vie : vit seule, au chômage, consommation tabagique sévère (80 PA)",
+        "Patiente de 57 ans, découverte lors d'un bilan organisé d'un foyer de CCIS à l'UQI du sein gauche.",
+        "A son arrivée, Mme Manteau ne présente aucune plainte, est bien à jeun."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée",
+        "NICORETTE",
+        "ENALAPRIL 20 mg 1-0-0",
+        "Antalgiques de palier 1"
+      ],
+      "Planification des soins": [
+        "Tumorectomie programmée.",
+        "Le pansement compressif est retiré à J1, au matin, laissant apparaître une cicatrice et un sein souples et non inflammatoires, sans hématome ni collection en regard.",
+        "Consultation post-opératoire le 21/11/2025"
+      ],
+      "Actes et examens": [
+        "Examen clinique :",
+        "Son bilan pré-opératoire est sans particularité.",
+        "Elle est donc transférée au bloc opératoire pour son intervention.",
+        "Tumorectomie UQI gauche pour CCIS, RAD à J1"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Thamara Manteau, 57 ans, est hospitalisée dans le service de Gynécologie du 22/10/2025 au 23/10/2025.",
+      "Motif d'hospitalisation : tumorectomie sein gauche",
+      "Antécédents",
+      "Histoire de la maladie",
+      "Evolution dans le service",
+      "Traitement de sortie",
+      "Conclusion",
+      "Signataire : Dr Ilyes Mortellier."
+    ],
+    "alertes": []
+  }
+}

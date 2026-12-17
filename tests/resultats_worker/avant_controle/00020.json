@@ -1,0 +1,124 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 20,
+  "entree": "c9cbe4da808fe8054b487dd63884a1fd27ff7e0650d418f8a1acd10a697617f7",
+  "secondes": 111.365,
+  "appels": [
+    0.954,
+    0.668,
+    0.395,
+    0.626,
+    0.505,
+    0.772,
+    0.448,
+    0.732,
+    4.64,
+    0.966,
+    0.634,
+    0.978,
+    2.55,
+    0.789,
+    0.5,
+    0.838,
+    4.44,
+    3.393,
+    0.932,
+    3.603,
+    0.675,
+    2.843,
+    0.881,
+    0.472,
+    0.769,
+    4.455,
+    3.979,
+    3.662,
+    0.957,
+    5.744,
+    0.694,
+    3.462,
+    0.657,
+    3.773,
+    0.651,
+    25.486,
+    2.88,
+    0.912,
+    8.552,
+    0.484,
+    0.78,
+    0.359,
+    0.674,
+    2.418,
+    0.861,
+    0.484,
+    0.865,
+    3.561
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "A son arrivée dans le service, Mme Marchal ne présente aucune plainte, ses constantes sont stables et satisfaisantes.\nLes suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Marchal à regagner son domicile le 02/10.",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g par 6h",
+        "produit": "PARACETAMOL",
+        "duree_jours": null,
+        "dose": "1g",
+        "rythme": "par 6h",
+        "voie": null,
+        "condition": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Motif d'hospitalisation : plastie d'agrandissement mammaire",
+        "Gynéco-obstétricaux : G0, sous contraception microprogestative, frottis à jour OK",
+        "Atrophie mammaire avec gêne esthétique, demande d'augmentation mammaire par pose de prothèse."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Dispositif implantable": [
+        "Atrophie mammaire avec gêne esthétique, demande d'augmentation mammaire par pose de prothèse.",
+        "Hospitalisation en gynécologie pour plastie mammaire d'agrandissement avec pose de prothèse dans un contexte d'atrophie mammaire bilatérale."
+      ],
+      "Actes et examens": [
+        "Mammographie à jour, ACR2 bilatérale.",
+        "Examen clinique :",
+        "Elle est donc transférée au bloc opératoire pour son intervention.",
+        "Les drains de redon donnent une quantité non inquiétante de liquide sérosanglant",
+        "RAD à J3."
+      ],
+      "Planification des soins": [
+        "Le pansement compressif est retiré à 48h, laissant apparaître deux seins d'aspect non inflammatoire, sans collection ni hématome.",
+        "ils seront retirés lorsque leur production sera inférieur à 20cc par 24h",
+        "Consultation post-opératoire le 03/11/2025."
+      ],
+      "Portage BMR ou BHRe": [
+        "Mme Marchal portera durant 2 mois une brassière Z-Bra."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Micheline Marchal, 44 ans, est hospitalisée dans le service de Gynécologie du 29/09 au 02/10/2025.",
+      "Antécédents :",
+      "Médico-chirurgicaux : aucun",
+      "Mode de vie : infirmière libérale, vit seule à domicile",
+      "Histoire de la maladie :",
+      "Evolution dans le service",
+      "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ.",
+      "Traitement de sortie",
+      "Soins infirmiers à domicile",
+      "Conclusion",
+      "Signataire : Dr Sloann Gallut."
+    ],
+    "alertes": []
+  }
+}

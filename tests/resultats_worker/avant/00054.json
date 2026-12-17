@@ -1,0 +1,124 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 54,
+  "entree": "aa05afc4111f07a72da52f0357ffb31b09ed66e247c1120054bf5fd819f54470",
+  "secondes": 112.389,
+  "appels": [
+    0.711,
+    1.143,
+    0.517,
+    0.613,
+    2.234,
+    0.899,
+    0.769,
+    0.811,
+    0.805,
+    0.499,
+    0.837,
+    0.507,
+    0.841,
+    2.128,
+    0.81,
+    2.384,
+    0.876,
+    0.888,
+    0.816,
+    0.527,
+    0.857,
+    4.968,
+    0.7,
+    2.977,
+    0.916,
+    3.572,
+    0.982,
+    0.493,
+    0.816,
+    4.246,
+    0.989,
+    2.348,
+    0.802,
+    2.518,
+    0.881,
+    3.804,
+    0.994,
+    17.26,
+    3.329,
+    1.001,
+    9.248,
+    2.164,
+    0.8,
+    1.117,
+    3.663,
+    1.006,
+    0.329,
+    0.633,
+    7.093,
+    0.678,
+    6.459,
+    0.827,
+    0.868,
+    3.43
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Vit chez ses parents\nSuites opératoires simples.\nSortie d'hospitalisation à J4 devant un état clinique satisfaisant\ndans le cadre d'une mutation CDH1\nSuites opératoires simples\n4 jours d'hospitalisation",
+    "allergies": [
+      "Antécédents médicaux, chirurgicaux, familiaux, allergies"
+    ],
+    "prescriptions": [
+      {
+        "source": "Ordonnance traitement antalgique post-opératoire par PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "duree_jours": null,
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null
+      }
+    ],
+    "champs": {
+      "Traitement habituel": [
+        "Traitement à l'entrée"
+      ],
+      "Motif": [
+        "Survenue après MRMI bilatérale pour mutation CDH1 d'une coque péri-prothétique de type T4, rétractant les prothèses et responsable d'une luxation en interne avec des douleurs.",
+        "Seins souples et indolores",
+        "Changement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique",
+        "mastectomie reconstruction mammaire immédiate bilatérale par prothèse"
+      ],
+      "Actes et examens": [
+        "Intervention chirurgicale réalisée le : 04/09",
+        "Cf comptes-rendus opératoire et histologique ci-joint.",
+        "pansements par IDE /48h"
+      ],
+      "Planification des soins": [
+        "Ablation des pansements compressifs et des drains à 48h en post opératoire",
+        "Pansements propres",
+        "Ordonnance soins infirmiers post-opératoires tous les 48h jusqu'à cicatrisation complète",
+        "Rendez-vous post-opératoire prévu auprès du Dr BARDET le 16/09/2020",
+        "RAD avec 4 jours d'hospitalisation avec antalgiques simples, pansements par IDE /48h, consignes de reconsultation aux UGO et consultation post opératoire prévue"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Sylvia Loiseau, 22 ans, est hospitalisée dans le service de Gynécologie du 04/09/2020 au 07/09/2020 .",
+      "Motif d'hospitalisation : Changement de prothèse bilatérale",
+      "Aucun",
+      "Mode de vie",
+      "En études en école de commerce",
+      "Histoire de la maladie :",
+      "Evolution dans le service :",
+      "Traitement de sortie",
+      "Ordonnance contention mammaire",
+      "Conclusion",
+      "Signataire : Dr May Bardet."
+    ],
+    "alertes": []
+  }
+}

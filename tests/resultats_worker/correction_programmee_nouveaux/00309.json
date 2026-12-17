@@ -1,0 +1,76 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "6004cb522da1b57150d076ff9b1a0d33ffc2ec893e1675062e82c35067730c20"
+  },
+  "document": 309,
+  "entree": "10ec65f1df765c352b9f629b93350aa014df449c3a43eff13f435c4515d6b5ab",
+  "secondes": 9.129,
+  "appels": [
+    7.78,
+    1.344
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Villbrandt présentant des constantes stables\nainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nLe retrait du pansement compressif à J2 retrouve un sein ainsi qu'un creux axillaire\nsouples, sans collection ni hématome en regard.\nLes cicatrices sont fines et non inflammatoires. Le drain de redon donne une quantité non inquiétante de liquide sérosanglant, il sera retiré lorsque sa production sera inférieure à 20cc par 24h.\nDevant cette bonne évolution, nous autorisons Mme Villbrandt à regagner son domicile\nle 22/12, soit à J3 de son intervention.\nTumorectomie QSI gauche et curage axillaire gauche. RAD à J3, suites simples.",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "tumorectomie et curage axillaire gauches",
+        "Patiente de 30 ans, chez qui a été découvert un carcinome canalaire invasif de grade 2 de 16mm du QSI gauche, RH+ (100/100), Ki67 à 8%, HER2-, N+."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : 0"
+      ],
+      "Actes et examens": [
+        "Nous nous orientons donc vers une tumorectomie avec curage axillaire homolatéral."
+      ],
+      "Planification des soins": [
+        "Soins IDE à domicile"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Nancie Villbrandt, 30 ans, est hospitalisée dans le service de Gynécologie du 19/12 au 22/12.",
+      "Médicaux : épilepsie dans l'enfance",
+      "Chirurgicaux : amygdalectomie",
+      "Gynéco-obstétricaux : G0, sous OPTIMIZETTE",
+      "Mode de vie : notaire, vit en couple",
+      "Signataire : Dr Gebril Castela.",
+      "Antalgiques de palier 1"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins infirmiers",
+        "intervenant": "IDE",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins IDE à domicile"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": null,
+      "coherente": null,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

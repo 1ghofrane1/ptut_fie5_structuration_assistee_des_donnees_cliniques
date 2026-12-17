@@ -34,6 +34,8 @@ def faits(rubriques, prescriptions):
     for rx in prescriptions:
         produit = normaliser(rx['produit'])
         valeurs['produit', produit] += 1
+        # Les références ne séparaient pas encore « un comprimé » de « 500 mg ».
+        rx = {**rx, 'dose': rx.get('dose') or rx.get('quantite')}
         for champ in ('dose','rythme','voie','condition','duree_jours','duree_texte'):
             if rx.get(champ) is not None:
                 valeurs[champ, produit, normaliser(rx[champ])] += 1

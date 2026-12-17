@@ -2,7 +2,7 @@
 
 Le test mesure ce que le worker rend à la maquette à partir d'une dictée déjà transcrite. Whisper, les recherches terminologiques, les opérations SDC et la validation HDR sont hors de ce périmètre.
 
-## Décision pour le POC du 16 décembre 2026
+## Décision pour le POC (16 décembre 2026)
 
 Conserver **Qwen2.5 7B** pour la démonstration. Sur 12 textes fictifs, un cas a été entièrement traité par les règles. Les 11 autres donnent les résultats suivants sur ce PC équipé de 16 Go de RAM et d'une RTX 3050 Laptop de 4 Go.
 

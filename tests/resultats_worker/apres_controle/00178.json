@@ -1,0 +1,38 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 178,
+  "entree": "ef4fe92aaec0359b36dbcd146879ace84aa6f9d794e8d785d406cea7e29895c0",
+  "secondes": 8.366,
+  "appels": [
+    1.066,
+    6.329,
+    0.967
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires ont été simples.\nLe retour à domicile est autorisé le jour même de l'intervention.",
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+      "Actes et examens": [
+        "Madame Françoise Bex a été opérée en ambulatoire dans le service le 26/08/2025 (cf compte-rendu opératoire), sous anesthésie générale : pamectomie sein droit, sans complication."
+      ],
+      "Planification des soins": [
+        "Une consultation post-opératoire est prévue le 12/09/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation du service de Gynécologie",
+      "Dr Anne-chantal Molinas ."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": []
+  }
+}

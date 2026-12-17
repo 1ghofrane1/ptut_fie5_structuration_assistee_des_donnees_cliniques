@@ -1,0 +1,103 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 337,
+  "entree": "dd153ec764d91c8804aca094722bb8d546f34e5e2ec1de6319689d222a86813e",
+  "secondes": 17.118,
+  "appels": [
+    9.34,
+    2.568,
+    5.202
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "DDR : 20/11/2024 soit 6 SA + 2 jours\nGS : O-\nMétrorragies brunâtres depuis 1 semaine, en quantité diminuée par rapport aux règles, mais n'ayant pas inquiété la patiente initialement.\nApparition de douleurs il y a 2 jours, progressivement croissantes, plutôt en fosse iliaque droite, sans fièvre associée.\nPas de nausées ou de vomissements. Pas de trouble du transit, pas de signe fonctionnel urinaire.\nA l'arrivée aux urgences prise de doliprane et spasfon soulageant peu la douleur (EN 6/10).\nDiminution des douleurs dans la soirée, sans nécessité d'administration de paliers 2.\nPas de majoration des métrorragies\nAbdomen restant souple à la palpation.\nRetour à domicile autorisé après l'injection\nGrossesse extra utérine droite non compliquée avec traitement par Méthotrexate 68 mg.",
+    "allergies": [
+      "Allergies : bactrim (prouvé par allergologue)"
+    ],
+    "prescriptions": [
+      {
+        "source": "Doliprane 1g : 1 cpr toutes les 6h si douleurs",
+        "produit": "Doliprane",
+        "dose": "1g",
+        "quantite": "1 cpr",
+        "rythme": "toutes les 6h",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": null
+      },
+      {
+        "source": "Spasfon 80 mg : 2 cpr matin midi et soir si douleurs",
+        "produit": "Spasfon",
+        "dose": "80 mg",
+        "quantite": "2 cpr",
+        "rythme": "matin midi et soir",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Grossesse extra utérine droite, traitée médicalement par Méthotrexate",
+        "Patiente de 39 ans ayant consulté aux urgences gynécologiques pour douleurs pelviennes et découverte de grossesse."
+      ],
+      "Actes et examens": [
+        "Constantes satisfaisantes",
+        "Abdomen souple dépressible sensible en fosse iliaque droite sans défense",
+        "TV : pas de masse palpée, pas de douleur mobilisation utérine, sensibilité dans le cul de sac vaginal droit",
+        "Spéculum : métrorragies d'origine utérine en quantité peu abondantes, col sain",
+        "Echographie sus pubienne puis endovaginale après accord : utérus antéversé avec endomètre de 10 mm, sans sac gestationnel visible. Myomètre homogène sans anomalie visualisée. Présence d'un épanchement dans le cul de sac de douglas de 12mm.",
+        "Présence d'une masse latéro utérine droite de 24*16 mm.",
+        "Ovaire droit de 35mm de plus grand axe, porteur d'un corps jaune",
+        "Ovaire gauche de 47 mm de plus grande axe, porteur d'un kyste d'allure anéchogène en faveur d'un kyste fonctionnel mesurant 42 mm de plus grand axe.",
+        "Bio : beta hcg 3400, pas de trouble de la coagulation du ionogramme, de la fonction hépatique et créatinine normale",
+        "Au total grossesse extra utérine droite accessible à un traitement par méthotrexate.",
+        "Explications du diagnostic et des modalités de traitement à la patiente.",
+        "Indication d'hospitalisation pour surveillance sur la nuit du fait de douleurs subnormales, si situation stable et amélioration des douleurs, réalisation d'une injection de 68 mg de Méthotrexate demain, sinon coelioscopie .",
+        "Echographie sus pubienne le 03/01 matin : pas de majoration de l'épanchement.",
+        "La patiente sera appelée à J4 de l'injection, puis sera vue en consultation post urgence à J7 (soit le 10/01 à 14h30) pour échographie et beta hcg sanguin."
+      ],
+      "Planification des soins": [
+        "Décision de tentative de traitement médical par Méthotrexate."
+      ],
+      "Surveillance et contacts": [
+        "Consignes de reconsultation en urgence données."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation du service de Gynécologie",
+      "Madame Amelie Hartzer, 39 ans, est hospitalisée dans le service de Gynécologie du 02/01/2025 au 03/01/2025.",
+      "Médicaux : aucun",
+      "Chirurgicaux : prothèses mammaires bilatérales en 2005, fracture bimalléolaire droite 2024 avec retrait du matériel dans les suites, exérèse kyste poignet gauche",
+      "Gynéco-Obstétricaux : G4P2 : 1 césarienne, 1 AVB, 1 FCS",
+      "Contraception par DIU cuivre depuis 3 ans",
+      "Traitements : aucun",
+      "Clerc de notaire, mariée, tabac 10 PA",
+      "Signataire : Dr Antoine Sas.",
+      "QSP 1 semaine",
+      "Echographie pelvienne dans 3 mois pour contrôle du kyste de l'ovaire gauche"
+    ],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+      {
+        "statut": "confirmée",
+        "citation": "Allergies : bactrim (prouvé par allergologue)"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

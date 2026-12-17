@@ -1,0 +1,14 @@
+{
+  "27":  {"cote": "bilatéral", "controle": "28/09/2025", "suivi": ["consultation", "soin"]},
+  "83":  {"cote": "gauche", "controle": "18/12/2025", "suivi": ["consultation"]},
+  "129": {"cote": null, "controle": null, "suivi": ["consultation", "examen", "examen"]},
+  "155": {"cote": null, "controle": "13/10/2025", "suivi": ["consultation", "soin"]},
+  "182": {"cote": "droite", "controle": null, "suivi": ["soin"]},
+  "204": {"cote": "droite", "controle": null, "suivi": []},
+  "206": {"cote": "bilatéral", "controle": null, "suivi": ["consultation"]},
+  "254": {"cote": "bilatéral", "controle": "24/08/2025", "suivi": ["consultation", "soin"]},
+  "276": {"cote": null, "controle": null, "suivi": ["consultation", "examen"]},
+  "294": {"cote": null, "controle": null, "suivi": []},
+  "300": {"cote": "droite", "controle": null, "suivi": ["soin"]},
+  "307": {"cote": "gauche", "controle": null, "suivi": []}
+}

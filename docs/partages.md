@@ -22,7 +22,7 @@ Le premier test appelle le worker Python via son module et Ollama. Le second app
 | [Synthèse du worker](../tests/resultats_partages.json) | 0,326 | 0/5 |
 | [Repérage par titre](../tests/resultats_titres.json) | 1,000 | 5/5 |
 
-Le score par extrait vaut deux fois le nombre de mots communs, répétitions comprises, divisé par la somme des longueurs en mots. On ignore la casse et la ponctuation. La moyenne donne le même poids à chaque extrait. Ce score ne mesure ni les négations ni la pertinence clinique. La synthèse du séjour peut exclure des éléments figurant dans la conclusion. Sur un cas, le worker n'a proposé aucune synthèse. La règle de titre a été ajustée sur ces cinq cas. Elle sert uniquement d'aide visuelle à la comparaison, sans ajout automatique à la lettre. Aucun de ces scores ne prédit la performance sur de nouvelles dictées.
+Le score par extrait vaut deux fois le nombre de mots communs, répétitions comprises, divisé par la somme des longueurs en mots. On ignore la casse et la ponctuation. La moyenne donne le même poids à chaque extrait. Ce score ne mesure ni les négations ni la pertinence clinique. La synthèse du séjour peut exclure des éléments figurant dans la conclusion. Sur un cas, le worker n'a proposé aucune synthèse. La règle de titre a été ajustée sur ces cinq cas. Elle sert uniquement d'aide visuelle à la comparaison, sans ajout automatique à la lettre. Aucun de ces scores ne prédit la performance sur de nouvelles dictées. Cette mesure a été faite avec le premier worker et n'a pas été refaite. Pour la version actuelle, voir [Évaluation du worker](evaluation_worker.md).
 
 ## Mesurer Whisper avec une lecture humaine
 

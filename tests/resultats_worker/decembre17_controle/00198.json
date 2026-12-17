@@ -1,0 +1,114 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "5acd5af9c5f1dc11edfd7cdd8d044a3d0135944f9cbb1311aca2d31f63f816de"
+  },
+  "document": 198,
+  "entree": "101490345f325192f521f72f1e2a487bc514ba6ac9bceb8cec0cdb00dce8122c",
+  "secondes": 11.079,
+  "appels": [
+    5.417,
+    5.651
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Ablation du pansement compressif le 10/11/2025.\nAblation du dispositif de drainage le 11/11/2025 devant débit < 50 cc.\nCicatrices saines, laissées à l'air.\nAntalgie correcte pendant toute la durée du séjour.\nRetour à domicile autorisée le 11/11/2025, à J4.\nmastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein.",
+    "allergies": [
+      "Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g : 1cp x 4 / jour si douleurs pendant 10 jours",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": "1cp",
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": 10
+      },
+      {
+        "source": "ACUPAN 30mg : 1cp x 3 / jour si douleurs intenses pendant 2 jours.",
+        "produit": "ACUPAN",
+        "dose": "30mg",
+        "quantite": "1cp",
+        "rythme": "x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs intenses",
+        "duree_jours": 2
+      }
+    ],
+    "champs": {
+      "Planification des soins": [
+        "chirurgie programmée",
+        "Chirurgie programmée le 08/11/2025 sous anesthésie générale : mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication.",
+        "Consultation post-opératoire le 30/11/2025"
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Motif": [
+        "Indication de mastectomie totale droite et lymphadenectomie axillaire homolatérale"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Sophiane Perrotin, 33 ans, est hospitalisée dans le service de Gynécologie du 08/11/2205 au 11/11/2025.",
+      "Médicaux: aucun",
+      "Chirurgicaux: aucun",
+      "Gynéco-obstétricaux : G0P0, non ménopausée",
+      "Familiaux : non connu",
+      "Mode de vie : enseignante, vit seule. Activité physique 3 fois par semaine pendant 30 min (footing ou natation)",
+      "Patiente âgée de 33 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation. Le bilan radiologique retrouve une masse de 55 mm de grande axe associée à des microcalcifications ainsi que 3 adénopathies axillaires suspectes. L'analyse anatomopathologique retrouve un carcinome canalaire de type non spécifique, récepteurs hormonaux positifs, Her 2 non surexprimé, Ki67 10% associée à une composante in situ et la cytoponction ganglionnaire est positive. Le bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.",
+      "Signataire : Dr Joel Barbera sales.",
+      "Antalgie simple :",
+      "Inscription en RCP pour le 29/11/2025"
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "sources": [
+          "Patiente âgée de 33 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation. Le bilan radiologique retrouve une masse de 55 mm de grande axe associée à des microcalcifications ainsi que 3 adénopathies axillaires suspectes. L'analyse anatomopathologique retrouve un carcinome canalaire de type non spécifique, récepteurs hormonaux positifs, Her 2 non surexprimé, Ki67 10% associée à une composante in situ et la cytoponction ganglionnaire est positive. Le bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance."
+        ],
+        "message": "Contexte, négation ou incertitude à vérifier avant classement."
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : non connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "30/11/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-11-30",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire le 30/11/2025"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": null,
+      "coherente": null,
+      "opere": "droite"
+    },
+    "date_acte": null
+  }
+}

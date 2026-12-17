@@ -1,0 +1,89 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "97422370d8cfb596cfc3197d010f7232a7282bd62b70f42a9c3b28f2a0c53eda"
+  },
+  "document": 386,
+  "entree": "9bc0c3c421671486d46f892a6edb05253932c1b8ca0af5c78633c4ba392a3ec8",
+  "secondes": 10.962,
+  "appels": [
+    6.718,
+    4.242
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "A l'admission : transfusion de 2 CGR. Hb de contrôle le 20/11/2025 = 9,5 g/dl.\nHb de contrôle le 22/11/2025 : 9,3 g/dl.\nCicatrices saines, laissées à l'air.\nAntalgie correcte pendant toute la durée du séjour.\nRetour à domicile autorisée le 25/11/2025.\nmastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein.",
+    "allergies": [
+      "Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g : 1cp x 4 / jour si douleurs pendant 10 jours",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": 10
+      },
+      {
+        "source": "ACUPAN 30 mg : 1cp x 3 / jour si douleurs intenses pendant 2 jours.",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs intenses",
+        "duree_jours": 2
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "anémie symptomatique",
+        "Indication de mastectomie totale droite et lymphadenectomie axillaire homolatérale après réalisation d'une chimiothérapie néoadjuvante. A noter, dernière cure le 28/10/2025, compliquée d'une anémie symptomatique ayant nécessité la transfusion de 2 CGR le 19/11/2025."
+      ],
+      "Traitement habituel": [
+        "aucun"
+      ],
+      "Actes et examens": [
+        "FC 105 bpm",
+        "Dyspnée d'effort dans les activités de la vie courante",
+        "Murmure vésiculaire bilatéral et symétrique, pas de bruit surajouté",
+        "Examens complémentaires : biologie du 17/11/2025",
+        "Hb 7,5 g/dl, ferritine 12",
+        "Leucocytes 7,5 G/L",
+        "Plaquettes 250 G/L",
+        "Chirurgie programmée le 21/11/2025 sous anesthésie générale : mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication."
+      ],
+      "Planification des soins": [
+        "Ablation du pansement compressif le 22/11/2025.",
+        "Ablation du dispositif de drainage le 25/11/2025 devant débit < 50 cc.",
+        "Consultation post-opératoire le 02/12/2025"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Katell Tacchino, 29 ans, est hospitalisée dans le service de Gynécologie du 18/11/2025 au 25/11/2025.",
+      "Médicaux: aucun",
+      "Chirurgicaux: aucun",
+      "Gynéco-obstétricaux : G0P0, ménopausée 52 ans",
+      "Familiaux : non connu",
+      "Mode de vie : enseignante, vit seule.",
+      "Activité physique 3 fois par semaine pendant 30 min (footing ou natation)",
+      "Patiente âgée de 29 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation. Le bilan radiologique retrouve une masse de 55 mm de grande axe associée à des microcalcifications ainsi que 3 adénopathies axillaires suspectes. L'analyse anatomopathologique retrouve un carcinome canalaire de type non spécifique, récepteurs hormonaux négatifs, Her 2 non surexprimé, Ki67 70% associée à une composante in situ et la cytoponction ganglionnaire est positive. Le bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.",
+      "Signataire : Dr Shayness Avenas.",
+      "Antalgie simple :",
+      "Inscription en RCP pour le 01/12/2025"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : non connue"
+      }
+    ]
+  }
+}

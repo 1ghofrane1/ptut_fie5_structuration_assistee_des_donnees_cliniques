@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 120" font-family="Lato,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333F4C"/></marker></defs><rect x="40" y="30" width="190" height="60" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="135.0" y="57.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Client</text>
+<text x="135.0" y="73.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">(notre application)</text>
+<rect x="470" y="30" width="190" height="60" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="565.0" y="57.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Serveur FHIR</text>
+<text x="565.0" y="73.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">ressources stockées</text>
+<path d="M230 48L470 48" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="350.0" y="42.0" text-anchor="middle" font-size="12" fill="#26303a">POST, PUT : écrire</text>
+<path d="M230 74L470 74" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="350.0" y="92.0" text-anchor="middle" font-size="12" fill="#26303a">GET : lire, rechercher</text></svg>

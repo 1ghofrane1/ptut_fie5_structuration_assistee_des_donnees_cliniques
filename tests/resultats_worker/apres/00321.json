@@ -1,0 +1,149 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 321,
+  "entree": "eef958850e109e68095498515e93aeb7dd9fb2f995c6372adbe1c19c6ecff365",
+  "secondes": 35.529,
+  "appels": [
+    9.622,
+    9.497,
+    9.005,
+    7.401
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "En raison de l'étendue des lésions (≈5 cm) et de la malnutrition sévère, la reconstruction immédiate a été écartée.\nDrain aspiratif posé, pansement compressif.\nSurveillance postopératoire en SSPI puis retour en chambre.\nAntalgie multimodale : Paracétamol 1 g ×4/j + Kétoprofène 50 mg ×2/j.\nSupplémentation nutritionnelle et hydratation IV 1,5 L/24h.\nSuites simples, douleur bien contrôlée.\nApyrétique.\nPansement refait, cicatrice propre.\nDébut de réalimentation orale enrichie.\nPatiente stable, apyrétique, pansement sec.\nMise en place du suivi par assistante sociale pour organisation des soins à domicile.\nFatigue importante, mais tension stable. Apyrétique.\nApport oral correct.\nReprise progressive de la marche avec kinésithérapeute.\nPatiente stable, apyrétique.\nCicatrice propre, non inflammatoire.\nDouleur modérée, contrôlée par paracétamol seul.\nMaintien de la surveillance en raison de la fragilité nutritionnelle.\nPatiente stable, apyrétique, alimentation orale bien tolérée.\nReprise d'autonomie partielle pour la toilette.\nCoordination finalisée avec SSIAD pour soins à domicile et suivi diététique.\nPatiente stable, apyrétique.\nPlaie propre, cicatrisation satisfaisante.\nEducation thérapeutique réalisée (hygiène de la cicatrice, surveillance, alimentation).\nSortie validée après évaluation pluridisciplinaire.\nCarcinome canalaire in situ (CCIS) du sein gauche ayant nécessité une mastectomie totale réalisée le 18/09/2025, non incidentée.",
+    "allergies": [
+      "Allergie : Pas d'allergie médicamenteuse connue."
+    ],
+    "prescriptions": [
+      {
+        "source": "Paracétamol 1 g ×3/j pendant 5 jours si douleur.",
+        "produit": "Paracétamol",
+        "dose": "1 g",
+        "rythme": "×3/j",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": 5
+      },
+      {
+        "source": "Renutryl 2 flacons/j pendant 1 mois.",
+        "produit": "Renutryl",
+        "dose": "2 flacons",
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "1 mois"
+      },
+      {
+        "source": "Alendronate 70 mg/sem + Vitamine D3 80 000 UI/mois.",
+        "produit": "Alendronate",
+        "dose": "70 mg",
+        "rythme": "/sem",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Alendronate 70 mg/sem + Vitamine D3 80 000 UI/mois.",
+        "produit": "Vitamine D3",
+        "dose": "80 000 UI",
+        "rythme": "/mois",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Tardyferon 50 mg, 1 cp/j pendant 3 mois",
+        "produit": "Tardyferon",
+        "dose": "50 mg",
+        "rythme": "1 cp/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "3 mois"
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Prise en charge chirurgicale d'un carcinome canalaire in situ (CCIS) étendu du sein gauche par mastectomie totale sans curage axillaire, dans un contexte de malnutrition protéino-énergétique grave et d'ostéoporose connue.",
+        "Découverte fortuite d'un foyer de microcalcifications à la mammographie de dépistage (mai 2025)."
+      ],
+      "Traitement habituel": [
+        "Metformine 850 mg × 2/j",
+        "Vitamine D3 80 000 UI/mois",
+        "Alendronate 70 mg/sem",
+        "Supplémentation nutritionnelle orale (Renutryl 2 flacons/jour)",
+        "Paracétamol 1 g si douleur"
+      ],
+      "Actes et examens": [
+        "Les biopsies ont confirmé un carcinome canalaire in situ de haut grade.",
+        "Le bilan d'extension a éliminé toute atteinte ganglionnaire ou métastatique.",
+        "La décision de mastectomie totale sans curage axillaire a été validée en RCP.",
+        "Constantes :",
+        "TA : 110/70 mmHg",
+        "FC : 78 bpm",
+        "T° : 36,7 °C",
+        "SpO₂ : 98 % AA",
+        "Poids : 44 kg -- Taille : 1,60 m -- IMC : 17,2 kg/m²",
+        "Inspection mammaire : sein gauche avec multiples microcalcifications repérées radiologiquement, sans masse palpable. Pas d'adénopathie axillaire ni sus-claviculaire.",
+        "Reste de l'examen somatique : souffle cardiaque absent, auscultation pulmonaire claire, abdomen souple, non douloureux.",
+        "Examen locomoteur : cicatrice ancienne hanche droite, marche lente, prudente.",
+        "Hb : 11,3 g/dL",
+        "GB : 6,3 G/L",
+        "Plaquettes : 280 G/L",
+        "Albumine : 26 g/L",
+        "CRP : 3 mg/L",
+        "Créatinine : 68 µmol/L",
+        "Glycémie : 6,8 mmol/L",
+        "> → Compatible avec état nutritionnel précaire, fonction rénale et hémostase normales.",
+        "Mammographie et IRM : CCIS étendu du sein gauche, pas d'atteinte controlatérale.",
+        "Échographie axillaire : absence d'adénopathie suspecte.",
+        "Carcinome canalaire in situ, haut grade, type comédonique, étendu, sans effraction de la membrane basale.",
+        "RH +, HER2 -.",
+        "Mastectomie totale gauche sans curage axillaire réalisée sous AG, sans incident.",
+        "Bilan biologique post-opératoire : Hb 10,9 g/dL, plaquettes 295 G/L, ionogramme normal",
+        "Drain toujours productif (60 mL).",
+        "Drain toujours en place (40 mL).",
+        "Drain retiré (débit <30 mL/24h)."
+      ],
+      "Planification des soins": [
+        "Pansement simple quotidien.",
+        "Soins infirmiers à domicile : pansement quotidien, surveillance température et écoulement.",
+        "Suivi diététique hebdomadaire.",
+        "Rendez-vous de contrôle chirurgical le 15/10/2025.",
+        "Reprise du suivi oncologique et diététique en coordination avec le médecin traitant."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Simone Lebouil, 59 ans, est hospitalisée dans le service de Gynécologie du 17/09/2025 au 24/09/2025 .",
+      "Médicaux : Ostéoporose sévère avec antécédent de fracture pathologique du col fémoral droit (2023), malnutrition protéino-énergétique grave actuellement prise en charge par diététicien et équipe de nutrition.",
+      "Chirurgicaux : Amygdalecotmie et appendicectomie dans l'enfance",
+      "Gynéco-obstétricaux : Ménarches 11 ans. G1P1, 1 césarienne pour stagnation à 3 cm, allaitement artificiel. Ménopause 53 ans, sans THM.",
+      "Vit seule, en logement individuel.",
+      "Assistance ménagère 2h/jour.",
+      "Non fumeuse, non alcoolisée.",
+      "Ancienne secrétaire, actuellement sans activité professionnelle.",
+      "Une grossesse, un enfant adulte qui habite à l'étranger.",
+      "Activité physique très limitée depuis fracture fémorale.",
+      "Drainage séreux clair (90 mL/24h).",
+      "Diététicienne : maintien du régime hyperprotéiné.",
+      "Signataire : Dr Youcef Peel."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : Pas d'allergie médicamenteuse connue."
+      }
+    ]
+  }
+}

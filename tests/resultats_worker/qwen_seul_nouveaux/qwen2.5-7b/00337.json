@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 337,
+  "entree": "5e6b626a42013dbc1cb5644bc422f7eb384922247b5ed47704cd5ffa3c488c9d",
+  "secondes": 29.793,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T16:15:53.5130406Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"motif\": \"Grossesse extra utérine droite, traitée médicalement par Méthotrexate\",\n    \"cote\": \"droite\",\n    \"allergies\": \"Allergies : bactrim (prouvé par allergologue)\",\n    \"conclusion\": \"Grossesse extra utérine droite non compliquée avec traitement par Méthotrexate 68 mg.\",\n    \"controle\": \"10/01/2025\",\n    \"prescriptions\": [\n        {\n            \"nom\": \"Doliprane\",\n            \"dose\": \"1g\",\n            \"rythme\": \"1 cpr toutes les 6h si douleurs\",\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"Spasfon\",\n            \"dose\": \"80 mg\",\n            \"rythme\": \"2 cpr matin midi et soir si douleurs\",\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"QSP\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": \"1 semaine\",\n            \"condition\": null\n        }\n    ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 29790821900,
+    "load_duration": 5760900,
+    "prompt_eval_count": 1699,
+    "prompt_eval_cached_count": 561,
+    "prompt_eval_duration": 1659955000,
+    "eval_count": 274,
+    "eval_duration": 28055344000
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 307,
+  "entree": "0768079953301d319e7297fedcdfeab0902fec37f4f018023ddc0ab8494e53f9",
+  "secondes": 7.963,
+  "appels": [
+    6.87,
+    1.09
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nDouleurs soulagées par les antalgiques usuels\nAblation du pansement compressif à J2, cicatrice propre, un hématome localisé.\nSortie autorisée le 14/04/2020\nPatiente de 70 ans, hospitalisée pour la prise en charge d'un cancer mammaire gauche par Mastectomie partielle gauche selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire. Suites opératoires simples, retour à domicile à J2.",
+    "allergies": [
+      "Allergie : 0 Tabagisme : 0 Alcool : 0 Stupéfiants : 0"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "Mastectomie partielle gauche selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire",
+        "Patiente de 70 ans s'étant auto-palpé une masse au niveau du quadrant inféro-interne du sein gauche."
+      ],
+      "Actes et examens": [
+        "Le bilan séologique retrouve un carcinome canalaire infiltrant, Ki67 à 20%. Récepteurs aux œstrogènes 100% intense, récepteurs à la progestérone 100% intense,",
+        "HER2 négatif.",
+        "la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome.",
+        "Programmation d'une chirurgie par Mastectomie partielle gauche selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire"
+      ],
+      "Planification des soins": [
+        "Sécher la cicatrice en tamponant, fils résorbable"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Liudmyla Zemzami, 70 ans, est hospitalisée dans le service de Gynécologie du 25/03/2023 au 27/03/2023 .",
+      "Médicaux :",
+      "RGO.",
+      "Anxiété.",
+      "Hypercholestérolémie essentielle",
+      "HTA",
+      "Arthrose",
+      "Chirurgicaux :",
+      "Prothèse de hanche droite",
+      "Gynécologique-obstétricaux :",
+      "G2P2, deux accouchements par voie basse. Allaitement maternel.",
+      "Ménopausée vers 48 ans. Sans THS.",
+      "Familiaux : néant",
+      "Traitement :",
+      "LANSOPRAZOLE",
+      "ALPRAZOLAM",
+      "TIMOFEROL",
+      "ATORVASTATINE",
+      "BISOPROLOL",
+      "Activité physique : 0",
+      "Mode de vie : Autonome dans les actes de la vie quotidienne, habite avec son maris.",
+      "Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance.",
+      "Signataire : Dr Maelyse Clotilde.",
+      "Antalgiques"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : 0 Tabagisme : 0 Alcool : 0 Stupéfiants : 0"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": "gauche",
+      "coherente": true,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

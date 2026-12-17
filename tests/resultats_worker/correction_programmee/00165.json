@@ -1,0 +1,105 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "6004cb522da1b57150d076ff9b1a0d33ffc2ec893e1675062e82c35067730c20"
+  },
+  "document": 165,
+  "entree": "bd06f86a0e7ef55011f4de4d07501b5a2e37edd8dafbe557c1c63e66de9b1eee",
+  "secondes": 13.876,
+  "appels": [
+    10.916,
+    2.951
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Bosquet présentant des constantes stables ainsi\nque des douleurs bien soulagées par des antalgiques de palier adapté.\nLe pansement compressif du creux axillaire est retiré à J2, laissant apparaître un creux souple avec une cicatrice fine et non inflammatoire sans collection ni hématome en regard. La cicatrice mammaire est également satisfaisante.\nDevant cette bonne évolution, nous autorisons Mme Bosquet à regagner son domicile le\n26/11.\nTumorectomie avec curage axillaire, RAD à J3",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g/6h",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "/6h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "tumorectomie UQI sein gauche et curage axillaire",
+        "Patiente de 84 ans, chez qui a été découvert lors d'un bilan sénologique pour masse mammaire palpée, un CINS de grade II, RH+ (RO 100%, RP 100%), HER2-, Ki67 10% de 18mm de grand axe. N+ cliniquement avec cytoponction confirmant l'atteinte ganglionnaire."
+      ],
+      "Traitement habituel": [
+        "LOSARTAN 50 mg/j"
+      ],
+      "Actes et examens": [
+        "Le dossier a été présenté en RCP oncologique, et il a été retenu l'indication d'un traitement chirurgical premier par tumorectomie segmentaire large du sein gauche avec curage axillaire homolatéral (curage axillaire complet, niveaux I et II).",
+        "A son arrivée Mme Bosquet ne présente aucune plainte et est bien à jeun, son bilan pré-opératoire réalisé la veille de l'intervention est sans particularité ; elle est donc",
+        "transférée au bloc opératoire pour son intervention.",
+        "Le drain de redon donne une quantité non inquiétante de liquide sérosanglant, il sera retiré",
+        "lorsque sa production sera inférieure à 20cc par 24h."
+      ],
+      "Surveillance et contacts": [
+        "confiées lors de son départ."
+      ],
+      "Planification des soins": [
+        "Soins IDE tous les 2 jours",
+        "Retrait du redon quand < 20cc/j",
+        "Retrait de la boucle du surjet à J15 si non tombée"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Ani Bosquet, 84 ans, est hospitalisée dans le service de Gynécologie du 23/11/2025 au 26/11/2025.",
+      "Médicaux : HTA sous LOSARTAN, SAOS appareillé",
+      "Chirurgicaux : avulsion DDS",
+      "Gynéco-obstétricaux : G0, RS-, ménopausée depuis l'âge de 50 sans THM.",
+      "Mode de vie : vit seule, ancienne contrôleuse SNCF",
+      "Un traitement adjuvant sera à discuter secondairement selon les résultats anatomopathologiques définitifs (radiothérapie systématique, hormonothérapie envisagée).",
+      "Signataire : Dr Kimany Souchet.",
+      "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont"
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "sources": [
+          "Un traitement adjuvant sera à discuter secondairement selon les résultats anatomopathologiques définitifs (radiothérapie systématique, hormonothérapie envisagée)."
+        ],
+        "message": "Contexte, négation ou incertitude à vérifier avant classement."
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins infirmiers",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": "tous les 2 jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins IDE tous les 2 jours"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": "gauche",
+      "coherente": true,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

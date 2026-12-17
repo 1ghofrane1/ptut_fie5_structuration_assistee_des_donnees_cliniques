@@ -1,0 +1,17 @@
+{
+  "cote": {
+    "corrects": 8,
+    "oubliés": 0,
+    "ajoutés": 0
+  },
+  "controle": {
+    "corrects": 4,
+    "oubliés": 0,
+    "ajoutés": 0
+  },
+  "suivi": {
+    "corrects": 10,
+    "oubliés": 5,
+    "ajoutés": 0
+  }
+}

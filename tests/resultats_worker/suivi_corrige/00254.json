@@ -1,0 +1,119 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 254,
+  "entree": "84ddf2d06490ed6d7cb4c64c91585c97dfde840b473df61cac1eaec52d0a27f9",
+  "secondes": 11.006,
+  "appels": [
+    6.765,
+    4.238
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nPas de complications hémorragique ou infectieuse\nPansement propres\nSortie d'hospitalisation à J2 post opératoire devant bon état clinique.\nMastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique\nSuites simples\nRAD à J2",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "Reprise de la METFORMINE à 48h en post opératoire",
+        "produit": "METFORMINE",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Hypertrophie mammaire bilatérale",
+        "Patiente prise en charge pour une hypertrophie mammaire bilatérale rendant accessible une mammoplastie bilatérale de réduction prise en charge par la sécurité sociale."
+      ],
+      "Traitement habituel": [
+        "Aucun"
+      ],
+      "Actes et examens": [
+        "Indication à une prise en charge chirurgicale.",
+        "Prise en charge chirurgicale : Mastoplastie bilatérale de réduction"
+      ],
+      "Planification des soins": [
+        "Consultation post-opératoire prévue le 24/08/2025",
+        "Réfection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+      ],
+      "Surveillance et contacts": [
+        "Consignes de reconsultation aux UGO."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Suzanne Rouille, 20 ans, est hospitalisée dans le service de Gynécologie du 05/07/2025 au 07/07/2025",
+      "Surpoids avec IMC à 29",
+      "Pas d'antécédent familial notable",
+      "Patiente étudiante en droit, vit seule",
+      "Pas de notion de violence",
+      "Pas de consommation de toxique",
+      "Signataire : Dr Laurent Miqueau."
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "message": "METFORMINE : date de début ou de reprise à vérifier.",
+        "sources": [
+          "Reprise de la METFORMINE à 48h en post opératoire"
+        ]
+      }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "24/08/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-08-24",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire prévue le 24/08/2025"
+      },
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": "1 jour sur 2 jusqu'à cicatrisation complète",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Réfection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "bilatéral",
+      "acte": "bilatéral",
+      "coherente": true,
+      "opere": "bilatéral"
+    },
+    "date_acte": null
+  }
+}

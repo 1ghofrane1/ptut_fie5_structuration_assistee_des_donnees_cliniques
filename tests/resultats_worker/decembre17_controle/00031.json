@@ -1,0 +1,131 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "5acd5af9c5f1dc11edfd7cdd8d044a3d0135944f9cbb1311aca2d31f63f816de"
+  },
+  "document": 31,
+  "entree": "d44527fee4b0b209f814b9068382b8acb4ed389b575b5ed52f62f0e88a69c424",
+  "secondes": 18.598,
+  "appels": [
+    12.696,
+    1.935,
+    3.956
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Patiente très douloureuse et un seul cliché par sein réalisé.\nSuites opératoires simples\nAntalgie correcte par antalgiques simples\nPansements propres\nPansement compressif en place\nLa patiente sort à J1 de la prise en charge devant un état clinique satisfaisant.\nZonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche\nSuites opératoires simples\nAntalgiques simples, pansements tous les 2 jours par IDE et retrait du compressif demain\nEtat clinique de la patiente permettant un RAD le lendemain de la prise en charge chirurgicale",
+    "allergies": [
+      "Allergie : Aucune"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+        "Dans le cadre du dépistage organisé, réalisation d'un bilan sénologique."
+      ],
+      "Traitement habituel": [
+        "GAVISCON 1 sachet par repas si besoin",
+        "METFORMINE 500mg matin et soir"
+      ],
+      "Actes et examens": [
+        "À l'échographie, il est retrouvé une lésion de 12 mm sur le rayon de 02h00, à 5 cm du mamelon à gauche.",
+        "Pas d'anomalie des creux axillaires.",
+        "L'examen du sein controlatéral est sans particularité classé ACR2.",
+        "Microbiopsie réalisée retrouvant un carcinome canalaire infiltrant SBRII associé à du CCIS de bas grade.",
+        "RH 100% marquage intense.",
+        "Ki67 15%, HER2 score deux croix non amplifié",
+        "1 m 63 80 kg. Bonnet 100 B.",
+        "L'examen sénologique retrouve un empâtement en regard du quadrant supéro-interne avec un hématome présent.",
+        "Les aires ganglionnaires sont libres, l'examen du sein gauche est sans particularité."
+      ],
+      "Planification des soins": [
+        "Pansement sec à réaliser par IDE tous les 2 jours jusqu'à cicatrisation complète",
+        "Rendez-vous post-opératoire prévu le 25/10/2024"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Raymonde Thily, 57 ans, est hospitalisée dans le service de Gynécologie du 03/09/2024 au 04/09/2024.",
+      "Médicaux :",
+      "Diabète de type II.",
+      "Hernie hiatale.",
+      "Asthme.",
+      "Chirurgicaux :",
+      "PTG x2",
+      "Hernie ombilicale.",
+      "Hernie inguinale",
+      "Gynécologique-obstétricaux : Patiente G2 P1",
+      "1 fausse couche spontanée à la fin du premier trimestre de la grossesse",
+      "une grossesse obtenue par FIV de déroulement normal, accouchement par césarienne, il a 19 ans, allaitement artificiel.",
+      "Familiaux : Aucun",
+      "Tabagisme : néant.",
+      "Alcool : néant.",
+      "Stupéfiants : néant.",
+      "Activité physique : très modérée du fait de ses prothèses de genou.",
+      "Mode de vie : ancienne assistante maternelle en invalidité depuis 2020.",
+      "Mariée, bien entourée.",
+      "Signataire : Dr Paulette Bourg.",
+      "Retrait du compressif demain à J2",
+      "Consignes de reconsultation aux UGO"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : Aucune"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": "tous les 2 jours jusqu'à cicatrisation complète",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Pansement sec à réaliser par IDE tous les 2 jours jusqu'à cicatrisation complète"
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "25/10/2024",
+          "valeur": null,
+          "unite": null,
+          "date": "2024-10-25",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Rendez-vous post-opératoire prévu le 25/10/2024"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": null,
+      "coherente": null,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

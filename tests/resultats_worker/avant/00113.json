@@ -1,0 +1,120 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 113,
+  "entree": "9fd439cb38dd6b490084c98b205d0f17946a77003919c8ad31b79243d4678918",
+  "secondes": 101.433,
+  "appels": [
+    0.709,
+    1.02,
+    0.455,
+    0.599,
+    2.103,
+    0.999,
+    0.707,
+    0.406,
+    0.601,
+    4.621,
+    0.684,
+    2.105,
+    1.006,
+    5.937,
+    0.675,
+    0.372,
+    0.602,
+    2.22,
+    0.773,
+    3.413,
+    1.002,
+    0.537,
+    0.82,
+    2.152,
+    0.894,
+    0.555,
+    0.89,
+    3.082,
+    1.024,
+    4.001,
+    1.145,
+    23.404,
+    3.509,
+    0.638,
+    10.307,
+    4.053,
+    1.028,
+    3.889,
+    0.999,
+    0.507,
+    0.83,
+    4.859,
+    0.511,
+    0.785
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "-   Suites opératoires simples avec ablation de redon le 11/09/2025\n-   Cicatrice propre, présence d'une ecchymose, absence d'hématome ou de désunion\n-   Retour à domicile autorisé le 11/09/2025",
+    "allergies": [
+      "Antécédents médicaux, chirurgicaux, familiaux, allergies",
+      "-   Pas d'allergie"
+    ],
+    "prescriptions": [
+      {
+        "source": "LOVENOX 4000 UI : 1 injection par jour jusqu'au 15/09/2025 inclus",
+        "produit": "LOVENOX",
+        "duree_jours": null,
+        "dose": "4000 UI",
+        "rythme": "1 injection par jour",
+        "voie": null,
+        "condition": "jusqu'au 15/09/2025 inclus"
+      }
+    ],
+    "champs": {
+      "Actes et examens": [
+        "PTH droite 2022",
+        "cataracte",
+        "appendicectomie dans l'enfance",
+        "-   Pas de complication per opératoire (CF CRO)"
+      ],
+      "Motif": [
+        "-   Obstétricaux : G3P2 2 AVB",
+        "carcinome infiltrant type non spécifique du sein droit, RH+, HER2-, IP 35%",
+        "Rétractation du sein droit."
+      ],
+      "Traitement habituel": [
+        "traité par mastectomie totale avec RMI par prothèse rétropectorale + hormonothérapie",
+        "Traitement à l'entrée",
+        "Amlodipine, Atorvastatine, Letrozole",
+        "DOLIPRANE 1g : 1 toutes les 6h si douleurs",
+        "ACUPAN 30 mg : 1 toutes les 6h si douleurs",
+        "IDE à domicile pour Lovenox tous les jours"
+      ],
+      "Dispositif implantable": [
+        "Patiente de 77 ans porteuse d'une prothèse du sein droit rétro musculaire (reconstruction post cancer).",
+        "Indication de changement de prothèse +/- capsulectomie.",
+        "Conclusion : Changement de prothèse du sein droit sans complication"
+      ],
+      "Planification des soins": [
+        "IDE à domicile pour Lovenox tous les jours, et changement de pansement tous les 2 jours jusqu'à la consultation pansement de J10.",
+        "Consultation post-opératoire prévue le 14/10/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Madeleine Dubillot, 77 ans, est hospitalisée dans le service de Gynécologie du 07/09 au 11/09/2025.",
+      "Motif d'hospitalisation : changement de prothèse du sein droit",
+      "-   Médical : hypertension artérielle, hypercholestérolémie, surpoids (IMC 28)",
+      "Mode de vie : vit avec son mari, maison avec étage, 2 enfants dans la région et présents, autonome dans la vie quotidienne",
+      "Histoire de la maladie",
+      "Evolution dans le service",
+      "Traitement de sortie",
+      "Kinésithérapie",
+      "Signataire : Dr Zorica Payssot."
+    ],
+    "alertes": []
+  }
+}

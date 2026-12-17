@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 313,
+  "entree": "e4bd3d7b7aaebf3017d706982aadb351bf1df8d1f24f1747ef564e2aedcf07ce",
+  "secondes": 39.031,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T15:16:32.4743733Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"motif\": \"Prise en charge chirurgicale d'un carcinome canalaire infiltrant du sein gauche par mastectomie partielle avec curage axillaire.\",\n    \"cote\": \"gauche\",\n    \"allergies\": null,\n    \"conclusion\": \"Carcinome canalaire infiltrant du sein gauche ayant nécessitée une mastectomie partielle gauche avec curage axillaire. Hospitalisation marquée par une commotion cérébrale post-chute sans lésion intracrânienne. Suites simples.\",\n    \"controle\": \"11/12/2025\",\n    \"prescriptions\": [\n        {\n            \"nom\": \"PARACÉTAMOL\",\n            \"dose\": \"1 g\",\n            \"rythme\": \"×3/j si douleur\",\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"AMLODIPINE\",\n            \"dose\": \"5 mg\",\n            \"rythme\": \"j\",\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"PERINDOPRIL\",\n            \"dose\": \"4 mg\",\n            \"rythme\": \"j\",\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"Collyre oculaire\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": null,\n            \"condition\": null\n        }\n    ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 39030120800,
+    "load_duration": 5696400,
+    "prompt_eval_count": 2017,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 1959585000,
+    "eval_count": 342,
+    "eval_duration": 37010772000
+  }
+}

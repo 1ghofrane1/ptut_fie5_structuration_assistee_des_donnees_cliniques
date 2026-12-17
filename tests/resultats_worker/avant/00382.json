@@ -1,0 +1,152 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 382,
+  "entree": "33b16f9ac50f638cf83bce028ed4b21d6053b517709d23944b7f0793d387c458",
+  "secondes": 141.498,
+  "appels": [
+    0.682,
+    1.013,
+    0.464,
+    0.657,
+    3.388,
+    0.661,
+    0.518,
+    0.668,
+    2.092,
+    0.761,
+    3.692,
+    0.689,
+    3.229,
+    0.972,
+    2.942,
+    0.951,
+    3.176,
+    1.081,
+    2.66,
+    0.805,
+    2.214,
+    0.797,
+    7.373,
+    0.558,
+    0.79,
+    3.369,
+    0.984,
+    3.021,
+    0.947,
+    2.824,
+    1.056,
+    2.219,
+    0.812,
+    4.608,
+    0.682,
+    3.618,
+    2.648,
+    0.811,
+    2.633,
+    0.782,
+    4.146,
+    0.643,
+    2.182,
+    0.745,
+    3.833,
+    0.653,
+    0.362,
+    0.682,
+    2.175,
+    0.726,
+    0.47,
+    0.771,
+    2.488,
+    0.781,
+    4.258,
+    0.668,
+    16.325,
+    9.03,
+    3.711,
+    1.05,
+    0.513,
+    0.787,
+    0.344,
+    0.655,
+    4.148,
+    0.498,
+    0.858,
+    4.142
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Vit avec son conjoint dans une maison avec 1 étage.\n-   Les suites opératoires ont été simples",
+    "allergies": [
+      "-   Allergies : 0"
+    ],
+    "prescriptions": [
+      {
+        "source": "-   SERESTA 10mg",
+        "produit": "SERESTA",
+        "duree_jours": null,
+        "dose": "10mg",
+        "rythme": null,
+        "voie": null,
+        "condition": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "-   Médicaux : syndrome anxieux généralisé",
+        "Mode de vie G3P3, 3 AVB.",
+        "Patiente de 62 ans, présentant un carcinome mammaire gauche.",
+        "Rétraction mamelonnaire en juin 2025.",
+        "Mammographie/échographie du 27/06/2025 : lésion tissulaire rétro-mamelonnaire gauche de 3-4 cm.",
+        "Plusieurs adénopathies axillaires gauches.",
+        "Cliniquement, tumeur de 4 cm rétro-aréolaire de la jonction des quadrants internes gauches avec rétraction mamelonnaire."
+      ],
+      "Actes et examens": [
+        "-   Chirurgicaux : annexectomie droite pour torsion ovarienne avec kyste de 10cm bénin en 2005",
+        "ACR5.",
+        "Microbiopsies mammaires et axillaires : carcinome infiltrant TNS SBR3 / RH +/ HER2 surexprimé / Ki67 à 45 % / N+",
+        "Bilan d'extension : négatif.",
+        "Pose de clip intra-tumoral.",
+        "Chimiothérapie première : 6 cures PERJETA-TRASTUZUMAB --DOCETAXEL -- CARBOPLATINE.",
+        "Chirurgie validée en RCP.",
+        "Repérage radiologique la veille de l'intervention permettant de placer un fil métallique au niveau du clip intra-tumoral.",
+        "Examen clinique :",
+        "-   Palpation abdominale ASDI",
+        "-   Examen cardiopulmonaire sans particularité",
+        "-   Retrait du redon à J3",
+        "Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire, intervention non incidentée."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée",
+        "- Antalgiques : doliprane, ketoprofene, acupan"
+      ],
+      "Portage BMR ou BHRe": [
+        "-   Bio à J1 : Hb 12,1 g/dL, leucocytes 10,1 G/L, plaquettes 289 G/L"
+      ],
+      "Planification des soins": [
+        "Rendez-vous post-opératoire fixé au 10/11/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Suzanne Khalikova, 62 ans, est hospitalisée dans le service de Gynécologie du 12/10/2025 au 16/10/2025.",
+      "Motif d'hospitalisation : Mastectomie partielle gauche avec exérèse de la plaque aréolo-mamelonnaire et curage axillaire",
+      "Antécédents",
+      "-   Familiaux : hypercholestérolémie chez la mère et le père",
+      "Histoire de la maladie",
+      "-   Constantes : apyrétique (37,1 °C), normotendue (138/87 mmHg, 85 bpm)",
+      "Evolution dans le service",
+      "Traitement de sortie",
+      "La patiente a pu quitter le service le 16/10/2025 avec une prescription de :",
+      "- Soins locaux par IDE",
+      "Conclusion",
+      "Signataire : Dr Mouloud Donneadieu."
+    ],
+    "alertes": []
+  }
+}

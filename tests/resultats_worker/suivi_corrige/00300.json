@@ -1,0 +1,77 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 300,
+  "entree": "3d75c131751a4e1abc56162cb312c7f1dcbce37cb0482b983065c8f6e49a3e8e",
+  "secondes": 5.198,
+  "appels": [
+    3.879,
+    1.316
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Cerqueira présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nLe retrait du pansement compressif à J2 retrouve un sein ainsi qu'un creux axillaire souples, sans collection ni hématome en regard. Les cicatrices sont fines et non inflammatoires. Le drain de redon donne une quantité non inquiétante de liquide sérosanglant, il sera retiré lorsque sa production sera inférieure à 20cc par 24h.\nDevant cette bonne évolution, nous autorisons Mme Cerqueira à regagner son domicile le 06/12, soit à J3 de son intervention.\nTumorectomie et curage axillaire pour CLI du QSE droit, N+. RAD à J3, suites simples.",
+    "allergies": [
+      "Allergie : PENICILLINE"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "tumorectomie et curage axillaire droit",
+        "Patiente de 77 ans, chez qui a été découvert un CLI de grade 1, RH+, Ki67 à 5%, HER2-, N+ de 12mm se situant dans le QSE du sein droit."
+      ],
+      "Traitement habituel": [
+        "CACIT VIT D3"
+      ],
+      "Actes et examens": [
+        "On programme donc une tumorectomie avec curage axillaire droits."
+      ],
+      "Planification des soins": [
+        "Soins IDE à domicile"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Marie Cerqueira do lago, 77 ans, est hospitalisée dans le service de Gynécologie du 03/12 au 06/12 .",
+      "Médicaux : ostéoporose sous supplémentation vitaminocalcique simple",
+      "Chirurgicaux : hystéroscopie diagnostique",
+      "Gynéco-obstétricaux : G3P1 (1 AVB, 1 GEU, 1 IVG)",
+      "Mode de vie : ancienne travailleuse sociale",
+      "Signataire : Dr Henri Borel.",
+      "Poursuite traitement personnel",
+      "Antalgiques de palier 1"
+    ],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+      {
+        "statut": "confirmée",
+        "citation": "Allergie : PENICILLINE"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins infirmiers",
+        "intervenant": "IDE",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins IDE à domicile"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": null
+  }
+}

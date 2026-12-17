@@ -1,0 +1,106 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 54,
+  "entree": "aa05afc4111f07a72da52f0357ffb31b09ed66e247c1120054bf5fd819f54470",
+  "secondes": 10.084,
+  "appels": [
+    6.876,
+    3.205
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Cf comptes-rendus opératoire et histologique ci-joint.\nSuites opératoires simples.\nAblation des pansements compressifs et des drains à 48h en post opératoire\nPansements propres\nSeins souples et indolores\nSortie d'hospitalisation à J4 devant un état clinique satisfaisant\nChangement bilatéral de prothèses mammaires présentant une coque péri-prothétique avec rétraction prothétique après mastectomie reconstruction mammaire immédiate bilatérale par prothèse, dans le cadre d'une mutation CDH1.\nSuites opératoires simples\nRAD avec 4 jours d'hospitalisation avec antalgiques simples, pansements par IDE /48h, consignes de reconsultation aux UGO et consultation post opératoire prévue",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "Ordonnance traitement antalgique post-opératoire par PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Changement de prothèse bilatérale",
+        "Survenue après MRMI bilatérale pour mutation CDH1 d'une coque péri-prothétique de type T4, rétractant les prothèses et responsable d'une luxation en interne avec des douleurs."
+      ],
+      "Traitement habituel": [
+        "Aucun"
+      ],
+      "Actes et examens": [
+        "Intervention chirurgicale réalisée le : 04/09"
+      ],
+      "Planification des soins": [
+        "Ordonnance contention mammaire",
+        "Ordonnance soins infirmiers post-opératoires tous les 48h jusqu'à cicatrisation complète",
+        "Rendez-vous post-opératoire prévu auprès du Dr BARDET le 16/09/2020"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Sylvia Loiseau, 22 ans, est hospitalisée dans le service de Gynécologie du 04/09/2020 au 07/09/2020 .",
+      "Aucun",
+      "En études en école de commerce",
+      "Vit chez ses parents",
+      "Signataire : Dr May Bardet."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins infirmiers",
+        "intervenant": "infirmier",
+        "lieu": null,
+        "frequence": "tous les 48h jusqu'à cicatrisation complète",
+        "echeance": null,
+        "statut": "Prescrit",
+        "source": "Ordonnance soins infirmiers post-opératoires tous les 48h jusqu'à cicatrisation complète"
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": "Dr BARDET",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "16/09/2020",
+          "valeur": null,
+          "unite": null,
+          "date": "2020-09-16",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Rendez-vous post-opératoire prévu auprès du Dr BARDET le 16/09/2020"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "bilatéral",
+      "acte": null,
+      "coherente": null,
+      "opere": "bilatéral"
+    },
+    "date_acte": {
+      "texte": "04/09",
+      "valeur": null,
+      "unite": null,
+      "date": "--09-04",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "6004cb522da1b57150d076ff9b1a0d33ffc2ec893e1675062e82c35067730c20"
+  },
+  "document": 55,
+  "entree": "03ed9c21210ff4f832919cfb7942a4810a59141a3ce32f50584268fce6c9c9c0",
+  "secondes": 17.739,
+  "appels": [
+    8.107,
+    9.597
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples.\nGestion antalgique sans particularité au décours du geste\nCicatrice sans particularité à J1.\nSortie autorisée le lendemain de l'intervention.\nmastectomie partielle droite dans un contexte de carcinome lobulaire in situ. Suites opératoires sans particularité.",
+    "allergies": [
+      "Allergie : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g : 1 cp x 4 par jour si douleurs pendant 10 jours",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": "1 cp",
+        "rythme": "x 4 par jour",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": 10
+      },
+      {
+        "source": "CLOPIDOGREL : reprise dès le 04/10/2025",
+        "produit": "CLOPIDOGREL",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "ENALAPRIL",
+        "produit": "ENALAPRIL",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "ATORVASTATINE",
+        "produit": "ATORVASTATINE",
+        "dose": null,
+        "quantite": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 60 ans suivie dans le cadre d'un cancer du sein droit de type lobulaire in situ, découvert dans le cadre du dépistage."
+      ],
+      "Traitement habituel": [
+        "CLOPIDOGREL : arrêt le 29/09/2025",
+        "KARDEGIC 75 mg, jusqu'à la veille de l'intervention",
+        "ENALAPRIL",
+        "ATORVASTATINE"
+      ],
+      "Actes et examens": [
+        "Sur le plan radiologique : lésion de 10 mm sur le rayon de 10 heures ; cliniquement non palpable. Sur le plan anatomopathologique : récepteurs hormonaux positifs, Her2 négatif, Ki67 10% sans composante infiltrante associée.",
+        "Indication à la réalisation d'une mastectomie partielle droite après repérage radiologique.",
+        "Chirurgie programmée réalisée le 03/10/2025, sous anesthésie générale : mastectomie partielle droite, sans complication."
+      ],
+      "Planification des soins": [
+        "Un rendez-vous post-opératoire est prévu le 15/10/2025 à 11h15."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Nazia Claudinot, 60 ans, est hospitalisée dans le service de Gynécologie du 02/10/2025 au 04/10/2025.",
+      "AVC ischémique en 2024",
+      "Hypertension artérielle",
+      "Hypercholestérolémie",
+      "Cholecystectomie en 1990",
+      "G3P3, 3 AVB. Ménopause à 50 ans, pas de traitement hormonal substitutif",
+      "non connu",
+      "Mode de vie : enseignante à la retraite, vit avec son mari. Autonome pour tous les gestes de la vie quotidienne.",
+      "Signataire : Dr Therese Longerinas.",
+      "Antalgiques usuels :"
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "message": "CLOPIDOGREL : date de début ou de reprise à vérifier.",
+        "sources": [
+          "CLOPIDOGREL : reprise dès le 04/10/2025"
+        ]
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergie : non connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "15/10/2025 à 11h15",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-10-15",
+          "heure": "11:15",
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Rendez-vous confirmé",
+        "source": "Un rendez-vous post-opératoire est prévu le 15/10/2025 à 11h15."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": null
+  }
+}

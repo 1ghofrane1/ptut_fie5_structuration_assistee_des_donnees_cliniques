@@ -39,7 +39,7 @@ await vm.runInContext(`(async()=>{
     assert.equal(meds[0].value[0],'paracétamol');
     assert.equal(meds[0].value[4],'3 jours');
     assert.ok(rows.find(r=>r.name==='Synthèse du séjour').value.includes('simples'));
-    assert.ok(rows.find(r=>r.name==='Planification des soins').value.includes('dix jours'));
+    assert.ok(rows.some(r=>printValue(r).includes('dix jours')));
   }else{
     assert.equal(meds[1].value[4],'');
     meds[1].value[4]='3';

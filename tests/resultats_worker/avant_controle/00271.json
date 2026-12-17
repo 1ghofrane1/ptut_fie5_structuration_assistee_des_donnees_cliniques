@@ -1,0 +1,128 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 271,
+  "entree": "c0a439acf953d77c3cf8a7cc51733d8682888eb898ce204894fc94cc12998c53",
+  "secondes": 106.767,
+  "appels": [
+    0.648,
+    0.974,
+    0.454,
+    0.603,
+    0.442,
+    0.664,
+    1.594,
+    0.733,
+    2.413,
+    0.973,
+    2.809,
+    1.007,
+    3.347,
+    0.968,
+    0.49,
+    0.824,
+    2.589,
+    0.805,
+    0.474,
+    0.869,
+    4.051,
+    0.658,
+    0.439,
+    0.645,
+    4.416,
+    0.638,
+    3.459,
+    0.62,
+    3.567,
+    0.93,
+    0.495,
+    0.797,
+    3.656,
+    0.967,
+    2.209,
+    0.818,
+    0.63,
+    1.025,
+    16.915,
+    2.11,
+    0.75,
+    3.086,
+    0.617,
+    9.089,
+    3.918,
+    0.92,
+    9.941,
+    3.233,
+    1.034,
+    0.58,
+    0.867
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires :\n-   Cicatrices saines.",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "-   PARACETAMOL 1g : 1 cp x 4 / jour pendant 10 jours si douleurs",
+        "produit": "PARACETAMOL",
+        "duree_jours": 10,
+        "dose": "1g",
+        "rythme": "1 cp x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs"
+      },
+      {
+        "source": "-   ACUPAN 30 mg : 1 cp x 3 / jour pendant 5 jours si douleurs persistantes.",
+        "produit": "ACUPAN",
+        "duree_jours": 5,
+        "dose": "30 mg",
+        "rythme": "1 cp x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs persistantes"
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Motif d'hospitalisation : chirurgie programmée",
+        "-   Médicaux : obésité",
+        "Patiente âgée de 32 ans suivie dans le cadre d'une hypertrophie mammaire bilatérale symptomatique éligible à une prise en charge chirurgicale de type mastoplastie bilatérale de réduction.",
+        "-   Nausées et vomissements à J1 de l'intervention gênant la reprise de l'alimentation.",
+        "Antalgie simple :"
+      ],
+      "Actes et examens": [
+        "-   Chirurgicaux : amygdalectomie",
+        "Test HPV récent en 09/2025 : négatif",
+        "Chirurgie programmée le 03/12/2025 sous anesthésie générale : mastoplastie bilatérale de réduction, sans complication.",
+        "-   Hb de contrôle : 11,8 g/dL (vs 12,5 g/dL en préopératoire)",
+        "Conclusion : mastoplastie bilatérale de réduction sans complication."
+      ],
+      "Traitement habituel": [
+        "-   Gynéco-obstétricaux : G0P0, sous OPTIMIZETTE.",
+        "Traitement à l'entrée : aucun",
+        "-   Antalgie satisfaisante sous Paracetamol + AINS."
+      ],
+      "Planification des soins": [
+        "Soins de réfection de pansement tous les 2 jours par IDE à domicile jusqu'à cicatrisation complète.",
+        "Consultation post-opératoire prévue le 05/01/2026."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Marie-marthe Peyrichout, 32 ans, est hospitalisée dans le service de Gynécologie du 03/12/2025 au 05/12/2025.",
+      "Antécédents :",
+      "Mode de vie : en couple, enseignante.",
+      "Histoire de la maladie :",
+      "Evolution dans le service",
+      "Introduction d'un traitement symptomatique.",
+      "Sortie autorisée le 05/12/2025.",
+      "Traitement de sortie",
+      "Signataire : Dr Dominique Beurdouche."
+    ],
+    "alertes": []
+  }
+}

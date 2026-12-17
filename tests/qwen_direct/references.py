@@ -35,7 +35,7 @@ CAS = {
         rx('ACUPAN','30 mg','x 3 / jour','5 jours','si douleurs persistantes')])
 }
 
-def documents():
+def documents(numeros=CAS):
     if not ARCHIVE.exists():
         url = f'https://huggingface.co/datasets/HealthDataHub/PARHAF/resolve/{REV}/standalone/data.zip'
         with urlopen(url,timeout=120) as r:
@@ -47,7 +47,7 @@ def documents():
     if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()!=SHA:
         raise ValueError('Empreinte PARHAF incorrecte')
     with ZipFile(ARCHIVE) as z:
-        return {i:z.read(f'GYNECOLOGIE/GYNECOLOGIE-{i:05d}_CRH.txt').decode('utf-8-sig') for i in CAS}
+        return {i:z.read(f'GYNECOLOGIE/GYNECOLOGIE-{i:05d}_CRH.txt').decode('utf-8-sig') for i in numeros}
 
 def annoter():
     refs={}

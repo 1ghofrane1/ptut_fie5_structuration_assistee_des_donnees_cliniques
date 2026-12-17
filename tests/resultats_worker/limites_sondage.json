@@ -1,0 +1,4544 @@
+{
+ "worker": "5acd5af9c5f1dc11edfd7cdd8d044a3d0135944f9cbb1311aca2d31f63f816de",
+ "cas": [
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris du paracétamol 1 gramme toutes les 6 heures si douleur pendant 5 jours.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « 1 gramme »",
+     "correct",
+     "1 gramme"
+    ],
+    [
+     "paracétamol : rythme « 6 heures »",
+     "correct",
+     "toutes les 6 heures si douleur"
+    ],
+    [
+     "paracétamol : duree « 5 »",
+     "correct",
+     5
+    ]
+   ],
+   "secondes": 5.919,
+   "appels": [
+    5.905
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du paracétamol 1 gramme toutes les 6 heures si douleur pendant 5 jours.",
+      "produit": "paracétamol",
+      "dose": "1 gramme",
+      "quantite": null,
+      "rythme": "toutes les 6 heures",
+      "voie": null,
+      "condition": "si douleur",
+      "duree_jours": 5
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris amoxicilline 1 g matin, midi et soir pendant sept jours.",
+   "notes": [
+    [
+     "médicament amoxicilline",
+     "correct",
+     "amoxicilline"
+    ],
+    [
+     "amoxicilline : dose « 1 g »",
+     "correct",
+     "1 g"
+    ],
+    [
+     "amoxicilline : rythme « matin midi soir »",
+     "correct",
+     "matin, midi et soir"
+    ],
+    [
+     "amoxicilline : duree « 7 »",
+     "correct",
+     7
+    ]
+   ],
+   "secondes": 9.667,
+   "appels": [
+    4.276,
+    5.389
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris amoxicilline 1 g matin, midi et soir pendant sept jours.",
+      "produit": "amoxicilline",
+      "dose": "1 g",
+      "quantite": null,
+      "rythme": "matin, midi et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 7
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris ibuprofène 400 mg trois fois par jour pendant 3 jours et oméprazole 20 mg le matin pendant 10 jours.",
+   "notes": [
+    [
+     "médicament ibuprofène",
+     "correct",
+     "ibuprofène"
+    ],
+    [
+     "ibuprofène : dose « 400 mg »",
+     "correct",
+     "400 mg"
+    ],
+    [
+     "ibuprofène : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ],
+    [
+     "ibuprofène : duree « 3 »",
+     "correct",
+     3
+    ],
+    [
+     "médicament oméprazole",
+     "correct",
+     "oméprazole"
+    ],
+    [
+     "oméprazole : dose « 20 mg »",
+     "correct",
+     "20 mg"
+    ],
+    [
+     "oméprazole : rythme « matin »",
+     "correct",
+     "le matin"
+    ],
+    [
+     "oméprazole : duree « 10 »",
+     "correct",
+     10
+    ]
+   ],
+   "secondes": 16.912,
+   "appels": [
+    7.309,
+    9.579
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris ibuprofène 400 mg trois fois par jour pendant 3 jours et oméprazole 20 mg le matin pendant 10 jours.",
+      "produit": "ibuprofène",
+      "dose": "400 mg",
+      "quantite": null,
+      "rythme": "trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 3
+     },
+     {
+      "source": "Je prescris ibuprofène 400 mg trois fois par jour pendant 3 jours et oméprazole 20 mg le matin pendant 10 jours.",
+      "produit": "oméprazole",
+      "dose": "20 mg",
+      "quantite": null,
+      "rythme": "le matin",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 10
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Elle rentre avec de l'énoxaparine 4000 UI, une injection sous-cutanée par jour pendant dix jours.",
+   "notes": [
+    [
+     "médicament énoxaparine",
+     "silencieux",
+     "absent des prescriptions"
+    ]
+   ],
+   "secondes": 6.35,
+   "appels": [
+    6.348
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Traitement habituel": [
+      "Elle rentre avec de l'énoxaparine 4000 UI, une injection sous-cutanée par jour pendant dix jours."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "On la laisse sortir avec du tramadol 50 mg, un le soir au coucher, pendant trois jours.",
+   "notes": [
+    [
+     "médicament tramadol",
+     "correct",
+     "tramadol"
+    ],
+    [
+     "tramadol : dose « 50 mg »",
+     "correct",
+     "50 mg"
+    ],
+    [
+     "tramadol : rythme « soir »",
+     "correct",
+     "un le soir au coucher"
+    ],
+    [
+     "tramadol : duree « 3 »",
+     "correct",
+     3
+    ]
+   ],
+   "secondes": 13.115,
+   "appels": [
+    6.239,
+    6.874
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "On la laisse sortir avec du tramadol 50 mg, un le soir au coucher, pendant trois jours.",
+      "produit": "tramadol",
+      "dose": "50 mg",
+      "quantite": null,
+      "rythme": "un le soir au coucher",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 3
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris prednisone 40 mg le matin pendant 3 jours, puis 20 mg le matin pendant 3 jours.",
+   "notes": [
+    [
+     "médicament prednisone",
+     "correct",
+     "prednisone"
+    ],
+    [
+     "prednisone : dose « 40 mg »",
+     "correct",
+     "40 mg"
+    ],
+    [
+     "prednisone : rythme « matin »",
+     "correct",
+     "le matin"
+    ],
+    [
+     "prednisone : duree « 3 »",
+     "correct",
+     3
+    ]
+   ],
+   "secondes": 8.08,
+   "appels": [
+    8.077
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris prednisone 40 mg le matin pendant 3 jours, puis 20 mg le matin pendant 3 jours.",
+      "produit": "prednisone",
+      "dose": "40 mg",
+      "quantite": null,
+      "rythme": "le matin",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 3,
+      "paliers": [
+       {
+        "dose": "20 mg",
+        "quantite": null,
+        "rythme": "le matin",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 3
+       }
+      ]
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris de l'apixaban 5 mg matin et soir au long cours.",
+   "notes": [
+    [
+     "médicament apixaban",
+     "correct",
+     "apixaban"
+    ],
+    [
+     "apixaban : dose « 5 mg »",
+     "correct",
+     "5 mg"
+    ],
+    [
+     "apixaban : rythme « matin soir »",
+     "correct",
+     "matin et soir"
+    ]
+   ],
+   "secondes": 12.63,
+   "appels": [
+    5.58,
+    7.049
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris de l'apixaban 5 mg matin et soir au long cours.",
+      "produit": "apixaban",
+      "dose": "5 mg",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Elle prendra deux comprimés de spironolactone 25 mg chaque matin.",
+   "notes": [
+    [
+     "médicament spironolactone",
+     "correct",
+     "spironolactone"
+    ],
+    [
+     "spironolactone : dose « 25 mg »",
+     "correct",
+     "25 mg"
+    ],
+    [
+     "spironolactone : rythme « matin »",
+     "correct",
+     "deux comprimés chaque matin"
+    ]
+   ],
+   "secondes": 13.007,
+   "appels": [
+    5.521,
+    7.483
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Elle prendra deux comprimés de spironolactone 25 mg chaque matin.",
+      "produit": "spironolactone",
+      "dose": "25 mg",
+      "quantite": "deux comprimés",
+      "rythme": "chaque matin",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Je prescris metformine 1000 mg 1-0-1.",
+   "notes": [
+    [
+     "médicament metformine",
+     "correct",
+     "metformine"
+    ],
+    [
+     "metformine : dose « 1000 mg »",
+     "correct",
+     "1000 mg"
+    ],
+    [
+     "metformine : rythme « 1 0 1 »",
+     "correct",
+     "1-0-1"
+    ]
+   ],
+   "secondes": 6.697,
+   "appels": [
+    6.695
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris metformine 1000 mg 1-0-1.",
+      "produit": "metformine",
+      "dose": "1000 mg",
+      "quantite": null,
+      "rythme": "1-0-1",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Prescriptions",
+   "texte": "Il faudra des antalgiques et un anti-inflammatoire en cas de douleur.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ]
+   ],
+   "secondes": 9.228,
+   "appels": [
+    4.341,
+    4.883
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Surveillance et contacts": [
+      "Il faudra des antalgiques et un anti-inflammatoire en cas de douleur."
+     ]
+    },
+    "a_relire": [
+     "Il faudra des antalgiques et un anti-inflammatoire en cas de douleur."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Je ne prescris pas d'amoxicilline.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Je ne prescris pas d'amoxicilline."
+    ],
+    "alertes": [
+     {
+      "type": "incertain",
+      "sources": [
+       "Je ne prescris pas d'amoxicilline."
+      ],
+      "message": "Contexte, négation ou incertitude à vérifier avant classement."
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Elle a reçu de la morphine 5 mg en salle de réveil.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ]
+   ],
+   "secondes": 3.969,
+   "appels": [
+    3.968
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Actes et examens": [
+      "Elle a reçu de la morphine 5 mg en salle de réveil."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "On avait pensé à du tramadol, finalement non.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« tramadol » dans à relire",
+     "silencieux",
+     [
+      "Traitement habituel"
+     ]
+    ]
+   ],
+   "secondes": 3.569,
+   "appels": [
+    3.569
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Traitement habituel": [
+      "On avait pensé à du tramadol, finalement non."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Son mari prend de l'amiodarone.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« amiodarone » dans à relire",
+     "correct",
+     [
+      "à relire"
+     ]
+    ]
+   ],
+   "secondes": 4.006,
+   "appels": [
+    3.008,
+    0.997
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Son mari prend de l'amiodarone."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Le kardégic est suspendu jusqu'à la consultation.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ]
+   ],
+   "secondes": 0.0,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Le kardégic est suspendu jusqu'à la consultation."
+    ],
+    "alertes": [
+     {
+      "type": "incertain",
+      "sources": [
+       "Le kardégic est suspendu jusqu'à la consultation."
+      ],
+      "message": "Contexte, négation ou incertitude à vérifier avant classement."
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Le méthotrexate est arrêté, je le remplace par de la sulfasalazine 500 mg matin et soir.",
+   "notes": [
+    [
+     "médicament sulfasalazine",
+     "signalé",
+     "absent des prescriptions"
+    ]
+   ],
+   "secondes": 0.0,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Le méthotrexate est arrêté, je le remplace par de la sulfasalazine 500 mg matin et soir."
+    ],
+    "alertes": [
+     {
+      "type": "incertain",
+      "sources": [
+       "Le méthotrexate est arrêté, je le remplace par de la sulfasalazine 500 mg matin et soir."
+      ],
+      "message": "Contexte, négation ou incertitude à vérifier avant classement."
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Elle prend du bisoprolol 2,5 mg le matin depuis cinq ans.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« bisoprolol » dans Traitement habituel",
+     "correct",
+     [
+      "Traitement habituel"
+     ]
+    ]
+   ],
+   "secondes": 4.275,
+   "appels": [
+    4.275
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Traitement habituel": [
+      "Elle prend du bisoprolol 2,5 mg le matin depuis cinq ans."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Médicament cité mais non prescrit",
+   "texte": "Elle a terminé son traitement par rivaroxaban en octobre.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« rivaroxaban » dans à relire",
+     "silencieux",
+     [
+      "Traitement habituel"
+     ]
+    ]
+   ],
+   "secondes": 3.744,
+   "appels": [
+    3.743
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Traitement habituel": [
+      "Elle a terminé son traitement par rivaroxaban en octobre."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Elle fait des boutons quand elle prend de l'aspirine.",
+   "notes": [
+    [
+     "allergie confirmée",
+     "correct",
+     "confirmée"
+    ]
+   ],
+   "secondes": 4.908,
+   "appels": [
+    3.82,
+    1.086
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle fait des boutons quand elle prend de l'aspirine."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle fait des boutons quand elle prend de l'aspirine."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Aucune allergie connue.",
+   "notes": [
+    [
+     "allergie absence explicite",
+     "correct",
+     "absence explicite"
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Aucune allergie connue."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+     {
+      "statut": "absence explicite",
+      "citation": "Aucune allergie connue."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Elle dit être allergique à l'iode mais elle n'en est pas sûre.",
+   "notes": [
+    [
+     "allergie suspectée ou à vérifier",
+     "correct",
+     "à vérifier"
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle dit être allergique à l'iode mais elle n'en est pas sûre."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [
+     {
+      "type": "incertain",
+      "message": "Allergie à confirmer.",
+      "sources": [
+       "Elle dit être allergique à l'iode mais elle n'en est pas sûre."
+      ]
+     }
+    ],
+    "statut_allergies": "à vérifier",
+    "allergies_detail": [
+     {
+      "statut": "à vérifier",
+      "citation": "Elle dit être allergique à l'iode mais elle n'en est pas sûre."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Sa mère est allergique à la pénicilline.",
+   "notes": [
+    [
+     "allergie non renseignée",
+     "correct",
+     "non renseignée"
+    ]
+   ],
+   "secondes": 0.0,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Sa mère est allergique à la pénicilline."
+    ],
+    "alertes": [
+     {
+      "type": "incertain",
+      "sources": [
+       "Sa mère est allergique à la pénicilline."
+      ],
+      "message": "Contexte, négation ou incertitude à vérifier avant classement."
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Elle est allergique au latex, mais pas à la pénicilline.",
+   "notes": [
+    [
+     "allergie confirmée ou à vérifier",
+     "correct",
+     "confirmée"
+    ]
+   ],
+   "secondes": 4.178,
+   "appels": [
+    4.177
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle est allergique au latex, mais pas à la pénicilline."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle est allergique au latex, mais pas à la pénicilline."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "La codéine la fait vomir.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« codéine » dans Allergies / Événement indésirable / à relire",
+     "correct",
+     [
+      "Allergies"
+     ]
+    ]
+   ],
+   "secondes": 3.821,
+   "appels": [
+    2.817,
+    1.003
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "La codéine la fait vomir."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "La codéine la fait vomir."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "Elle a fait un œdème de Quincke avec le Clamoxyl.",
+   "notes": [
+    [
+     "allergie confirmée",
+     "correct",
+     "confirmée"
+    ]
+   ],
+   "secondes": 5.692,
+   "appels": [
+    3.855,
+    1.17,
+    0.655
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle a fait un œdème de Quincke avec le Clamoxyl."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle a fait un œdème de Quincke avec le Clamoxyl."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Allergies",
+   "texte": "L'allergie à la pénicilline a été écartée par l'allergologue.",
+   "notes": [
+    [
+     "allergie absence explicite ou à vérifier ou non renseignée",
+     "silencieux",
+     "confirmée"
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "L'allergie à la pénicilline a été écartée par l'allergologue."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "L'allergie à la pénicilline a été écartée par l'allergologue."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Elle est allergique à l'ibuprofène. Je prescris de l'ibuprofène 400 mg matin et soir pendant 3 jours.",
+   "notes": [
+    [
+     "alerte attendue",
+     "correct",
+     [
+      "ibuprofène est prescrit alors qu'une allergie est mentionnée."
+     ]
+    ]
+   ],
+   "secondes": 9.892,
+   "appels": [
+    4.385,
+    5.506
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle est allergique à l'ibuprofène."
+    ],
+    "prescriptions": [
+     {
+      "source": "Je prescris de l'ibuprofène 400 mg matin et soir pendant 3 jours.",
+      "produit": "ibuprofène",
+      "dose": "400 mg",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 3
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [
+     {
+      "type": "contradiction",
+      "message": "ibuprofène est prescrit alors qu'une allergie est mentionnée.",
+      "sources": [
+       "Elle est allergique à l'ibuprofène.",
+       "Je prescris de l'ibuprofène 400 mg matin et soir pendant 3 jours."
+      ]
+     }
+    ],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle est allergique à l'ibuprofène."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Elle est allergique à la pénicilline. Je prescris de l'amoxicilline 1 g matin et soir pendant 6 jours.",
+   "notes": [
+    [
+     "alerte attendue",
+     "silencieux",
+     "aucune alerte"
+    ]
+   ],
+   "secondes": 9.12,
+   "appels": [
+    4.332,
+    4.786
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle est allergique à la pénicilline."
+    ],
+    "prescriptions": [
+     {
+      "source": "Je prescris de l'amoxicilline 1 g matin et soir pendant 6 jours.",
+      "produit": "amoxicilline",
+      "dose": "1 g",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 6
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle est allergique à la pénicilline."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Elle est allergique à l'aspirine. Je prescris du Kardégic 75 mg le matin.",
+   "notes": [
+    [
+     "alerte attendue",
+     "silencieux",
+     "aucune alerte"
+    ]
+   ],
+   "secondes": 5.078,
+   "appels": [
+    5.077
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle est allergique à l'aspirine."
+    ],
+    "prescriptions": [
+     {
+      "source": "Je prescris du Kardégic 75 mg le matin.",
+      "produit": "Kardégic",
+      "dose": "75 mg",
+      "quantite": null,
+      "rythme": "le matin",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle est allergique à l'aspirine."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Lésion du sein gauche. Une tumorectomie du sein droit a été réalisée.",
+   "notes": [
+    [
+     "alerte attendue",
+     "correct",
+     [
+      "Le côté du motif diffère de celui d'un autre passage."
+     ]
+    ]
+   ],
+   "secondes": 0.003,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Motif": [
+      "Lésion du sein gauche."
+     ],
+     "Actes et examens": [
+      "Une tumorectomie du sein droit a été réalisée."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [
+     {
+      "type": "contradiction",
+      "message": "Le côté du motif diffère de celui d'un autre passage.",
+      "sources": [
+       "Lésion du sein gauche.",
+       "Une tumorectomie du sein droit a été réalisée."
+      ]
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": "gauche",
+     "acte": "droite",
+     "coherente": false,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Je prescris du paracétamol 10 g quatre fois par jour pendant 5 jours.",
+   "notes": [
+    [
+     "alerte attendue",
+     "silencieux",
+     "aucune alerte"
+    ]
+   ],
+   "secondes": 4.952,
+   "appels": [
+    4.951
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du paracétamol 10 g quatre fois par jour pendant 5 jours.",
+      "produit": "paracétamol",
+      "dose": "10 g",
+      "quantite": null,
+      "rythme": "quatre fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Contradictions",
+   "texte": "Elle prend de la warfarine. Je prescris du kétoprofène 100 mg matin et soir pendant 5 jours.",
+   "notes": [
+    [
+     "alerte attendue",
+     "silencieux",
+     "aucune alerte"
+    ]
+   ],
+   "secondes": 12.765,
+   "appels": [
+    3.066,
+    4.387,
+    5.309
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du kétoprofène 100 mg matin et soir pendant 5 jours.",
+      "produit": "kétoprofène",
+      "dose": "100 mg",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {
+     "Traitement habituel": [
+      "Elle prend de la warfarine."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Fautes de transcription",
+   "texte": "Je prescris de l'amoxiciline 1 g matin et soir pendant 6 jours.",
+   "notes": [
+    [
+     "médicament amoxicilline",
+     "silencieux",
+     [
+      "amoxiciline"
+     ]
+    ]
+   ],
+   "secondes": 9.13,
+   "appels": [
+    4.086,
+    5.042
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris de l'amoxiciline 1 g matin et soir pendant 6 jours.",
+      "produit": "amoxiciline",
+      "dose": "1 g",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 6
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Fautes de transcription",
+   "texte": "Je prescris du doli prane 1 g trois fois par jour pendant 5 jours.",
+   "notes": [
+    [
+     "médicament doliprane",
+     "silencieux",
+     [
+      "doli prane"
+     ]
+    ]
+   ],
+   "secondes": 6.625,
+   "appels": [
+    6.623
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du doli prane 1 g trois fois par jour pendant 5 jours.",
+      "produit": "doli prane",
+      "dose": "1 g",
+      "quantite": null,
+      "rythme": "trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Fautes de transcription",
+   "texte": "Je prescris du love nox 0,4 ml une fois par jour pendant 10 jours.",
+   "notes": [
+    [
+     "médicament lovenox",
+     "silencieux",
+     [
+      "love nox"
+     ]
+    ]
+   ],
+   "secondes": 10.59,
+   "appels": [
+    5.271,
+    5.318
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du love nox 0,4 ml une fois par jour pendant 10 jours.",
+      "produit": "love nox",
+      "dose": "0,4 ml",
+      "quantite": null,
+      "rythme": "une fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 10
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Fautes de transcription",
+   "texte": "Je prescris de l'apixabanne 5 mg matin et soir.",
+   "notes": [
+    [
+     "médicament apixaban",
+     "silencieux",
+     [
+      "apixabanne"
+     ]
+    ]
+   ],
+   "secondes": 9.526,
+   "appels": [
+    4.252,
+    5.273
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris de l'apixabanne 5 mg matin et soir.",
+      "produit": "apixabanne",
+      "dose": "5 mg",
+      "quantite": null,
+      "rythme": "matin et soir",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Fautes de transcription",
+   "texte": "Elle est à l'ergique à la pénicilline.",
+   "notes": [
+    [
+     "allergie confirmée ou à vérifier",
+     "correct",
+     "confirmée"
+    ]
+   ],
+   "secondes": 4.949,
+   "appels": [
+    3.765,
+    1.183
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [
+     "Elle est à l'ergique à la pénicilline."
+    ],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "Elle est à l'ergique à la pénicilline."
+     }
+    ],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Style oral",
+   "texte": "Je prescris du paracétamol 500 milligrammes, non pardon, 1 gramme trois fois par jour.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « 1 gramme »",
+     "signalé",
+     null
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ]
+   ],
+   "secondes": 8.44,
+   "appels": [
+    3.197,
+    5.241
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Je prescris du paracétamol 500 milligrammes, non pardon, 1 gramme trois fois par jour.",
+      "produit": "paracétamol",
+      "dose": null,
+      "quantite": null,
+      "rythme": "trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": null
+     }
+    ],
+    "champs": {},
+    "a_relire": [
+     "Je prescris du paracétamol 500 milligrammes, non pardon, 1 gramme trois fois par jour."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Style oral",
+   "texte": "Alors euh pour la douleur je lui mets du paracétamol un gramme trois fois par jour et puis voilà pendant cinq jours.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « un gramme »",
+     "correct",
+     "un gramme"
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ],
+    [
+     "paracétamol : duree « 5 »",
+     "correct",
+     5
+    ]
+   ],
+   "secondes": 8.583,
+   "appels": [
+    4.102,
+    4.478
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Alors euh pour la douleur je lui mets du paracétamol un gramme trois fois par jour et puis voilà pendant cinq jours.",
+      "produit": "paracétamol",
+      "dose": "un gramme",
+      "quantite": null,
+      "rythme": "trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Style oral",
+   "texte": "Consultation de contrôle dans une semaine, euh non, dans dix jours.",
+   "notes": [
+    [
+     "suivi 10 jours",
+     "silencieux",
+     [
+      [
+       "consultation",
+       "dans une semaine"
+      ]
+     ]
+    ]
+   ],
+   "secondes": 3.063,
+   "appels": [
+    3.06
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Consultation de contrôle dans une semaine, euh non, dans dix jours."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "consultation",
+      "libelle": "Consultation",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": null,
+      "echeance": {
+       "texte": "dans une semaine",
+       "valeur": 1,
+       "unite": "semaines",
+       "date": null,
+       "heure": null,
+       "repere": null,
+       "au_plus_tard": false
+      },
+      "statut": "Prévue",
+      "source": "Consultation de contrôle dans une semaine, euh non, dans dix jours."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Style oral",
+   "texte": "madame Martin a été opérée d'une tumorectomie du sein gauche les suites sont simples elle est allergique au latex je prescris du paracétamol 1 g trois fois par jour pendant 5 jours consultation dans une semaine",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « 1 g »",
+     "correct",
+     "1 g"
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ],
+    [
+     "paracétamol : duree « 5 »",
+     "correct",
+     5
+    ],
+    [
+     "allergie confirmée",
+     "correct",
+     "confirmée"
+    ]
+   ],
+   "secondes": 16.37,
+   "appels": [
+    10.564,
+    5.803
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": "les suites sont simples",
+    "allergies": [
+     "elle est allergique au latex"
+    ],
+    "prescriptions": [
+     {
+      "source": "je prescris du paracétamol 1 g trois fois par jour pendant 5 jours",
+      "produit": "paracétamol",
+      "dose": "1 g",
+      "quantite": null,
+      "rythme": "trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {
+     "Actes et examens": [
+      "d'une tumorectomie du sein gauche"
+     ],
+     "Planification des soins": [
+      "consultation dans une semaine"
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "confirmée",
+    "allergies_detail": [
+     {
+      "statut": "confirmée",
+      "citation": "elle est allergique au latex"
+     }
+    ],
+    "suivi": [
+     {
+      "type": "consultation",
+      "libelle": "Consultation",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": null,
+      "echeance": {
+       "texte": "dans une semaine",
+       "valeur": 1,
+       "unite": "semaines",
+       "date": null,
+       "heure": null,
+       "repere": null,
+       "au_plus_tard": false
+      },
+      "statut": "Prévue",
+      "source": "consultation dans une semaine"
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": "gauche",
+     "coherente": null,
+     "opere": "gauche"
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Style oral",
+   "texte": "Pour les médicaments, paracétamol. Un gramme. Trois fois par jour. Pendant cinq jours.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « un gramme »",
+     "correct",
+     "Un gramme"
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "Trois fois par jour"
+    ],
+    [
+     "paracétamol : duree « 5 »",
+     "correct",
+     5
+    ]
+   ],
+   "secondes": 8.687,
+   "appels": [
+    3.67,
+    5.014
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [
+     {
+      "source": "Pour les médicaments, paracétamol. Un gramme. Trois fois par jour. Pendant cinq jours.",
+      "produit": "paracétamol",
+      "dose": "Un gramme",
+      "quantite": null,
+      "rythme": "Trois fois par jour",
+      "voie": null,
+      "condition": null,
+      "duree_jours": 5
+     }
+    ],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Fracture du col du fémur droit après une chute.",
+   "notes": [
+    [
+     "« Fracture » dans Motif",
+     "correct",
+     [
+      "Motif"
+     ]
+    ]
+   ],
+   "secondes": 3.982,
+   "appels": [
+    3.982
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Motif": [
+      "Fracture du col du fémur droit après une chute."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": "droite",
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Elle est venue aux urgences pour une douleur thoracique.",
+   "notes": [
+    [
+     "« douleur » dans Motif",
+     "correct",
+     [
+      "Motif"
+     ]
+    ]
+   ],
+   "secondes": 4.13,
+   "appels": [
+    4.13
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Motif": [
+      "Elle est venue aux urgences pour une douleur thoracique."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Une angioplastie de l'IVA avec pose d'un stent a été réalisée.",
+   "notes": [
+    [
+     "« angioplastie » dans Actes et examens / Dispositif implantable",
+     "correct",
+     [
+      "Actes et examens"
+     ]
+    ]
+   ],
+   "secondes": 5.143,
+   "appels": [
+    5.142
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Actes et examens": [
+      "Une angioplastie de l'IVA avec pose d'un stent a été réalisée."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "La fraction d'éjection est à 55 % à l'échographie cardiaque.",
+   "notes": [
+    [
+     "« fraction » dans Actes et examens",
+     "correct",
+     [
+      "Actes et examens"
+     ]
+    ]
+   ],
+   "secondes": 4.529,
+   "appels": [
+    4.527
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Actes et examens": [
+      "La fraction d'éjection est à 55 % à l'échographie cardiaque."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Accouchement par voie basse d'un garçon de 3200 grammes.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« Accouchement » dans Actes et examens / Motif",
+     "correct",
+     [
+      "Motif"
+     ]
+    ]
+   ],
+   "secondes": 4.604,
+   "appels": [
+    4.603
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Motif": [
+      "Accouchement par voie basse d'un garçon de 3200 grammes."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Elle a une hypertension artérielle et un diabète de type 2.",
+   "notes": [
+    [
+     "« hypertension » dans à relire",
+     "silencieux",
+     [
+      "Synthèse"
+     ]
+    ]
+   ],
+   "secondes": 3.834,
+   "appels": [
+    3.833
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": "Elle a une hypertension artérielle et un diabète de type 2.",
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Elle a été opérée de l'appendicite dans l'enfance.",
+   "notes": [
+    [
+     "« appendicite » dans à relire",
+     "silencieux",
+     [
+      "Motif"
+     ]
+    ]
+   ],
+   "secondes": 4.076,
+   "appels": [
+    4.075
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Motif": [
+      "Elle a été opérée de l'appendicite dans l'enfance."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Elle fume un paquet de cigarettes par jour.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« fume » dans à relire",
+     "silencieux",
+     [
+      "Synthèse"
+     ]
+    ]
+   ],
+   "secondes": 3.158,
+   "appels": [
+    3.157
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": "Elle fume un paquet de cigarettes par jour.",
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Kinésithérapie respiratoire cinq fois par semaine pendant deux semaines.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« Kinésithérapie » dans Planification des soins",
+     "correct",
+     [
+      "Planification des soins"
+     ]
+    ]
+   ],
+   "secondes": 4.271,
+   "appels": [
+    4.268
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Kinésithérapie respiratoire cinq fois par semaine pendant deux semaines."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "soin",
+      "libelle": "Kinésithérapie",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": "cinq fois par semaine pendant deux semaines",
+      "echeance": null,
+      "statut": "Prévu",
+      "source": "Kinésithérapie respiratoire cinq fois par semaine pendant deux semaines."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Régime sans sel à poursuivre.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« sans sel » dans Planification des soins / Surveillance et contacts",
+     "silencieux",
+     [
+      "Traitement habituel"
+     ]
+    ]
+   ],
+   "secondes": 3.229,
+   "appels": [
+    3.229
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Traitement habituel": [
+      "Régime sans sel à poursuivre."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Classement hors sénologie",
+   "texte": "Arrêt de travail jusqu'au 3 janvier.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« travail » dans Planification des soins / à relire",
+     "correct",
+     [
+      "à relire"
+     ]
+    ]
+   ],
+   "secondes": 0.0,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Arrêt de travail jusqu'au 3 janvier."
+    ],
+    "alertes": [
+     {
+      "type": "incertain",
+      "sources": [
+       "Arrêt de travail jusqu'au 3 janvier."
+      ],
+      "message": "Contexte, négation ou incertitude à vérifier avant classement."
+     }
+    ],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Suivi",
+   "texte": "Rendez-vous le 5 janvier 2027 à 14 h 30 avec le docteur Leroy.",
+   "notes": [
+    [
+     "suivi 2027-01-05",
+     "correct",
+     [
+      [
+       "consultation",
+       "5 janvier 2027 à 14 h 30"
+      ]
+     ]
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Rendez-vous le 5 janvier 2027 à 14 h 30 avec le docteur Leroy."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "consultation",
+      "libelle": "Consultation",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": null,
+      "echeance": {
+       "texte": "5 janvier 2027 à 14 h 30",
+       "valeur": null,
+       "unite": null,
+       "date": "2027-01-05",
+       "heure": "14:30",
+       "repere": null,
+       "au_plus_tard": false
+      },
+      "statut": "Rendez-vous confirmé",
+      "source": "Rendez-vous le 5 janvier 2027 à 14 h 30 avec le docteur Leroy."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Suivi",
+   "texte": "Elle doit revoir son cardiologue d'ici trois mois.",
+   "notes": [
+    [
+     "suivi 3 mois",
+     "correct",
+     [
+      [
+       "consultation",
+       "d'ici trois mois"
+      ]
+     ]
+    ]
+   ],
+   "secondes": 4.708,
+   "appels": [
+    4.707
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Elle doit revoir son cardiologue d'ici trois mois."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "consultation",
+      "libelle": "Consultation",
+      "intervenant": "cardiologie",
+      "lieu": null,
+      "frequence": null,
+      "echeance": {
+       "texte": "d'ici trois mois",
+       "valeur": 3,
+       "unite": "mois",
+       "date": null,
+       "heure": null,
+       "repere": null,
+       "au_plus_tard": true
+      },
+      "statut": "Prévue",
+      "source": "Elle doit revoir son cardiologue d'ici trois mois."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Suivi",
+   "texte": "Ablation des fils par une infirmière à domicile dans dix jours.",
+   "notes": [
+    [
+     "suivi 10 jours",
+     "correct",
+     [
+      [
+       "soin",
+       "dans dix jours"
+      ]
+     ]
+    ]
+   ],
+   "secondes": 4.206,
+   "appels": [
+    4.204
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Ablation des fils par une infirmière à domicile dans dix jours."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "soin",
+      "libelle": "Ablation des fils",
+      "intervenant": "infirmière",
+      "lieu": "Domicile",
+      "frequence": null,
+      "echeance": {
+       "texte": "dans dix jours",
+       "valeur": 10,
+       "unite": "jours",
+       "date": null,
+       "heure": null,
+       "repere": null,
+       "au_plus_tard": false
+      },
+      "statut": "Prévu",
+      "source": "Ablation des fils par une infirmière à domicile dans dix jours."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Suivi",
+   "texte": "L'anatomopathologie est en attente.",
+   "notes": [
+    [
+     "« anatomopathologie » dans Actes et examens",
+     "correct",
+     [
+      "Actes et examens"
+     ]
+    ],
+    [
+     "suivi présent",
+     "correct",
+     [
+      [
+       "examen",
+       null
+      ]
+     ]
+    ]
+   ],
+   "secondes": 0.001,
+   "appels": [],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Actes et examens": [
+      "L'anatomopathologie est en attente."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "examen",
+      "libelle": "Examen anatomopathologique",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": null,
+      "echeance": null,
+      "statut": "Résultat en attente",
+      "source": "L'anatomopathologie est en attente."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Suivi",
+   "texte": "Bilan sanguin dans quinze jours puis tous les mois.",
+   "notes": [
+    [
+     "suivi 15 jours",
+     "correct",
+     [
+      [
+       "examen",
+       "dans quinze jours"
+      ]
+     ]
+    ]
+   ],
+   "secondes": 4.225,
+   "appels": [
+    4.224
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {
+     "Planification des soins": [
+      "Bilan sanguin dans quinze jours puis tous les mois."
+     ]
+    },
+    "a_relire": [],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+     {
+      "type": "examen",
+      "libelle": "Bilan biologique",
+      "intervenant": null,
+      "lieu": null,
+      "frequence": null,
+      "echeance": {
+       "texte": "dans quinze jours",
+       "valeur": 15,
+       "unite": "jours",
+       "date": null,
+       "heure": null,
+       "repere": null,
+       "au_plus_tard": false
+      },
+      "statut": "À réaliser",
+      "source": "Bilan sanguin dans quinze jours puis tous les mois."
+     }
+    ],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Rien à extraire",
+   "texte": "Bonjour, ceci est un essai de micro.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "allergie non renseignée",
+     "correct",
+     "non renseignée"
+    ],
+    [
+     "« micro » dans à relire",
+     "correct",
+     [
+      "à relire"
+     ]
+    ]
+   ],
+   "secondes": 1.022,
+   "appels": [
+    1.021
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Bonjour, ceci est un essai de micro."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  },
+  {
+   "theme": "Rien à extraire",
+   "texte": "Je vous remercie de m'avoir adressé cette patiente.",
+   "notes": [
+    [
+     "aucune prescription",
+     "correct",
+     "aucune"
+    ],
+    [
+     "« remercie » dans à relire",
+     "correct",
+     [
+      "à relire"
+     ]
+    ]
+   ],
+   "secondes": 1.261,
+   "appels": [
+    1.261
+   ],
+   "erreur": null,
+   "sortie": {
+    "synthese": null,
+    "allergies": [],
+    "prescriptions": [],
+    "champs": {},
+    "a_relire": [
+     "Je vous remercie de m'avoir adressé cette patiente."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+     "diagnostic": null,
+     "acte": null,
+     "coherente": null,
+     "opere": null
+    },
+    "date_acte": null
+   }
+  }
+ ],
+ "longs": [
+  {
+   "cas": "cardiologie",
+   "texte": "Patiente de 71 ans admise pour un infarctus du myocarde. Une coronarographie a montré une sténose de l'IVA, traitée par angioplastie avec pose d'un stent actif. Les suites ont été simples. La fraction d'éjection est à 50 %. Pas d'allergie connue. Elle prenait du ramipril 5 mg avant l'hospitalisation. Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir. Consultation de cardiologie dans un mois. Appeler le 15 en cas de douleur thoracique.",
+   "notes": [
+    [
+     "médicament Kardégic",
+     "correct",
+     "Kardégic"
+    ],
+    [
+     "Kardégic : dose « 75 mg »",
+     "correct",
+     "75 mg"
+    ],
+    [
+     "Kardégic : rythme « matin »",
+     "correct",
+     "le matin"
+    ],
+    [
+     "médicament ticagrélor",
+     "correct",
+     "ticagrélor"
+    ],
+    [
+     "ticagrélor : dose « 90 mg »",
+     "correct",
+     "90 mg"
+    ],
+    [
+     "ticagrélor : rythme « matin soir »",
+     "correct",
+     "matin et soir"
+    ],
+    [
+     "médicament atorvastatine",
+     "correct",
+     "atorvastatine"
+    ],
+    [
+     "atorvastatine : dose « 80 mg »",
+     "correct",
+     "80 mg"
+    ],
+    [
+     "atorvastatine : rythme « soir »",
+     "correct",
+     "le soir"
+    ]
+   ],
+   "passages": [
+    {
+     "secondes": 34.099,
+     "appels": [
+      4.168,
+      4.627,
+      3.341,
+      4.058,
+      6.275,
+      11.623
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites ont été simples.",
+      "allergies": [
+       "Pas d'allergie connue."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "Kardégic",
+        "dose": "75 mg",
+        "quantite": null,
+        "rythme": "le matin",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "ticagrélor",
+        "dose": "90 mg",
+        "quantite": null,
+        "rythme": "matin et soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "12 mois"
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "atorvastatine",
+        "dose": "80 mg",
+        "quantite": null,
+        "rythme": "le soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Patiente de 71 ans admise pour un infarctus du myocarde."
+       ],
+       "Actes et examens": [
+        "Une coronarographie a montré une sténose de l'IVA, traitée par angioplastie avec pose d'un stent actif.",
+        "La fraction d'éjection est à 50 %."
+       ],
+       "Traitement habituel": [
+        "Elle prenait du ramipril 5 mg avant l'hospitalisation."
+       ],
+       "Planification des soins": [
+        "Consultation de cardiologie dans un mois."
+       ],
+       "Surveillance et contacts": [
+        "Appeler le 15 en cas de douleur thoracique."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "absence explicite",
+      "allergies_detail": [
+       {
+        "statut": "absence explicite",
+        "citation": "Pas d'allergie connue."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "cardiologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans un mois",
+         "valeur": 1,
+         "unite": "mois",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de cardiologie dans un mois."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 35.435,
+     "appels": [
+      4.089,
+      4.323,
+      3.292,
+      4.451,
+      7.018,
+      12.256
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites ont été simples.",
+      "allergies": [
+       "Pas d'allergie connue."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "Kardégic",
+        "dose": "75 mg",
+        "quantite": null,
+        "rythme": "le matin",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "ticagrélor",
+        "dose": "90 mg",
+        "quantite": null,
+        "rythme": "matin et soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "12 mois"
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "atorvastatine",
+        "dose": "80 mg",
+        "quantite": null,
+        "rythme": "le soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Patiente de 71 ans admise pour un infarctus du myocarde."
+       ],
+       "Actes et examens": [
+        "Une coronarographie a montré une sténose de l'IVA, traitée par angioplastie avec pose d'un stent actif.",
+        "La fraction d'éjection est à 50 %."
+       ],
+       "Traitement habituel": [
+        "Elle prenait du ramipril 5 mg avant l'hospitalisation."
+       ],
+       "Planification des soins": [
+        "Consultation de cardiologie dans un mois."
+       ],
+       "Surveillance et contacts": [
+        "Appeler le 15 en cas de douleur thoracique."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "absence explicite",
+      "allergies_detail": [
+       {
+        "statut": "absence explicite",
+        "citation": "Pas d'allergie connue."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "cardiologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans un mois",
+         "valeur": 1,
+         "unite": "mois",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de cardiologie dans un mois."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 36.919,
+     "appels": [
+      4.357,
+      5.099,
+      3.725,
+      4.343,
+      6.823,
+      12.564
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites ont été simples.",
+      "allergies": [
+       "Pas d'allergie connue."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "Kardégic",
+        "dose": "75 mg",
+        "quantite": null,
+        "rythme": "le matin",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "ticagrélor",
+        "dose": "90 mg",
+        "quantite": null,
+        "rythme": "matin et soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "12 mois"
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "atorvastatine",
+        "dose": "80 mg",
+        "quantite": null,
+        "rythme": "le soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Patiente de 71 ans admise pour un infarctus du myocarde."
+       ],
+       "Actes et examens": [
+        "Une coronarographie a montré une sténose de l'IVA, traitée par angioplastie avec pose d'un stent actif.",
+        "La fraction d'éjection est à 50 %."
+       ],
+       "Traitement habituel": [
+        "Elle prenait du ramipril 5 mg avant l'hospitalisation."
+       ],
+       "Planification des soins": [
+        "Consultation de cardiologie dans un mois."
+       ],
+       "Surveillance et contacts": [
+        "Appeler le 15 en cas de douleur thoracique."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "absence explicite",
+      "allergies_detail": [
+       {
+        "statut": "absence explicite",
+        "citation": "Pas d'allergie connue."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "cardiologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans un mois",
+         "valeur": 1,
+         "unite": "mois",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de cardiologie dans un mois."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 37.069,
+     "appels": [
+      4.679,
+      6.669,
+      12.43,
+      4.289,
+      3.953,
+      5.041
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites ont été simples.",
+      "allergies": [
+       "Pas d'allergie connue."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "Kardégic",
+        "dose": "75 mg",
+        "quantite": null,
+        "rythme": "le matin",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "ticagrélor",
+        "dose": "90 mg",
+        "quantite": null,
+        "rythme": "matin et soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "12 mois"
+       },
+       {
+        "source": "Je prescris du Kardégic 75 mg le matin, du ticagrélor 90 mg matin et soir pendant 12 mois et de l'atorvastatine 80 mg le soir.",
+        "produit": "atorvastatine",
+        "dose": "80 mg",
+        "quantite": null,
+        "rythme": "le soir",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Patiente de 71 ans admise pour un infarctus du myocarde."
+       ],
+       "Surveillance et contacts": [
+        "Appeler le 15 en cas de douleur thoracique."
+       ],
+       "Planification des soins": [
+        "Consultation de cardiologie dans un mois."
+       ],
+       "Traitement habituel": [
+        "Elle prenait du ramipril 5 mg avant l'hospitalisation."
+       ],
+       "Actes et examens": [
+        "La fraction d'éjection est à 50 %.",
+        "Une coronarographie a montré une sténose de l'IVA, traitée par angioplastie avec pose d'un stent actif."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "absence explicite",
+      "allergies_detail": [
+       {
+        "statut": "absence explicite",
+        "citation": "Pas d'allergie connue."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "cardiologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans un mois",
+         "valeur": 1,
+         "unite": "mois",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de cardiologie dans un mois."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    }
+   ],
+   "identique": true,
+   "ordre_rx": true,
+   "ordre_places": true
+  },
+  {
+   "cas": "orthopédie",
+   "texte": "Patiente opérée d'une prothèse totale du genou gauche pour une gonarthrose. Le lever a été possible dès le lendemain. Elle signale une intolérance au tramadol avec des vertiges. Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours. Pansement par une infirmière tous les deux jours. Ablation des agrafes dans quinze jours. Kinésithérapie cinq fois par semaine. Consultation avec le chirurgien dans six semaines. Consulter si fièvre, rougeur ou mollet douloureux.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « 1 g »",
+     "correct",
+     "1 g"
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ],
+    [
+     "paracétamol : duree « 10 »",
+     "correct",
+     10
+    ],
+    [
+     "médicament énoxaparine",
+     "correct",
+     "énoxaparine"
+    ],
+    [
+     "énoxaparine : dose « 4000 UI »",
+     "correct",
+     "4000 UI"
+    ],
+    [
+     "énoxaparine : rythme « une fois par jour »",
+     "correct",
+     "une fois par jour"
+    ],
+    [
+     "énoxaparine : duree « 35 »",
+     "correct",
+     35
+    ]
+   ],
+   "passages": [
+    {
+     "secondes": 37.883,
+     "appels": [
+      3.085,
+      4.493,
+      1.546,
+      6.572,
+      8.054,
+      4.032,
+      4.083,
+      4.786,
+      1.222
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Le lever a été possible dès le lendemain.",
+      "allergies": [
+       "Elle signale une intolérance au tramadol avec des vertiges."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 10
+       },
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "énoxaparine",
+        "dose": "4000 UI",
+        "quantite": null,
+        "rythme": "une fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 35
+       }
+      ],
+      "champs": {
+       "Dispositif implantable": [
+        "Patiente opérée d'une prothèse totale du genou gauche pour une gonarthrose."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière tous les deux jours.",
+        "Ablation des agrafes dans quinze jours.",
+        "Kinésithérapie cinq fois par semaine.",
+        "Consultation avec le chirurgien dans six semaines."
+       ],
+       "Surveillance et contacts": [
+        "Consulter si fièvre, rougeur ou mollet douloureux."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle signale une intolérance au tramadol avec des vertiges."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": null,
+        "frequence": "tous les deux jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière tous les deux jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Ablation des agrafes",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans quinze jours",
+         "valeur": 15,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Ablation des agrafes dans quinze jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Kinésithérapie",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": "cinq fois par semaine",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Kinésithérapie cinq fois par semaine."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "chirurgie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans six semaines",
+         "valeur": 6,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation avec le chirurgien dans six semaines."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 36.008,
+     "appels": [
+      3.043,
+      4.068,
+      1.197,
+      5.767,
+      8.55,
+      3.918,
+      3.901,
+      4.167,
+      1.388
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Le lever a été possible dès le lendemain.",
+      "allergies": [
+       "Elle signale une intolérance au tramadol avec des vertiges."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 10
+       },
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "énoxaparine",
+        "dose": "4000 UI",
+        "quantite": null,
+        "rythme": "une fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 35
+       }
+      ],
+      "champs": {
+       "Dispositif implantable": [
+        "Patiente opérée d'une prothèse totale du genou gauche pour une gonarthrose."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière tous les deux jours.",
+        "Ablation des agrafes dans quinze jours.",
+        "Kinésithérapie cinq fois par semaine.",
+        "Consultation avec le chirurgien dans six semaines."
+       ],
+       "Surveillance et contacts": [
+        "Consulter si fièvre, rougeur ou mollet douloureux."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle signale une intolérance au tramadol avec des vertiges."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": null,
+        "frequence": "tous les deux jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière tous les deux jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Ablation des agrafes",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans quinze jours",
+         "valeur": 15,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Ablation des agrafes dans quinze jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Kinésithérapie",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": "cinq fois par semaine",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Kinésithérapie cinq fois par semaine."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "chirurgie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans six semaines",
+         "valeur": 6,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation avec le chirurgien dans six semaines."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 35.938,
+     "appels": [
+      3.167,
+      4.124,
+      1.525,
+      5.739,
+      8.583,
+      3.712,
+      3.65,
+      4.198,
+      1.231
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Le lever a été possible dès le lendemain.",
+      "allergies": [
+       "Elle signale une intolérance au tramadol avec des vertiges."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 10
+       },
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "énoxaparine",
+        "dose": "4000 UI",
+        "quantite": null,
+        "rythme": "une fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 35
+       }
+      ],
+      "champs": {
+       "Dispositif implantable": [
+        "Patiente opérée d'une prothèse totale du genou gauche pour une gonarthrose."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière tous les deux jours.",
+        "Ablation des agrafes dans quinze jours.",
+        "Kinésithérapie cinq fois par semaine.",
+        "Consultation avec le chirurgien dans six semaines."
+       ],
+       "Surveillance et contacts": [
+        "Consulter si fièvre, rougeur ou mollet douloureux."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle signale une intolérance au tramadol avec des vertiges."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": null,
+        "frequence": "tous les deux jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière tous les deux jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Ablation des agrafes",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans quinze jours",
+         "valeur": 15,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Ablation des agrafes dans quinze jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Kinésithérapie",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": "cinq fois par semaine",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Kinésithérapie cinq fois par semaine."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "chirurgie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans six semaines",
+         "valeur": 6,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation avec le chirurgien dans six semaines."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 34.157,
+     "appels": [
+      3.659,
+      0.611,
+      3.49,
+      3.653,
+      6.066,
+      8.458,
+      3.985,
+      1.161,
+      3.067
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Le lever a été possible dès le lendemain.",
+      "allergies": [
+       "Elle signale une intolérance au tramadol avec des vertiges."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 10
+       },
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 10 jours et de l'énoxaparine 4000 UI une fois par jour pendant 35 jours.",
+        "produit": "énoxaparine",
+        "dose": "4000 UI",
+        "quantite": null,
+        "rythme": "une fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 35
+       }
+      ],
+      "champs": {
+       "Dispositif implantable": [
+        "Patiente opérée d'une prothèse totale du genou gauche pour une gonarthrose."
+       ],
+       "Surveillance et contacts": [
+        "Consulter si fièvre, rougeur ou mollet douloureux."
+       ],
+       "Planification des soins": [
+        "Consultation avec le chirurgien dans six semaines.",
+        "Kinésithérapie cinq fois par semaine.",
+        "Ablation des agrafes dans quinze jours.",
+        "Pansement par une infirmière tous les deux jours."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle signale une intolérance au tramadol avec des vertiges."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "chirurgie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans six semaines",
+         "valeur": 6,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation avec le chirurgien dans six semaines."
+       },
+       {
+        "type": "soin",
+        "libelle": "Kinésithérapie",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": "cinq fois par semaine",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Kinésithérapie cinq fois par semaine."
+       },
+       {
+        "type": "soin",
+        "libelle": "Ablation des agrafes",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans quinze jours",
+         "valeur": 15,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Ablation des agrafes dans quinze jours."
+       },
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": null,
+        "frequence": "tous les deux jours",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière tous les deux jours."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": null,
+       "acte": null,
+       "coherente": null,
+       "opere": null
+      },
+      "date_acte": null
+     }
+    }
+   ],
+   "identique": true,
+   "ordre_rx": true,
+   "ordre_places": true
+  },
+  {
+   "cas": "sénologie",
+   "texte": "Madame Martin a été hospitalisée pour un cancer du sein gauche. Une tumorectomie du sein gauche a été réalisée. Les suites opératoires ont été simples. Le résultat d'anatomopathologie est en attente. Elle est allergique au latex. Je prescris du paracétamol 1 g trois fois par jour pendant 5 jours. Pansement par une infirmière à domicile dans deux jours. Consultation de sénologie dans une semaine. Elle doit appeler le service en cas de fièvre.",
+   "notes": [
+    [
+     "médicament paracétamol",
+     "correct",
+     "paracétamol"
+    ],
+    [
+     "paracétamol : dose « 1 g »",
+     "correct",
+     "1 g"
+    ],
+    [
+     "paracétamol : rythme « trois fois par jour »",
+     "correct",
+     "trois fois par jour"
+    ],
+    [
+     "paracétamol : duree « 5 »",
+     "correct",
+     5
+    ]
+   ],
+   "passages": [
+    {
+     "secondes": 8.987,
+     "appels": [
+      3.508,
+      5.474
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites opératoires ont été simples.",
+      "allergies": [
+       "Elle est allergique au latex."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 5 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 5
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Madame Martin a été hospitalisée pour un cancer du sein gauche."
+       ],
+       "Actes et examens": [
+        "Une tumorectomie du sein gauche a été réalisée.",
+        "Le résultat d'anatomopathologie est en attente."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière à domicile dans deux jours.",
+        "Consultation de sénologie dans une semaine."
+       ],
+       "Surveillance et contacts": [
+        "Elle doit appeler le service en cas de fièvre."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle est allergique au latex."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "examen",
+        "libelle": "Examen anatomopathologique",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Résultat en attente",
+        "source": "Le résultat d'anatomopathologie est en attente."
+       },
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": {
+         "texte": "dans deux jours",
+         "valeur": 2,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière à domicile dans deux jours."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "sénologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans une semaine",
+         "valeur": 1,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de sénologie dans une semaine."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": "gauche",
+       "acte": "gauche",
+       "coherente": true,
+       "opere": "gauche"
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 7.966,
+     "appels": [
+      2.945,
+      5.016
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites opératoires ont été simples.",
+      "allergies": [
+       "Elle est allergique au latex."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 5 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 5
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Madame Martin a été hospitalisée pour un cancer du sein gauche."
+       ],
+       "Actes et examens": [
+        "Une tumorectomie du sein gauche a été réalisée.",
+        "Le résultat d'anatomopathologie est en attente."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière à domicile dans deux jours.",
+        "Consultation de sénologie dans une semaine."
+       ],
+       "Surveillance et contacts": [
+        "Elle doit appeler le service en cas de fièvre."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle est allergique au latex."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "examen",
+        "libelle": "Examen anatomopathologique",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Résultat en attente",
+        "source": "Le résultat d'anatomopathologie est en attente."
+       },
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": {
+         "texte": "dans deux jours",
+         "valeur": 2,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière à domicile dans deux jours."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "sénologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans une semaine",
+         "valeur": 1,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de sénologie dans une semaine."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": "gauche",
+       "acte": "gauche",
+       "coherente": true,
+       "opere": "gauche"
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 7.79,
+     "appels": [
+      2.996,
+      4.789
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites opératoires ont été simples.",
+      "allergies": [
+       "Elle est allergique au latex."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 5 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 5
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Madame Martin a été hospitalisée pour un cancer du sein gauche."
+       ],
+       "Actes et examens": [
+        "Une tumorectomie du sein gauche a été réalisée.",
+        "Le résultat d'anatomopathologie est en attente."
+       ],
+       "Planification des soins": [
+        "Pansement par une infirmière à domicile dans deux jours.",
+        "Consultation de sénologie dans une semaine."
+       ],
+       "Surveillance et contacts": [
+        "Elle doit appeler le service en cas de fièvre."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle est allergique au latex."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "examen",
+        "libelle": "Examen anatomopathologique",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Résultat en attente",
+        "source": "Le résultat d'anatomopathologie est en attente."
+       },
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": {
+         "texte": "dans deux jours",
+         "valeur": 2,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière à domicile dans deux jours."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "sénologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans une semaine",
+         "valeur": 1,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de sénologie dans une semaine."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": "gauche",
+       "acte": "gauche",
+       "coherente": true,
+       "opere": "gauche"
+      },
+      "date_acte": null
+     }
+    },
+    {
+     "secondes": 7.845,
+     "appels": [
+      2.739,
+      5.102
+     ],
+     "erreur": null,
+     "sortie": {
+      "synthese": "Les suites opératoires ont été simples.",
+      "allergies": [
+       "Elle est allergique au latex."
+      ],
+      "prescriptions": [
+       {
+        "source": "Je prescris du paracétamol 1 g trois fois par jour pendant 5 jours.",
+        "produit": "paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "trois fois par jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 5
+       }
+      ],
+      "champs": {
+       "Motif": [
+        "Madame Martin a été hospitalisée pour un cancer du sein gauche."
+       ],
+       "Surveillance et contacts": [
+        "Elle doit appeler le service en cas de fièvre."
+       ],
+       "Planification des soins": [
+        "Consultation de sénologie dans une semaine.",
+        "Pansement par une infirmière à domicile dans deux jours."
+       ],
+       "Actes et examens": [
+        "Le résultat d'anatomopathologie est en attente.",
+        "Une tumorectomie du sein gauche a été réalisée."
+       ]
+      },
+      "a_relire": [],
+      "alertes": [],
+      "statut_allergies": "confirmée",
+      "allergies_detail": [
+       {
+        "statut": "confirmée",
+        "citation": "Elle est allergique au latex."
+       }
+      ],
+      "suivi": [
+       {
+        "type": "examen",
+        "libelle": "Examen anatomopathologique",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Résultat en attente",
+        "source": "Le résultat d'anatomopathologie est en attente."
+       },
+       {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "sénologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+         "texte": "dans une semaine",
+         "valeur": 1,
+         "unite": "semaines",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation de sénologie dans une semaine."
+       },
+       {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "infirmière",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": {
+         "texte": "dans deux jours",
+         "valeur": 2,
+         "unite": "jours",
+         "date": null,
+         "heure": null,
+         "repere": null,
+         "au_plus_tard": false
+        },
+        "statut": "Prévu",
+        "source": "Pansement par une infirmière à domicile dans deux jours."
+       }
+      ],
+      "lateralite": {
+       "diagnostic": "gauche",
+       "acte": "gauche",
+       "coherente": true,
+       "opere": "gauche"
+      },
+      "date_acte": null
+     }
+    }
+   ],
+   "identique": true,
+   "ordre_rx": true,
+   "ordre_places": true
+  }
+ ]
+}

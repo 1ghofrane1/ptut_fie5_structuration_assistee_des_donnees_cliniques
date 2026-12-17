@@ -1,0 +1,106 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 276,
+  "entree": "bc3e762dab23487dbebdbbecb49ded4593f43aca15ed534694270e080c2de076",
+  "secondes": 10.135,
+  "appels": [
+    6.569,
+    3.561
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Surveillance clinique régulière : pas d'aggravation, stabilité de l'hémoglobine.\nL'évolution est favorable après stabilisation du saignement et correction partielle de l'anémie. Le retour à domicile est possible le lendemain, avec poursuite du traitement martial et du traitement hormonal prescrit.",
+    "allergies": [
+      "Allergies : pas d'allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "Poursuite TARDYFERON 80 mg 2 cp/jour",
+        "produit": "TARDYFERON",
+        "dose": "80 mg",
+        "rythme": "2 cp/jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Exploration et stabilisation de métrorragies fonctionnelles évoluant depuis plusieurs semaines, avec retentissement clinique et suspicion d'anémie ferriprive.",
+        "Patiente de 23 ans, ménarches à 12 ans, cycles initialement réguliers de 28 à 30 jours, avec des règles durant en moyenne 5 à 6 jours. Depuis environ 8 mois, apparition de menstruations nettement plus abondantes, plus longues (7 à 10 jours) et rapprochées, avec parfois des saignements intermenstruels. La patiente décrit un débit menstruel majoré, nécessitant le changement de protections toutes les 1 à 2 heures aux premiers jours, présence de caillots >2 cm et épisodes de débordement nocturne.",
+        "L'aggravation récente de la fatigue et de la pâleur cutanéo-muqueuse motive la réalisation d'un bilan montrant une anémie ferriprive. L'évolution des symptômes conduit à l'admission pour stabilisation hémodynamique, bilan étiologique et prise en charge des saignements abondants."
+      ],
+      "Traitement habituel": [
+        "Fer per os TARDYFERON 80 mg 2 cp/jour"
+      ],
+      "Actes et examens": [
+        "Examen clinique : stabilité hémodynamique, abdomen souple, douleur pelvienne modérée.",
+        "Examen gynécologique :",
+        "Spéculum : col aspect sain, métrorragies de moyenne abondance filet continu, leucorrhées aspect habituel.",
+        "TV : culs de sacs libres, souples, pas de masse palpée, pas de douleur à la mobilisation utérine.",
+        "Bilan sanguin : anémie ferriprive Hb 9,1 g/dL, ferritine basse ; plaquettes 297 G/L. Bilan inflammatoire normal. Crase sans particularité. Facteur de Willebrand Ag et activité + FVIII envoyés. b-hCG négatifs.",
+        "Échographie pelvienne par voie suspubienne et EEV après consentement oral de la patiente : utérus légèrement augmenté de volume, endomètre homogène 7 mm ; présence d'un léiomyome intramural de petite taille (2 cm), sans signe de complication."
+      ],
+      "Planification des soins": [
+        "Consultation programmée en gynécologie sous 4 à 6 semaines pour réévaluation de l'anémie, communication des résultats en attente et discussion d'un traitement hormonal à visée symptomatique."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation du service de Gynécologie",
+      "Madame Theodose Vivor, 23 ans, est hospitalisée dans le service de Gynécologie du 25/11/2025 au 26/11/2025.",
+      "Médicaux : fracture bras gauche en 2015, tabagisme actif 1 PA (2 cig/jour)",
+      "Chirurgicaux : appendicectomie dans l'enfance, avulsion des dents de sagesse",
+      "Gynéco-obstétricaux : ménarches 12 ans, cycles réguliers. RS +. G0",
+      "père HTA et DT2, mère cancer du sein à 53 ans",
+      "Le retentissement est marqué : asthénie progressive, intolérance à l'effort, palpitations à l'effort modéré, difficultés de concentration. Pas de syncope ni lipothymie. Score HEMSTOP positif à 3 items. Antécédents personnels sans particularité notable, notamment pas d'histoire de troubles de l'hémostase connus.",
+      "Essai d'une contraception orale combinée sur 3 mois, mal tolérée (nausées, céphalées) et inefficace sur l'abondance des règles. Pas d'anti-inflammatoires pris de façon excessive. Pas de prise d'anticoagulants.",
+      "Groupe sanguin : A Rh+.",
+      "Correction de l'anémie par supplémentation martiale IV (FERINJECT 1g) puis relais oral.",
+      "Traitement hémostatique instauré avec bonne réponse.",
+      "Évaluation du retentissement clinique et adaptation du traitement symptomatique.",
+      "Discussion d'une prise en charge contraceptive à visée thérapeutique (DIU au lévonorgestrel, pilule en continu, implant), patiente souhaitant encore réfléchir..",
+      "Signataire : Dr Sohel Goncalves de sa marques."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : pas d'allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation",
+        "intervenant": "gynécologie",
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "à 6 semaines",
+          "valeur": 6,
+          "unite": "semaines",
+          "date": null,
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation programmée en gynécologie sous 4 à 6 semaines pour réévaluation de l'anémie, communication des résultats en attente et discussion d'un traitement hormonal à visée symptomatique."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

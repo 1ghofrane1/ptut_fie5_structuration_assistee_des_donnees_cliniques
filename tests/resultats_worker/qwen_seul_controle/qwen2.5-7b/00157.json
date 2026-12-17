@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 157,
+  "entree": "92aeaaefb554f8329c7c35c3f8fb45c0bef3fff2214edf2b096b405a217d8660",
+  "secondes": 31.206,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T16:49:14.4925966Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n    \"motif\": \"cancer de l'endomètre\",\n    \"cote\": \"bilatéral\",\n    \"allergies\": null,\n    \"conclusion\": \"Hystérectomie totale avec annexectomie bilatérale et procédure des ganglions sentinelles pelviens dans un contexte d'adénocarcinome endométrioïde de grade 1.\",\n    \"controle\": \"22/09/2025\",\n    \"prescriptions\": [\n        {\n            \"nom\": \"Antalgiques\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"Lovenox\",\n            \"dose\": \"4000 UI\",\n            \"rythme\": null,\n            \"duree\": \"30 jours\",\n            \"condition\": null\n        },\n        {\n            \"nom\": \"Soins IDE\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": null,\n            \"condition\": null\n        },\n        {\n            \"nom\": \"Bas de contention\",\n            \"dose\": null,\n            \"rythme\": null,\n            \"duree\": null,\n            \"condition\": null\n        }\n    ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 31204427900,
+    "load_duration": 7523900,
+    "prompt_eval_count": 1486,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 1306446000,
+    "eval_count": 297,
+    "eval_duration": 29852453000
+  }
+}

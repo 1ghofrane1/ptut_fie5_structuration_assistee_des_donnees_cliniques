@@ -1,0 +1,1236 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "qwen_seul": {
+    "conformes": 6,
+    "strict": {
+      "Champs communs": {
+        "vp": 28,
+        "fn": 28,
+        "fp": 16,
+        "precision": 0.6364,
+        "rappel": 0.5,
+        "f1": 0.56
+      },
+      "Prescriptions": {
+        "vp": 17,
+        "fn": 21,
+        "fp": 15,
+        "precision": 0.5312,
+        "rappel": 0.4474,
+        "f1": 0.4857
+      },
+      "Motif": {
+        "vp": 5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.8333,
+        "rappel": 0.8333,
+        "f1": 0.8333
+      },
+      "Allergies": {
+        "vp": 0,
+        "fn": 5,
+        "fp": 0,
+        "precision": null,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Conclusion": {
+        "vp": 6,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.8571,
+        "f1": 0.9231
+      },
+      "Les 10 champs de la référence": {
+        "vp": 28,
+        "fn": 28,
+        "fp": 28,
+        "precision": 0.5,
+        "rappel": 0.5,
+        "f1": 0.5
+      }
+    },
+    "tolerant": {
+      "Champs communs": {
+        "vp": 41,
+        "fn": 15,
+        "fp": 19,
+        "precision": 0.6833,
+        "rappel": 0.7321,
+        "f1": 0.7069
+      },
+      "Prescriptions": {
+        "vp": 27,
+        "fn": 11,
+        "fp": 16,
+        "precision": 0.6279,
+        "rappel": 0.7105,
+        "f1": 0.6667
+      },
+      "Motif": {
+        "vp": 6,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.75,
+        "rappel": 1.0,
+        "f1": 0.8571
+      },
+      "Allergies": {
+        "vp": 1,
+        "fn": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "rappel": 0.2,
+        "f1": 0.3333
+      },
+      "Conclusion": {
+        "vp": 7,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.875,
+        "rappel": 1.0,
+        "f1": 0.9333
+      },
+      "Les 10 champs de la référence": {
+        "vp": 41,
+        "fn": 15,
+        "fp": 35,
+        "precision": 0.5395,
+        "rappel": 0.7321,
+        "f1": 0.6212
+      }
+    },
+    "prescriptions": {
+      "nom": {
+        "correct": 11,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 5
+      },
+      "dose": {
+        "correct": 9,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "rythme": {
+        "correct": 4,
+        "oublié": 0,
+        "différent": 4,
+        "ajouté": 0
+      },
+      "duree": {
+        "correct": 2,
+        "oublié": 3,
+        "différent": 1,
+        "ajouté": 0
+      },
+      "condition": {
+        "correct": 1,
+        "oublié": 1,
+        "différent": 2,
+        "ajouté": 1
+      }
+    },
+    "allergies": {
+      "absence d'allergie non relevée": 4,
+      "correct": 4
+    },
+    "temps": {
+      "mediane": 21.59,
+      "min": 6.5,
+      "max": 31.21,
+      "total": 158.0
+    },
+    "cas": {
+      "20": {
+        "reponse": {
+          "motif": "plastie d'agrandissement mammaire",
+          "cote": "bilatéral",
+          "allergies": null,
+          "conclusion": "Hospitalisation en gynécologie pour plastie mammaire d'agrandissement avec pose de prothèse dans un contexte d'atrophie mammaire bilatérale.",
+          "controle": "03/11/2025",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "par 6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 15.724,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "correct": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "31": {
+        "reponse": {
+          "motif": "Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+          "cote": "gauche",
+          "allergies": null,
+          "conclusion": "Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+          "controle": "25/10/2024",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Pansement sec",
+              "dose": null,
+              "rythme": "tous les 2 jours",
+              "duree": "jusqu'à cicatrisation complète",
+              "condition": "par IDE"
+            }
+          ]
+        },
+        "secondes": 23.502,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Pansement sec"
+          ],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "45": {
+        "reponse": {
+          "motif": "Promontofixation par voie coelioscopique",
+          "cote": "bilatéral",
+          "allergies": "Allergies: Iode, Augmentin et Tramadol",
+          "conclusion": "Promontofixation par voie coelioscopique pour prolapsus C3H3R1",
+          "controle": "15/09/2021",
+          "prescriptions": [
+            {
+              "nom": "LOVENOX",
+              "dose": "4000 UI",
+              "rythme": "/j",
+              "duree": "15 jours"
+            },
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "toutes les 6h"
+            },
+            {
+              "nom": "SPASFON",
+              "dose": "160mg",
+              "rythme": "toutes les 8h"
+            }
+          ]
+        },
+        "secondes": 23.048,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "correct": 3
+            },
+            "duree": {
+              "correct": 1
+            },
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "49": {
+        "reponse": {
+          "motif": "Hypertrophie mammaire bilatérale",
+          "cote": "bilatéral",
+          "allergies": null,
+          "conclusion": "Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique",
+          "controle": "26/05/2025",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": "Refection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+            }
+          ]
+        },
+        "secondes": 14.465,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {
+              "ajouté": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, condition : attendu « rien », obtenu « Refection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète »"
+          ]
+        },
+        "allergie": "correct"
+      },
+      "157": {
+        "reponse": {
+          "motif": "cancer de l'endomètre",
+          "cote": "bilatéral",
+          "allergies": null,
+          "conclusion": "Hystérectomie totale avec annexectomie bilatérale et procédure des ganglions sentinelles pelviens dans un contexte d'adénocarcinome endométrioïde de grade 1.",
+          "controle": "22/09/2025",
+          "prescriptions": [
+            {
+              "nom": "Antalgiques",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Lovenox",
+              "dose": "4000 UI",
+              "rythme": null,
+              "duree": "30 jours",
+              "condition": null
+            },
+            {
+              "nom": "Soins IDE",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Bas de contention",
+              "dose": null,
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 31.206,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 3
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {},
+            "duree": {
+              "correct": 1
+            },
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Antalgiques",
+            "Soins IDE",
+            "Bas de contention"
+          ],
+          "details": []
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "178": {
+        "reponse": {
+          "motif": "pamectomie sein droit",
+          "cote": "droite",
+          "allergies": null,
+          "conclusion": "Le retour à domicile est autorisé le jour même de l'intervention.",
+          "controle": "12/09/2025",
+          "prescriptions": [
+            {
+              "nom": "Aucun produit n'a été prescrit."
+            }
+          ]
+        },
+        "secondes": 6.504,
+        "conforme": false,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Aucun produit n'a été prescrit."
+          ],
+          "details": []
+        },
+        "allergie": "correct"
+      },
+      "198": {
+        "reponse": {
+          "motif": "chirurgie programmée",
+          "cote": "droite",
+          "allergies": null,
+          "conclusion": "mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein",
+          "controle": "30/11/2025",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "1cp x 4 / jour si douleurs pendant 10 jours",
+              "duree": null,
+              "condition": "si douleurs pendant 10 jours"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30mg",
+              "rythme": "1cp x 3 / jour si douleurs intenses pendant 2 jours",
+              "duree": null,
+              "condition": "si douleurs intenses pendant 2 jours"
+            }
+          ]
+        },
+        "secondes": 23.47,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "différent": 2
+            },
+            "duree": {
+              "oublié": 2
+            },
+            "condition": {
+              "différent": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « 1cp x 4 / jour », obtenu « 1cp x 4 / jour si douleurs pendant 10 jours »",
+            "PARACETAMOL, duree : attendu « 10 jours », obtenu « rien »",
+            "PARACETAMOL, condition : attendu « si douleurs », obtenu « si douleurs pendant 10 jours »",
+            "ACUPAN, rythme : attendu « 1cp x 3 / jour », obtenu « 1cp x 3 / jour si douleurs intenses pendant 2 jours »",
+            "ACUPAN, duree : attendu « 2 jours », obtenu « rien »",
+            "ACUPAN, condition : attendu « si douleurs intenses », obtenu « si douleurs intenses pendant 2 jours »"
+          ]
+        },
+        "allergie": "absence d'allergie non relevée"
+      },
+      "271": {
+        "reponse": {
+          "motif": "chirurgie programmée",
+          "cote": "bilatéral",
+          "allergies": null,
+          "conclusion": "mastoplastie bilatérale de réduction sans complication",
+          "controle": "05/01/2026",
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "1 cp x 4 / jour pendant 10 jours",
+              "duree": null,
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "1 cp x 3 / jour pendant 5 jours",
+              "duree": "si douleurs persistantes",
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 20.126,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "différent": 2
+            },
+            "duree": {
+              "oublié": 1,
+              "différent": 1
+            },
+            "condition": {
+              "correct": 1,
+              "oublié": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, rythme : attendu « 1 cp x 4 / jour », obtenu « 1 cp x 4 / jour pendant 10 jours »",
+            "PARACETAMOL, duree : attendu « 10 jours », obtenu « rien »",
+            "ACUPAN, rythme : attendu « 1 cp x 3 / jour », obtenu « 1 cp x 3 / jour pendant 5 jours »",
+            "ACUPAN, duree : attendu « 5 jours », obtenu « si douleurs persistantes »",
+            "ACUPAN, condition : attendu « si douleurs persistantes », obtenu « rien »"
+          ]
+        },
+        "allergie": "correct"
+      }
+    }
+  },
+  "worker": {
+    "conformes": 8,
+    "strict": {
+      "Champs communs": {
+        "vp": 38,
+        "fn": 18,
+        "fp": 35,
+        "precision": 0.5205,
+        "rappel": 0.6786,
+        "f1": 0.5891
+      },
+      "Prescriptions": {
+        "vp": 35,
+        "fn": 3,
+        "fp": 17,
+        "precision": 0.6731,
+        "rappel": 0.9211,
+        "f1": 0.7778
+      },
+      "Motif": {
+        "vp": 0,
+        "fn": 6,
+        "fp": 7,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Allergies": {
+        "vp": 3,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.5,
+        "rappel": 0.6,
+        "f1": 0.5455
+      },
+      "Conclusion": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 8,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Les 10 champs de la référence": {
+        "vp": 38,
+        "fn": 18,
+        "fp": 35,
+        "precision": 0.5205,
+        "rappel": 0.6786,
+        "f1": 0.5891
+      }
+    },
+    "tolerant": {
+      "Champs communs": {
+        "vp": 45,
+        "fn": 11,
+        "fp": 28,
+        "precision": 0.6164,
+        "rappel": 0.8036,
+        "f1": 0.6977
+      },
+      "Prescriptions": {
+        "vp": 35,
+        "fn": 3,
+        "fp": 17,
+        "precision": 0.6731,
+        "rappel": 0.9211,
+        "f1": 0.7778
+      },
+      "Motif": {
+        "vp": 5,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.7143,
+        "rappel": 0.8333,
+        "f1": 0.7692
+      },
+      "Allergies": {
+        "vp": 5,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.8333,
+        "rappel": 1.0,
+        "f1": 0.9091
+      },
+      "Conclusion": {
+        "vp": 0,
+        "fn": 7,
+        "fp": 8,
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "Les 10 champs de la référence": {
+        "vp": 45,
+        "fn": 11,
+        "fp": 28,
+        "precision": 0.6164,
+        "rappel": 0.8036,
+        "f1": 0.6977
+      }
+    },
+    "prescriptions": {
+      "nom": {
+        "correct": 9,
+        "oublié": 2,
+        "différent": 0,
+        "ajouté": 5
+      },
+      "dose": {
+        "correct": 9,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "rythme": {
+        "correct": 8,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "duree": {
+        "correct": 6,
+        "oublié": 0,
+        "différent": 0,
+        "ajouté": 0
+      },
+      "condition": {
+        "correct": 3,
+        "oublié": 0,
+        "différent": 1,
+        "ajouté": 1
+      }
+    },
+    "allergies": {
+      "correct": 7,
+      "allergie inventée": 1
+    },
+    "temps": {
+      "mediane": 117.81,
+      "min": 9.71,
+      "max": 207.51,
+      "total": 983.9
+    },
+    "cas": {
+      "20": {
+        "reponse": {
+          "motif": "plastie d'agrandissement mammaire\nGynéco-obstétricaux : G0, sous contraception microprogestative, frottis à jour OK\nAtrophie mammaire avec gêne esthétique, demande d'augmentation mammaire par pose de prothèse.",
+          "cote": null,
+          "allergies": "Aucune allergie connue",
+          "conclusion": "A son arrivée dans le service, Mme Marchal ne présente aucune plainte, ses constantes sont stables et satisfaisantes.\nLes suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Marchal à regagner son domicile le 02/10.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "par 6h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 111.365,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {
+              "correct": 1
+            },
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 48,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Micheline Marchal, 44 ans, est hospitalisée dans le service de Gynécologie du 29/09 au 02/10/2025.",
+          "Antécédents :",
+          "Médico-chirurgicaux : aucun",
+          "Mode de vie : infirmière libérale, vit seule à domicile",
+          "Histoire de la maladie :",
+          "Evolution dans le service",
+          "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ.",
+          "Traitement de sortie",
+          "Soins infirmiers à domicile",
+          "Conclusion",
+          "Signataire : Dr Sloann Gallut."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "PARACETAMOL 1g par 6h"
+        }
+      },
+      "31": {
+        "reponse": {
+          "motif": "Hernie hiatale.\nHernie ombilicale.\nHernie inguinale\nGynécologique-obstétricaux : Patiente G2 P1\n1 fausse couche spontanée à la fin du premier trimestre de la grossesse\nune grossesse obtenue par FIV de déroulement normal, accouchement par césarienne, il a 19 ans, allaitement artificiel.\nActivité physique : très modérée du fait de ses prothèses de genou.\nMode de vie : ancienne assistante maternelle en invalidité depuis 2020.\nPatiente très douloureuse\nÀ l'échographie, il est retrouvé une lésion de 12 mm sur le rayon de 02h00, à 5 cm du mamelon à gauche.\nPas d'anomalie des creux axillaires.\nRH 100% marquage intense.\nAntalgie correcte par antalgiques simples",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies\nAllergie : Aucune",
+          "conclusion": "Mariée, bien entourée.\nSuites opératoires simples\nLa patiente sort à J1 de la prise en charge devant un état clinique satisfaisant.\nSuites opératoires simples\nEtat clinique de la patiente permettant un RAD le lendemain de la prise en charge chirurgicale",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "GAVISCON",
+              "dose": "1 sachet",
+              "rythme": "par repas",
+              "duree": null,
+              "condition": "si besoin"
+            }
+          ]
+        },
+        "secondes": 180.405,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "oublié": 1,
+              "ajouté": 1
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [
+            "PARACETAMOL"
+          ],
+          "ajoutes": [
+            "GAVISCON"
+          ],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 94,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Raymonde Thily, 57 ans, est hospitalisée dans le service de Gynécologie du 03/09/2024 au 04/09/2024.",
+          "Motif d'hospitalisation : Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+          "Médicaux :",
+          "-   Diabète de type II.",
+          "-   Asthme.",
+          "Chirurgicaux :",
+          "-   PTG x2",
+          "Familiaux : Aucun",
+          "Tabagisme : néant.",
+          "Alcool : néant.",
+          "Traitements à l'entrée :",
+          "Histoire de la maladie :",
+          "1 m 63 80 kg.",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Conclusion",
+          "Signataire : Dr Paulette Bourg."
+        ],
+        "oublies_ou": {
+          "PARACETAMOL": "autre rubrique"
+        },
+        "sources": {
+          "GAVISCON": "GAVISCON 1 sachet par repas si besoin"
+        }
+      },
+      "45": {
+        "reponse": {
+          "motif": "Promontofixation par voie coelioscopique\nEmphysème pulmonaire avec une intoxication tabagique de 45 paquets année\nFracture humérus droit\nRéduction mammaire bilatérale.\nGynéco-obstétricaux: G3P3:\n3 AVB\nPrésence d'un prolapsus génital\nOn retrouve un prolapsus génital avec C3H3R1 sans incontinence urinaire d'effort sur table.",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies\nAllergies: Iode, Augmentin et Tramadol",
+          "conclusion": "allaitement maternel\nménopause a 48 ans pas de THS\nPatiente veuve, vit seule à domicile, autonome pour les actes de la vie de tous les jours\navec une absence de symptômes urinaires depuis plusieurs mois\nSuites opératoires simples\nReprise de l'alimentation et du transit à J1\nClinique stable permettant un retour à domicile à J1 post opératoire\nSuites opératoires simples\nreprise alimentation et transit à J1",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "LOVENOX",
+              "dose": "4000 UI",
+              "rythme": "/j",
+              "duree": "15 jours",
+              "condition": null
+            },
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "toutes les 6h",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "SPASFON",
+              "dose": "160mg",
+              "rythme": "toutes les 8h",
+              "duree": null,
+              "condition": null
+            }
+          ]
+        },
+        "secondes": 155.18,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 3,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 3
+            },
+            "rythme": {
+              "correct": 3
+            },
+            "duree": {
+              "correct": 1
+            },
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 70,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Huguette Stampardo, 58 ans, est hospitalisée dans le service de Gynécologie du 29/07/2021 au 30/07/2021.",
+          "- Médicaux:",
+          "BPCO",
+          "- Familiaux: 0",
+          "Mode de vie :",
+          "Aucun",
+          "Histoire de la maladie",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Conclusion",
+          "Signataire : Dr Madeleine Bertran."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "LOVENOX": "LOVENOX 4000 UI /j pendant 15 jours",
+          "PARACETAMOL": "PARACETAMOL 1g toutes les 6h",
+          "SPASFON": "SPASFON 160mg toutes les 8h"
+        }
+      },
+      "49": {
+        "reponse": {
+          "motif": "Hypertrophie mammaire bilatérale\nCholecystectomie en 2001\nMigraines avec aura\nMénopause il y a 2 ans\nprise en charge pour une hypertrophie mammaire bilatérale\nIndication à une prise en charge chirurgicale.\nMastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique",
+          "cote": null,
+          "allergies": "Antécédents médicaux, chirurgicaux, familiaux, allergies :",
+          "conclusion": "Suites opératoires simples\nPas de complications hémorragique ou infectieuse\nSortie d'hospitalisation à J2 post opératoire devant bon état clinique.\nSuites simples",
+          "controle": null,
+          "prescriptions": []
+        },
+        "secondes": 88.65,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "oublié": 1,
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [
+            "PARACETAMOL"
+          ],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "allergie inventée",
+        "appels": 56,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Dalhia LE BORGNE, 51 ans, est hospitalisée dans le service de Gynécologie du 05/04/2025 au 07/04/2025",
+          "- G1P1 : 1 césarienne en 1993",
+          "- Pas d'antécédent familial notable",
+          "Mode de vie :",
+          "Vit avec son conjoint",
+          "Pas de notion de violence",
+          "Pas de consommation de toxique",
+          "Aucun",
+          "Histoire de la maladie :",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Conclusion",
+          "RAD à J2",
+          "Dr Paulette Gimenez ubeda."
+        ],
+        "oublies_ou": {
+          "PARACETAMOL": "autre rubrique"
+        },
+        "sources": {}
+      },
+      "157": {
+        "reponse": {
+          "motif": "Madame Epiphanie Michelena, 77 ans, est hospitalisée dans le service de Gynécologie du 21/08/2025 au 26/08/2025 pour une hystérectomie totale avec annexectomie bilatérale et ganglions sentinelles pelviens dans un contexte de cancer de l'endomètre.\nSyndrome anxio-dépressif depuis 40 ans\nArthrose cervicale\nAVC 2021\nRéduction mammaire 2000\nHanche bilatérale (PTH)\ncancer digestif (oncle paternel)\nGynécologiques : nulligeste, pas de contraception oestro-progestative, ménopause à l'âge de 51 ans, pas de traitement hormonal substitutif.\nPatiente adressée par Dr Binaje pour prise en charge d'un cancer de l'endomètre.\nA présenté des saignements d'origine rectale en février 2022.\nPuis métrorragies post-ménopausiques en mars 2022, pendant 3 mois.\nTDM thoraco-abdomino-pelvienne le 11/08 : absence d'argument pour une lésion à distance",
+          "cote": null,
+          "allergies": "Allergie : non connue",
+          "conclusion": "Pas de suivi gynécologique",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "Kardégic",
+              "dose": "160",
+              "rythme": "le matin",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Diazepam",
+              "dose": "10 mg",
+              "rythme": null,
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Mianserine",
+              "dose": "10mg",
+              "rythme": "0-0-1",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Immovane",
+              "dose": "7.5mg",
+              "rythme": "0-0-1",
+              "duree": null,
+              "condition": null
+            },
+            {
+              "nom": "Lovenox",
+              "dose": "4000 UI",
+              "rythme": null,
+              "duree": "30 jours",
+              "condition": "anticoagulation préventive"
+            }
+          ]
+        },
+        "secondes": 207.508,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 1,
+              "ajouté": 4
+            },
+            "dose": {
+              "correct": 1
+            },
+            "rythme": {},
+            "duree": {
+              "correct": 1
+            },
+            "condition": {
+              "ajouté": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [
+            "Kardégic",
+            "Diazepam",
+            "Mianserine",
+            "Immovane"
+          ],
+          "details": [
+            "Lovenox, condition : attendu « rien », obtenu « anticoagulation préventive »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 87,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Antécédents :",
+          "-   Médicaux :",
+          "-   Chirurgicaux :",
+          "-   Familiaux : Diabète, maladie cardio-vasculaire cardiaque",
+          "Traitement :",
+          "Histoire de la maladie",
+          "Traitement de sortie :",
+          "Les suites opératoires ont été simples et la patiente a pu quitter le service le 26/08/2022 avec une prescription de :",
+          "- Antalgiques",
+          "- Soins IDE",
+          "Conclusion :",
+          "En vous remerciant de votre confiance, je vous prie de croire, Cher Confrère, en mes sentiments les meilleurs.",
+          "Signataire : Dr Theresine De Maillard."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "Kardégic": "Kardégic 160 le matin",
+          "Diazepam": "Diazepam 10 mg",
+          "Mianserine": "Mianserine 10mg : 0-0-1",
+          "Immovane": "Immovane 7.5mg : 0-0-1",
+          "Lovenox": "- Anticoagulation préventive Lovenox 4000 UI pendant 30 jours"
+        }
+      },
+      "178": {
+        "reponse": {
+          "motif": null,
+          "cote": null,
+          "allergies": null,
+          "conclusion": "Les suites opératoires ont été simples.\nLe retour à domicile est autorisé le jour même de l'intervention.",
+          "controle": null,
+          "prescriptions": []
+        },
+        "secondes": 9.714,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "ajouté": 0
+            },
+            "dose": {},
+            "rythme": {},
+            "duree": {},
+            "condition": {}
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 6,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation du service de Gynécologie",
+          "Dr Anne-chantal Molinas ."
+        ],
+        "oublies_ou": {},
+        "sources": {}
+      },
+      "198": {
+        "reponse": {
+          "motif": "chirurgie programmée\nGynéco-obstétricaux : G0P0, non ménopausée\nActivité physique 3 fois par semaine pendant 30 min (footing ou natation)\nLe bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.\nIndication de mastectomie totale droite et lymphadenectomie axillaire homolatérale\nAntalgie simple :",
+          "cote": null,
+          "allergies": "Allergies : non connue",
+          "conclusion": "Cicatrices saines, laissées à l'air.\nAntalgie correcte pendant toute la durée du séjour.\nRetour à domicile autorisée le 11/11/2025, à J4.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "1cp x 4 / jour",
+              "duree": "10 jours",
+              "condition": "si douleurs pendant 10 jours"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30mg",
+              "rythme": "1cp x 3 / jour",
+              "duree": "2 jours",
+              "condition": "si douleurs intenses"
+            }
+          ]
+        },
+        "secondes": 124.263,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "correct": 2
+            },
+            "duree": {
+              "correct": 2
+            },
+            "condition": {
+              "différent": 1,
+              "correct": 1
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": [
+            "PARACETAMOL, condition : attendu « si douleurs », obtenu « si douleurs pendant 10 jours »"
+          ]
+        },
+        "allergie": "correct",
+        "appels": 52,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Sophiane Perrotin, 33 ans, est hospitalisée dans le service de Gynécologie du 08/11/2205 au 11/11/2025.",
+          "Antécédents",
+          "- Médicaux: aucun",
+          "- Chirurgicaux: aucun",
+          "- Familiaux : non connu",
+          "Mode de vie : enseignante, vit seule.",
+          "Histoire de la maladie",
+          "Patiente âgée de 33 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation.",
+          "Evolution dans le service",
+          "Traitement de sortie",
+          "Signataire : Dr Joel Barbera sales."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "- PARACETAMOL 1g : 1cp x 4 / jour si douleurs pendant 10 jours",
+          "ACUPAN": "- ACUPAN 30mg : 1cp x 3 / jour si douleurs intenses pendant 2 jours."
+        }
+      },
+      "271": {
+        "reponse": {
+          "motif": "chirurgie programmée\nMédicaux : obésité\nPatiente âgée de 32 ans suivie dans le cadre d'une hypertrophie mammaire bilatérale symptomatique éligible à une prise en charge chirurgicale de type mastoplastie bilatérale de réduction.\nNausées et vomissements à J1 de l'intervention gênant la reprise de l'alimentation.\nAntalgie simple :",
+          "cote": null,
+          "allergies": null,
+          "conclusion": "Suites opératoires :\nCicatrices saines.",
+          "controle": null,
+          "prescriptions": [
+            {
+              "nom": "PARACETAMOL",
+              "dose": "1g",
+              "rythme": "1 cp x 4 / jour",
+              "duree": "10 jours",
+              "condition": "si douleurs"
+            },
+            {
+              "nom": "ACUPAN",
+              "dose": "30 mg",
+              "rythme": "1 cp x 3 / jour",
+              "duree": "5 jours",
+              "condition": "si douleurs persistantes"
+            }
+          ]
+        },
+        "secondes": 106.767,
+        "conforme": true,
+        "prescriptions": {
+          "bilan": {
+            "nom": {
+              "correct": 2,
+              "ajouté": 0
+            },
+            "dose": {
+              "correct": 2
+            },
+            "rythme": {
+              "correct": 2
+            },
+            "duree": {
+              "correct": 2
+            },
+            "condition": {
+              "correct": 2
+            }
+          },
+          "oublies": [],
+          "ajoutes": [],
+          "details": []
+        },
+        "allergie": "correct",
+        "appels": 51,
+        "erreur": null,
+        "a_relire": [
+          "Compte rendu d'hospitalisation de Gynécologie",
+          "Madame Marie-marthe Peyrichout, 32 ans, est hospitalisée dans le service de Gynécologie du 03/12/2025 au 05/12/2025.",
+          "Antécédents :",
+          "Mode de vie : en couple, enseignante.",
+          "Histoire de la maladie :",
+          "Evolution dans le service",
+          "Introduction d'un traitement symptomatique.",
+          "Sortie autorisée le 05/12/2025.",
+          "Traitement de sortie",
+          "Signataire : Dr Dominique Beurdouche."
+        ],
+        "oublies_ou": {},
+        "sources": {
+          "PARACETAMOL": "-   PARACETAMOL 1g : 1 cp x 4 / jour pendant 10 jours si douleurs",
+          "ACUPAN": "-   ACUPAN 30 mg : 1 cp x 3 / jour pendant 5 jours si douleurs persistantes."
+        }
+      }
+    }
+  }
+}

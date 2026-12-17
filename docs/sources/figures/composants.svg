@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="Lato,sans-serif"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333F4C"/></marker></defs><rect x="250" y="10" width="220" height="60" fill="#333F4C" stroke="#333F4C" stroke-width="1.2"/>
+<text x="360.0" y="37.0" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Navigateur</text>
+<text x="360.0" y="53.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="400">maquette HTML, un seul fichier</text>
+<rect x="10" y="160" width="200" height="86" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="110.0" y="184.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Worker Python (8001)</text>
+<text x="110.0" y="200.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">Whisper small</text>
+<text x="110.0" y="216.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">Qwen2.5 7B via Ollama</text>
+<text x="110.0" y="232.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">règles et contrôles</text>
+<rect x="260" y="160" width="200" height="86" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="360.0" y="192.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">HAPI FHIR 9.0.0 (8090)</text>
+<text x="360.0" y="208.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">$populate, $extract</text>
+<text x="360.0" y="224.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">$validate, stockage</text>
+<rect x="510" y="160" width="200" height="86" fill="#EFF0F1" stroke="#333F4C" stroke-width="1.2"/>
+<text x="610.0" y="200.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">Relais terminologique</text>
+<text x="610.0" y="216.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">réponses gardées sur disque</text>
+<path d="M290 70L130 160" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="198.0" y="109.0" text-anchor="end" font-size="12" fill="#26303a">audio, texte</text>
+<path d="M360 70L360 160" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="368.0" y="119.0" text-anchor="start" font-size="12" fill="#26303a">opérations FHIR</text>
+<path d="M460 203L510 203" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="485.0" y="197.0" text-anchor="middle" font-size="12" fill="#26303a">codes</text>
+<rect x="540" y="10" width="170" height="60" fill="#fff" stroke="#333F4C" stroke-width="1.2"/>
+<text x="625.0" y="37.0" text-anchor="middle" fill="#26303a" font-size="13.5" font-weight="700">tx.fhir.org</text>
+<text x="625.0" y="53.0" text-anchor="middle" fill="#26303a" font-size="12" font-weight="400">SNOMED CT, LOINC</text>
+<path d="M470 40L540 40" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="505.0" y="34.0" text-anchor="middle" font-size="12" fill="#26303a">$expand</text>
+<path d="M625 160L625 70" stroke="#333F4C" stroke-width="1.4" fill="none" marker-end="url(#f)"/>
+<text x="633.0" y="119.0" text-anchor="start" font-size="12" fill="#26303a">$validate-code</text></svg>

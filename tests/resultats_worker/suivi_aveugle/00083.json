@@ -1,0 +1,120 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 83,
+  "entree": "e61d800b65322cf26f8cd6ee99fa0c44e4b047f1c286c28783302c0755d0c624",
+  "secondes": 14.008,
+  "appels": [
+    7.251,
+    6.752
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Sabot présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nLe transit est repris dès J1, initialement à type de gaz puis de selles. On constate une reprise rapide, spontanée et de qualité satisfaisante de la miction.\nLes pansements des orifices de trocart restent propres durant le séjour, de même que l'abdomen reste souple.\nDevant cette bonne évolution, nous autorisons Mme Sabot à regagner son domicile le 22/11/2025.\nHystérectomie totale avec annexectomie gauche, suites simples, RAD à J3",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "LOVENOX 4000UI/j pendant 15 jours",
+        "produit": "LOVENOX",
+        "dose": "4000UI",
+        "rythme": "/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": 15
+      },
+      {
+        "source": "PARACETAMOL 1g/6h",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "/6h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "NEFOPAM 30mg/6h si besoin",
+        "produit": "NEFOPAM",
+        "dose": "30mg",
+        "rythme": "/6h",
+        "voie": null,
+        "condition": "si besoin",
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "hystérectomie totale avec annexectomie gauche.",
+        "Patiente de 52 ans, aux antécédents de kyste dermoïde annexiel gauche déjà kystectomisé et de néoplasie mammaire pour laquelle elle bénéficie depuis 2017 d'une hormonothérapie à type de TAMOXIFENE."
+      ],
+      "Traitement habituel": [
+        "VENTOLINE si besoin",
+        "TAMOXIFENE"
+      ],
+      "Actes et examens": [
+        "Le contrôle échographique annuel retrouvait un épaississement important de l'endomètre, l'analyse du prélèvement à la pipelle de Cornier montrait une hyperplasie adénomateuse de l'endomètre, confirmée par l'analyse des copeaux d'endométrectomie de juin 2025.",
+        "On retrouve malheureusement une récidive importante de l'épaississement endométrial sur l'échographie à distance en octobre 2025.",
+        "On propose donc une hystérectomie totale avec annexectomie gauche.",
+        "A son arrivée dans le service, Mme Sabot est stable, consciente et orientée. Elle est bien à jeun et ne présente aucune plainte. Le bilan opératoire réalisé la veille était sans particularité.",
+        "Elle est immédiatement transférée au bloc opératoire pour son intervention."
+      ],
+      "Surveillance et contacts": [
+        "Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ."
+      ],
+      "Planification des soins": [
+        "Consultation post-opératoire le 18/12/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Josiane Sabot, 52 ans, est hospitalisée dans le service de Gynécologie du 19 au 22/11/2025.",
+      "Médicaux : asthme sous VENTOLINE, néoplasie mammaire droite 2017 (CLI grade 2, HER2-, N+ : curage, tumorectomie, chimiothérapie, radiothérapie et hormonothérapie)",
+      "Chirurgicaux : kystectomie pour kyste dermoïde annexiel gauche en 2020, endométrectomie par hystéroscopie en juin 2025",
+      "Gynéco-obstétricaux : G2P2 (2 césariennes pour siège)",
+      "Aucune intoxication alcoolo-tabagique",
+      "Mode de vie : vit avec son mari, hôtesse de caisse en mi-temps thérapeutique",
+      "Signataire : Dr Francine Monsirmen."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "18/12/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-12-18",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire le 18/12/2025."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": "gauche",
+      "coherente": true,
+      "opere": "gauche"
+    },
+    "date_acte": null
+  }
+}

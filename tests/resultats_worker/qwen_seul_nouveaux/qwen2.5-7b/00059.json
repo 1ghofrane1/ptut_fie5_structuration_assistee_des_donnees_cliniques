@@ -1,0 +1,37 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantification": "Q4_K_M",
+    "ollama": "0.40.22",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 768,
+      "seed": 42
+    },
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "consigne": "670650e6b7ba18ea6da34b76452f20e5c0ba99381791f5b75026b04fd72a405d",
+    "reference": "cf0d093ac820426e58c56d22e90a7375495f93bc6ca8d2dad2c2888f0ebc5120"
+  },
+  "document": 59,
+  "entree": "964d050bf6689c767edbcdd30b5c38edce512ba54de0263506d2380f33d3b8d5",
+  "secondes": 15.165,
+  "brut": {
+    "model": "qwen2.5:7b",
+    "created_at": "2026-12-16T16:13:09.7931565Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"motif\":\"Mastectomie droite avec curage axillaire\",\"cote\":\"droite\",\"allergies\":null,\"conclusion\":\"Mastectomie droite avec curage axillaire pour CCI du sein droit métastatique au niveau ganglionnaire axillaire\",\"controle\":\"13/03/2025\",\"prescriptions\":[{\"nom\":\"PARACETAMOL\",\"dose\":null,\"rythme\":null,\"duree\":null,\"condition\":\"si besoin\"},{\"nom\":\"Pansements secs\",\"dose\":null,\"rythme\":\"tous les 48h\",\"duree\":\"jusqu'à cicatrisation complète\",\"condition\":\"par IDE à domicile\"}]}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 15163312200,
+    "load_duration": 6329400,
+    "prompt_eval_count": 1112,
+    "prompt_eval_cached_count": 559,
+    "prompt_eval_duration": 968195000,
+    "eval_count": 159,
+    "eval_duration": 14148904000
+  }
+}

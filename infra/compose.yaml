@@ -1,0 +1,21 @@
+# HAPI avec vérification des codes LOINC et SNOMED CT. Voir docs/avertissements_hdr.md.
+name: fyrstain
+services:
+  terminologie:
+    image: python:3.13-alpine
+    command: python -u /app/serveur_terminologie.py 8010
+    environment:
+      TERMINOLOGIE_PUBLIQUE: ${TERMINOLOGIE_PUBLIQUE:-}
+    volumes:
+      - ./terminologie:/app
+  hapi:
+    # Même image que le conteneur ptut-fhir d'origine.
+    image: hapiproject/hapi@sha256:08afec00897a5813b165ff2e8b03ca075986493518bd7a279b9f7c0b89de152f
+    depends_on: [terminologie]
+    environment:
+      SPRING_CONFIG_ADDITIONAL_LOCATION: /profiles/
+      SPRING_PROFILES_ACTIVE: qe
+    ports:
+      - "127.0.0.1:${HAPI_PORT:-8090}:8080"
+    volumes:
+      - ./terminologie/profiles:/profiles:ro

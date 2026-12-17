@@ -1,0 +1,100 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b8f19ceef49123e6149609359dee2e3886300aa523fb9cdd2c8d0bbc716b9929"
+  },
+  "document": 206,
+  "entree": "dbf1834be45a5e6c7149e2f6e313a753648bbd6f8dccfcd78f5759c13014866d",
+  "secondes": 12.682,
+  "appels": [
+    4.989,
+    7.689
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples.\nBonne reprise mictionnelle et du transit. Pas de métrorragies voie basse.\nDouleurs soulagées par les antalgiques simples et de l'ACTISKENAN 5 mg les 24 premières heures.\nAbdomen souple et cicatrices propres le jour de la sortie.\nRetour à domicile autorisé après 48h.\nPatiente de 50 ans hospitalisée pour annexectomie bilatérale par voie coelioscopique. Suites opératoires simples. Retour à domicile à J2, consultation postopératoire prévue dans 15 jours.",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "Doliprane 1g/6h,",
+        "produit": "Doliprane",
+        "dose": "1g",
+        "rythme": "/6h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Acupan 30mg toutes les 6h si douleurs non soulagée par le Doliprane",
+        "produit": "Acupan",
+        "dose": "30mg",
+        "rythme": "toutes les 6h",
+        "voie": null,
+        "condition": "si douleurs non soulagée par le Doliprane",
+        "duree_jours": null
+      },
+      {
+        "source": "Spasfon 80mg 2cp toutes les 8h",
+        "produit": "Spasfon",
+        "dose": "80mg",
+        "rythme": "2cp toutes les 8h",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Lovenox 0,6 1x/jour pendant 1 mois",
+        "produit": "Lovenox",
+        "dose": null,
+        "rythme": "/jour",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null,
+        "duree_texte": "1 mois"
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Annexectomie bilatérale par voie coelioscopique.",
+        "Découverte lors d'un scanner réalisé pour un 1er épisode de pyélonéphrite obstructive gauche de masses annexielles bilatérales de 15 cm à gauche et 5 cm à droite, classé O-Rads 3 lors du bilan IRM."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée: Aucun"
+      ],
+      "Actes et examens": [
+        "Programmation d'une annexectomie bilatérale par cœlioscopie +/- omentectomie infra colique et des biopsies péritonéales multiples en fonction de l'examen extemporané."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Manaé Roux, 50 ans, est hospitalisée dans le service de Gynécologie du 18/12/2018 au 20/12/2018.",
+      "Médicaux :",
+      "o SAOS appareillé.",
+      "o Surpoids.",
+      "o Accident ischémique transitoire en 2015 sous KARDEGIC.",
+      "Chirurgicaux :",
+      "o Appendicectomie par Mac Burney.",
+      "Gynécologique-obstétricaux :",
+      "o G4P3 : une fausse couche et trois accouchements voie basse eutociques en 1986, 1987 et 1992, allaitement artificiel.",
+      "o Dernière mammographie il y a environ 2 ans.",
+      "o Ménarche à l'âge de 11 ans.",
+      "o Ménopausée à 44 ans, pas de THM.",
+      "Mode de vie : Ne travaille pas. Trois enfants présents, vivent à proximité.",
+      "Signataire : Dr Fernand Biol."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "à préciser",
+      "acte": "bilatéral",
+      "coherente": null,
+      "opere": "bilatéral"
+    },
+    "date_acte": null
+  }
+}

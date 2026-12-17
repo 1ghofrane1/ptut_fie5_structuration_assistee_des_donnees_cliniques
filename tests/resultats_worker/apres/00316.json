@@ -1,0 +1,58 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 316,
+  "entree": "77fc14feb8fd0b240fa2a3b04461a0ea827c526ec5576d585e66f47022a7750c",
+  "secondes": 4.538,
+  "appels": [
+    3.5,
+    1.037
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Suites opératoires simples\nDouleurs soulagées par les antalgiques usuels\nAblation du pansement compressif à J2, cicatrice propre, un hématome localisé.\nSortie autorisée le 30/03/2025\nPatiente de 78 ans, hospitalisée pour la prise en charge d'un cancer mammaire droit par tumorectomie du quadrants supéro-externes du sein droit. Suites opératoires simples, retour à domicile à J2",
+    "allergies": [
+      "Allergies: non connue"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "Zonectomie quadrant supéro externe sein droit",
+        "Patiente de 78 ans s'étant auto palpée un nodule au niveau du quadrant supéro-externe du sein droit, correspond à un cancer du sein."
+      ],
+      "Traitement habituel": [
+        "TRIPLIXAM"
+      ],
+      "Actes et examens": [
+        "Histologie: carcinome canalaire in situ sans composant infiltrante sur la biopsie, récepteurs hormonaux positifs, Her2 négatif et Ki67 10%. La lésion radiologique décrite mesure 10 mm sur le rayon de 10 heures du sein droit, à 10 cm du mamelon.",
+        "Indication à une prise en charge chirurgicale."
+      ],
+      "Planification des soins": [
+        "Sécher la cicatrice en tamponnant, fils résorbable"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Michelle Cabrera-vilmen, 78 ans, est hospitalisée dans le service de Gynécologie du 28/03/2021 au 30/03/2025.",
+      "RAC serré",
+      "HTA sous trithérapie",
+      "Appendicectomie et cholécystectomie il y a des années",
+      "Mode de vie: Ancienne couturière, vie seule en maison de plain-pied",
+      "Signataire : Dr Jacky Vanacker.",
+      "Antalgiques"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies: non connue"
+      }
+    ]
+  }
+}

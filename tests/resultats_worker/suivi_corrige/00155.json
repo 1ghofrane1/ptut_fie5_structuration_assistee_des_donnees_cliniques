@@ -1,0 +1,126 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 155,
+  "entree": "f069c5fded390ba4c543fe8d3ddf186d442b8f39c55be435d0af28408160637e",
+  "secondes": 9.883,
+  "appels": [
+    3.851,
+    6.028
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Patiente bien soulagée par la prise de PARACETAMOL 1g, KETOPROFENE 100 mg et ACUPAN 30 mg per os.\nDevant l'évolution clinique favorable, la patiente a pu quitter le service le 10/09.\nMastoplastie de réduction non incidentée et d'évolution favorable.",
+    "allergies": [
+      "Allergies : pas d'allergies connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g, 1 comprimé/6h si besoin",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "1 comprimé/6h",
+        "voie": null,
+        "condition": "si besoin",
+        "duree_jours": null
+      },
+      {
+        "source": "KETOPROFENE 100 mg, 1 comprimé/12h si besoin",
+        "produit": "KETOPROFENE",
+        "dose": "100 mg",
+        "rythme": "1 comprimé/12h",
+        "voie": null,
+        "condition": "si besoin",
+        "duree_jours": null
+      },
+      {
+        "source": "ACUPAN 30 mg, 1 comprimé/6h si besoin.",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "1 comprimé/6h",
+        "voie": null,
+        "condition": "si besoin",
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Mastoplastie de réduction",
+        "Patiente de 25 ans présentant une hypertrophie mammaire avec répercussion sur la qualité de vie quotidienne notamment en lien avec des douleurs dorsales."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : 0"
+      ],
+      "Actes et examens": [
+        "Bilan sénologique réalisé en 06/2025 normal, ACR1 bilatéral.",
+        "Constantes à l'entrée : apyrétique (36,9°C), normotendue (123/84 mmHg)",
+        "Pas de doléance particulière, notamment algique",
+        "Examens complémentaires : Hb 12,4 g/L, plaquettes 180 G/L, leucocytes 8 G/L, crase sans particularité, ionogramme sans particularité. RAI négative.",
+        "Retrait des drains de Redons aspiratifs le 10/09, 30 cc à gauche et 35 cc à droite, geste non incidenté."
+      ],
+      "Planification des soins": [
+        "Ordonnance pour soins IDE avec réfections de pansement et soin de cicatrice jusqu'à cicatrisation complète (les fils sont résorbables).",
+        "Soutien-gorge de contention à porter en permanence nuit et jour pendant 2 mois.",
+        "Rendez-vous post-opératoire prévu le 13/10/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Monique Faure, 25 ans, est hospitalisée dans le service de Gynécologie du 09/09/2025 au 10/09/2025 .",
+      "obésité grade II",
+      "Antécédents chirurgicaux : 0",
+      "Groupe sanguin : A positif",
+      "Signataire : Dr Pierre Garro."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : pas d'allergies connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prescrit",
+        "source": "Ordonnance pour soins IDE avec réfections de pansement et soin de cicatrice jusqu'à cicatrisation complète (les fils sont résorbables)."
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "13/10/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-10-13",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Rendez-vous post-opératoire prévu le 13/10/2025."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": null,
+      "acte": null,
+      "coherente": null,
+      "opere": null
+    },
+    "date_acte": null
+  }
+}

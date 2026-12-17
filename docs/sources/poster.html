@@ -1,0 +1,36 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Poster Fyrstain</title><style>/*POLICES*/
+@page{size:420mm 594mm;margin:0}*{box-sizing:border-box;margin:0}
+body{width:420mm;height:593mm;font:21pt/1.42 Lato,sans-serif;color:#26303a;display:flex;flex-direction:column;overflow:hidden;-webkit-print-color-adjust:exact}
+header{padding:20mm 26mm 11mm;display:grid;grid-template-columns:1fr 78mm;gap:12mm;align-items:center}
+header svg{width:78mm;height:auto}
+h1{grid-column:1/-1;white-space:nowrap;font:600 82pt/1.02 Georama;color:#333F4C;letter-spacing:-.5pt}
+.chapo{font-size:28pt;line-height:1.35;max-width:262mm}
+.parcours{background:#333F4C;color:#fff;padding:11mm 26mm;display:grid;grid-template-columns:repeat(5,1fr);gap:9mm;-webkit-print-color-adjust:exact}
+.parcours h3{font:600 27pt/1.1 Georama;margin-bottom:2.5mm}.parcours p{font-size:17.5pt;line-height:1.35}
+.parcours div+div{border-left:.6mm solid #7d8892;padding-left:7mm}
+.ecran{background:#EFF0F1;padding:13mm 26mm 11mm}
+.ecran img{width:100%;display:block;border:.4mm solid #c9ced3}
+.ecran p{margin-top:5mm;font-size:18.5pt;color:#4a5560}
+main{padding:12mm 26mm 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:15mm;flex:1}
+h2{font:600 34pt/1.1 Georama;color:#333F4C;margin-bottom:5mm}
+main p{font-size:19.5pt;margin-bottom:4mm}
+table{width:100%;border-collapse:collapse;font-size:18.5pt;line-height:1.3}td{padding:2.6mm 0;border-top:.3mm solid #c9ced3;vertical-align:top}td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:5mm}
+.zero{color:#E40032;font:600 34pt/1.1 Georama;margin-bottom:3mm}
+footer{padding:8mm 26mm 13mm;margin:0;font-size:16pt;line-height:1.45;color:#4a5560;display:grid;grid-template-columns:1.25fr 1.3fr;gap:15mm}
+footer b{color:#26303a;font-size:18.5pt;white-space:nowrap}
+</style><body>
+<header><h1>De la dictée à la lettre de sortie</h1><p class="chapo">Le médecin dicte. Le prototype prépare la lettre et montre d’où vient chaque information. Le médecin décide, puis la lettre est enregistrée au format européen FHIR.</p><!--LOGO--></header>
+<section class="parcours">
+<div><h3>Dicter</h3><p>Whisper transcrit la voix en local. Le texte se corrige.</p></div>
+<div><h3>Proposer</h3><p>Qwen2.5 7B et des règles repèrent motif, actes, allergies et prescriptions.</p></div>
+<div><h3>Préremplir</h3><p><b>$populate</b> remplit le questionnaire des prescriptions.</p></div>
+<div><h3>Relire</h3><p>Le médecin vérifie, corrige, ajoute un code SNOMED CT et approuve.</p></div>
+<div><h3>Enregistrer</h3><p><b>$extract</b>, contrôle européen, puis dépôt dans HAPI FHIR.</p></div></section>
+<section class="ecran"><img src="figures/relecture.png" alt="Écran de relecture"><p>Relecture d’une patiente fictive. Le bouton Source surligne la phrase d’origine dans la dictée. La dose, absente de la dictée, reste non renseignée.</p></section>
+<main>
+<div><h2>Format européen</h2><p class="zero">0 erreur<br>3 avertissements</p><p>Contrôle du 17 décembre 2026 avec les profils HL7 Europe HDR 1.0.0. L’essai d’origine donnait 55 avertissements.</p><p>La lettre relue dans HAPI est identique à la lettre approuvée. Ce contrôle est technique. Il ne vaut pas certification EHDS.</p></div>
+<div><h2>Extraction</h2><p>Score F1 sur 8 comptes rendus fictifs PARHAF, jamais vus pendant le développement :</p><table><tr><td>Qwen seul</td><td>70,7 %</td></tr><tr><td>Qwen et règles du projet</td><td>97,4 %</td></tr></table><p style="margin-top:5mm">Sur 60 dictées écrites pour piéger le modèle, aucun médicament n’est inventé. Mais 17 points sur 111 sont faux ou oubliés sans avertissement.</p></div>
+<div><h2>Ce qui reste à prouver</h2><p>Les noms de médicaments sont fragiles : 5 sur 12 mal transcrits avec une voix de synthèse claire.</p><p>Le prototype n’a pas de connaissance médicale : il ne relie pas l’amoxicilline à une allergie à la pénicilline.</p><p>Aucune voix humaine ni aucun temps de relecture par un médecin n’ont encore été mesurés.</p></div>
+</main>
+<footer><div><b>Yasmine Belarbi, Ghofrane Bouallegue, Antonio Fauci</b><br>Projet tutoré FIE5, ISIS · décembre 2026</div><div>Commanditaire : Luc Chatty, Fyrstain. Tutrice : Imen Meghdiche, ISIS. Référent métier : Renaud Schiappa, Centre Antoine Lacassagne.<br>Sources : HL7 Europe HDR 1.0.0 ; PARHAF, Health Data Hub, CC BY 4.0. Cas et données fictifs.</div></footer>
+</body></html>

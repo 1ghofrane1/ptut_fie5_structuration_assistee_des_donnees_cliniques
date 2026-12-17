@@ -1,3 +1,5 @@
+import json
+
 from flask import Flask, jsonify, request
 from faster_whisper import WhisperModel
 
@@ -33,15 +35,27 @@ def transcrire():
 
 @app.post("/structurer")
 def proposer_rubriques():
-    from structuration import structurer
+    from structuration import structurer, SourceInvalide
     texte = request.form.get("texte", "").strip()
     if not texte:
         return jsonify(erreur="La transcription est vide."), 400
     try:
         return jsonify(structurer(texte))
+    except SourceInvalide as erreur:
+        return jsonify(erreur=str(erreur)), 422
     except (OSError, ValueError, KeyError, TypeError) as erreur:
         app.logger.warning("Extraction indisponible : %s", type(erreur).__name__)
         return jsonify(erreur="Extraction indisponible. Vérifiez que Qwen est lancé dans Ollama."), 503
+
+
+@app.post("/suivi")
+def proposer_suivi():
+    """Examens en attente, soins, consultations et côté opéré. Sans appel à Qwen."""
+    from suivi import lire_suivi
+    try:
+        return jsonify(lire_suivi(json.loads(request.form.get("rubriques", ""))))
+    except (ValueError, TypeError, AttributeError):
+        return jsonify(erreur="Les rubriques reçues sont illisibles."), 400
 
 
 if __name__ == "__main__":

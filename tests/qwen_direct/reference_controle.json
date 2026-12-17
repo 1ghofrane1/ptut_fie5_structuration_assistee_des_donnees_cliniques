@@ -1,0 +1,150 @@
+{
+  "20": {
+    "motif": "plastie d'agrandissement mammaire",
+    "cote": "bilatéral",
+    "allergies": "Aucune allergie connue",
+    "conclusion": "Hospitalisation en gynécologie pour plastie mammaire d'agrandissement avec pose de prothèse dans un contexte d'atrophie mammaire bilatérale.",
+    "controle": "03/11/2025",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "par 6h",
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "31": {
+    "motif": "Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+    "cote": "gauche",
+    "allergies": "Allergie : Aucune",
+    "conclusion": "Zonectomie gauche et curage ganglionnaire axillaire gauche pour CCI SBR du quadrant supéro-externe du sein gauche",
+    "controle": "25/10/2024",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "45": {
+    "motif": "Promontofixation par voie coelioscopique",
+    "cote": null,
+    "allergies": "Allergies: Iode, Augmentin et Tramadol",
+    "conclusion": "Promontofixation par voie coelioscopique pour prolapsus C3H3R1",
+    "controle": "15/09/2021",
+    "prescriptions": [
+      {
+        "nom": "LOVENOX",
+        "dose": "4000 UI",
+        "rythme": "/j",
+        "duree": "15 jours",
+        "condition": null
+      },
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "toutes les 6h",
+        "duree": null,
+        "condition": null
+      },
+      {
+        "nom": "SPASFON",
+        "dose": "160mg",
+        "rythme": "toutes les 8h",
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "49": {
+    "motif": "Hypertrophie mammaire bilatérale",
+    "cote": "bilatéral",
+    "allergies": null,
+    "conclusion": "Mastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique",
+    "controle": "26/05/2025",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "duree": null,
+        "condition": null
+      }
+    ]
+  },
+  "157": {
+    "motif": null,
+    "cote": "bilatéral",
+    "allergies": "Allergie : non connue",
+    "conclusion": "Hystérectomie totale avec annexectomie bilatérale et procédure des ganglions sentinelles pelviens dans un contexte d'adénocarcinome endométrioïde de grade 1.",
+    "controle": "22/09/2025",
+    "prescriptions": [
+      {
+        "nom": "Lovenox",
+        "dose": "4000 UI",
+        "rythme": null,
+        "duree": "30 jours",
+        "condition": null
+      }
+    ]
+  },
+  "178": {
+    "motif": null,
+    "cote": null,
+    "allergies": null,
+    "conclusion": null,
+    "controle": "12/09/2025",
+    "prescriptions": []
+  },
+  "198": {
+    "motif": "chirurgie programmée",
+    "cote": "droite",
+    "allergies": "Allergies : non connue",
+    "conclusion": "mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein.",
+    "controle": "30/11/2025",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "1cp x 4 / jour",
+        "duree": "10 jours",
+        "condition": "si douleurs"
+      },
+      {
+        "nom": "ACUPAN",
+        "dose": "30mg",
+        "rythme": "1cp x 3 / jour",
+        "duree": "2 jours",
+        "condition": "si douleurs intenses"
+      }
+    ]
+  },
+  "271": {
+    "motif": "chirurgie programmée",
+    "cote": "bilatéral",
+    "allergies": null,
+    "conclusion": "mastoplastie bilatérale de réduction sans complication.",
+    "controle": "05/01/2026",
+    "prescriptions": [
+      {
+        "nom": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "1 cp x 4 / jour",
+        "duree": "10 jours",
+        "condition": "si douleurs"
+      },
+      {
+        "nom": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "1 cp x 3 / jour",
+        "duree": "5 jours",
+        "condition": "si douleurs persistantes"
+      }
+    ]
+  }
+}

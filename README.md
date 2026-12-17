@@ -2,20 +2,40 @@
 
 Ce projet transforme une dictée fictive en propositions de lettre de sortie. Le parcours est : audio → transcription avec Whisper small (ou texte déjà transcrit) → structuration avec Qwen2.5:7b via Ollama → relecture médicale → Bundle FHIR `document` → contrôle HDR et dépôt sur HAPI local. Le médecin vérifie et corrige les propositions avant la génération du document.
 
+**État au 17 décembre 2026.** Le parcours fonctionne de bout en bout sur des cas fictifs. Contrôle européen HDR 1.0.0 : 0 erreur, 3 ou 4 avertissements selon la lettre. Les limites mesurées sont dans [Fonctionnement et limites du modèle](docs/limites_modele.md).
+
+## Documents
+
+| Document | Contenu |
+|---|---|
+| [Note de cadrage v5](00_note_de_cadrage_v5.pdf) | Objectifs, périmètre, planning, risques, points à confirmer |
+| [État de l’art v7](01_etat_de_l_art_v7.pdf) | Réglementation, FHIR, SDC, techniques |
+| [Analyse de l’existant v7](02_analyse_de_l_existant_v7.pdf) | Outils comparés, choix, essais de la brique HAPI |
+| [Document technique v7](03_document_technique_v7.pdf) | Architecture, `$populate`, `$extract`, contrôles, mesures, limites |
+| [Poster A2](docs/poster_fyrstain_A2.pdf) | Présentation générale |
+| [Recette](docs/recette.md) | Démonstration pas à pas |
+| [Textes anglais](docs/briefings_EN.md) | Contenu des deux présentations demandées |
+
+Les sources modifiables des PDF sont dans [`docs/sources`](docs/sources). Pour les régénérer : `python -X utf8 docs/sources/generer_pdf.py`. Les versions v4 et v6 sont conservées comme historique.
+
 ## Choix du modèle d’extraction
 
 La [comparaison directe des six modèles](tests/qwen_direct/README.md) utilise douze comptes rendus entiers de sénologie, sans le worker. Les rapports permettent de vérifier chaque réponse brute en regard du texte original et des champs attendus. Les essais du parcours applicatif mesurent séparément l’effet des règles du worker.
 
+L'[évaluation du worker](docs/evaluation_worker.md) compare Qwen seul, le worker initial et le worker optimisé. Sur 8 comptes rendus jamais vus pendant le développement, le F1 est de 70,7 %, 69,8 % et 97,4 %. Ces textes ont ensuite servi à une correction : le score actuel, 98,2 %, n’est plus une mesure indépendante.
+
 ## Démarrer sous Windows
 
-Prérequis : Docker Desktop, le conteneur `ptut-fhir`, l'environnement Python `.venv-audio` et Ollama. Node.js sert aux tests FHIR ci-dessous. Installer le modèle une fois avec `ollama pull qwen2.5:7b`. Ouvrir deux terminaux PowerShell à la racine du dépôt.
+Prérequis : Docker Desktop, l'environnement Python `.venv-audio` et Ollama. Node.js sert aux tests FHIR ci-dessous. Installer le modèle une fois avec `ollama pull qwen2.5:7b`. Ouvrir deux terminaux PowerShell à la racine du dépôt.
 
 **Terminal 1 — HAPI et maquette :**
 
 ```powershell
-docker start ptut-fhir
+docker compose -f infra/compose.yaml up -d
 .\infra\lancer-maquette.ps1 -Projet "$PWD"
 ```
+
+La première commande démarre HAPI (port 8090) et le relais terminologique. La base de HAPI est en mémoire : arrêter le conteneur ou redémarrer le poste efface les lettres déposées. Le port 8090 doit être libre : l'ancien conteneur `ptut-fhir` ne doit pas tourner en même temps.
 
 Le lanceur vérifie HAPI et le préremplissage des prescriptions, puis sert la maquette sur `http://127.0.0.1:8000`.
 
@@ -25,13 +45,13 @@ Le lanceur vérifie HAPI et le préremplissage des prescriptions, puis sert la m
 .\.venv-audio\Scripts\python.exe .\worker\serveur_audio.py
 ```
 
-Attendre `Running on http://127.0.0.1:8001`, puis ouvrir [la maquette](http://127.0.0.1:8000/web/Maquette_Fyrstain_V6.html). Après une modification du worker, redémarrer ce deuxième serveur et actualiser la page.
+Attendre `Running on http://127.0.0.1:8001`, puis ouvrir [la maquette](http://127.0.0.1:8000/web/Maquette_Fyrstain_V6.html). Après une modification du worker, redémarrer ce deuxième serveur et actualiser la page avec **Ctrl + F5**.
 
 ## Essayer le parcours
 
 Pour la démonstration du 18 décembre, suivre la [recette pas à pas](docs/recette.md). Le bouton **Charger une dictée libre fictive** permet de tester le worker sans micro. Après validation, **Télécharger le rapport HDR** fournit les résultats de chaque profil et la référence du dépôt confirmé.
 
-Le [document technique avec annexe SDC](docs/document_technique_v6_annexe_SDC.pdf) détaille les appels et contrôles en dernière page. Voir également le [poster A2](docs/poster_fyrstain_A2.pdf), les [deux textes de présentation en anglais](docs/briefings_EN.md) et le [protocole PARTAGES et Whisper](docs/partages.md).
+Le [document technique](03_document_technique_v7.pdf) détaille les appels et les contrôles. Le [protocole PARTAGES et Whisper](docs/partages.md) explique comment mesurer une lecture à voix haute.
 
 1. Dans **Dictée**, importer un audio fictif, utiliser le micro ou saisir un texte. Relire et corriger la transcription avant **Préparer la relecture**. Un exemple de texte est disponible dans [`tests/dictee/dictee_martin_contextuelle.txt`](tests/dictee/dictee_martin_contextuelle.txt).
 2. Dans **Relecture médicale**, vérifier chaque proposition et sa phrase source. Compléter une durée absente seulement après décision du praticien. Une allergie suspectée doit garder le statut incertain. Les passages libres détectés comme cliniques bloquent l'approbation jusqu'à leur traitement.
@@ -54,7 +74,7 @@ Les scripts [`tests/populate/tester.ps1`](tests/populate/tester.ps1) et [`tests/
 
 ## Tester le codage clinique et les durées
 
-En mode HAPI, ouvrir **Modifier** dans la rubrique concernée. Rechercher un terme court et vérifier le concept avant de le confirmer. La recherche SNOMED CT utilise [FHIRsmith](https://tx.fhir.org/R4) via `ValueSet/$expand`. Seul le terme de recherche est envoyé avec les paramètres terminologiques. Le jeu de valeurs facultatif sur HAPI local s'applique aux allergies.
+En mode HAPI, cliquer sur **Associer un code** sous la ligne concernée. Le nom du médicament est déjà rempli. Pour les autres lignes, saisir un terme court. Vérifier le concept avant de le choisir. La recherche SNOMED CT utilise [FHIRsmith](https://tx.fhir.org/R4) via `ValueSet/$expand`. Seul le terme de recherche est envoyé avec les paramètres terminologiques. Le jeu de valeurs facultatif sur HAPI local s'applique aux allergies.
 
 | Rubrique | Exemple de recherche | Ressource obtenue après confirmation |
 | --- | --- | --- |
@@ -89,7 +109,25 @@ Le modèle peut être remplacé en définissant `FYRSTAIN_OLLAMA_MODEL` avant de
 $env:FYRSTAIN_OLLAMA_MODEL = 'qwen2.5:3b'
 ```
 
-La [note de cadrage, §4.2 et §4.4](00_note_de_cadrage_v4.pdf) exclut l'entraînement d'un modèle spécifique et laisse le choix de la brique d'extraction à l'équipe. Les cas du dépôt servent aux **tests**, pas à l'entraînement.
+La [note de cadrage, §4.2 et §4.4](00_note_de_cadrage_v5.pdf) exclut l'entraînement d'un modèle spécifique. Les cas du dépôt servent aux **tests**, pas à l'entraînement.
+
+## Prescriptions
+
+La dose, la quantité par prise et le rythme sont séparés, puis traduits en `MedicationRequest` (fréquence, période, moments, conditions, unités). Ce qui n'est pas compris reste en texte : voir [Prescriptions : de la dictée à la MedicationRequest](docs/prescriptions_fhir.md).
+
+Si HAPI refuse une lettre contenant « matin » ou « soir », redémarrer le relais : `docker compose -f infra/compose.yaml restart terminologie`.
+
+## Suivi après la sortie, côté et dates
+
+Les examens en attente, les soins, les consultations, le côté opéré et les délais dictés deviennent des ressources FHIR séparées, relues par le médecin : voir [Suivi après la sortie, côté et dates](docs/suivi_fhir.md).
+
+## Interface de relecture
+
+La relecture affiche une ligne par information, un panneau des points à traiter et la phrase source surlignée dans la dictée. **Source**, **Modifier** et **Associer un code** figurent sur chaque ligne. Le temps de relecture est mesuré et chaque panne de service a son message. L'apparence reprend les couleurs, les polices et le logo du site de Fyrstain. Le détail et les limites sont dans [Interface de relecture](docs/interface_medecin.md).
+
+## Avertissements du contrôle HDR
+
+La configuration [`infra/compose.yaml`](infra/compose.yaml) fait vérifier les codes LOINC et SNOMED CT pendant le contrôle HDR. Les avertissements passent de 55 à 3 (4 si un diagnostic est codé), sans erreur. Les causes, la mise en route et les points restants sont décrits dans [Avertissements HDR](docs/avertissements_hdr.md).
 
 ## Contrôles reproductibles
 
@@ -102,7 +140,7 @@ Depuis la racine du dépôt, avec Ollama lancé :
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $env:FYRSTAIN_OLLAMA_MODEL = 'qwen2.5:7b'
-python -m unittest discover -s tests -p 'test_structuration.py' -v
+python -m unittest discover -s tests -v
 python .\tests\evaluer_structuration_ollama.py
 python .\tests\evaluer_structuration_ollama.py .\tests\dictee\cas_generalisation.json
 python .\tests\evaluer_structuration_ollama.py .\tests\dictee\cas_liens_contextuels.json
@@ -118,16 +156,17 @@ Le test suivant demande aussi HAPI local. Il assemble et valide un Bundle à par
 node .\tests\valider_bundle_audio_5.mjs
 ```
 
-Les derniers essais avec `qwen2.5:7b` ont satisfait les attentes inscrites dans les 11 cas de structuration, les 6 reformulations et les 5 cas de liens contextuels. Ces jeux ont servi à corriger le pipeline : ce sont des régressions techniques, **pas** une mesure indépendante de précision clinique. Le protocole d'évaluation visé est décrit dans l'[état de l'art, §6.5](01_etat_de_l_art_v6.pdf).
+Les derniers essais avec `qwen2.5:7b` ont satisfait les attentes inscrites dans les 11 cas de structuration, les 6 reformulations et les 5 cas de liens contextuels. Ces jeux ont servi à corriger le pipeline : ce sont des régressions techniques, **pas** une mesure indépendante de précision clinique. Le protocole d'évaluation visé est décrit dans l'[état de l'art, §6.5](01_etat_de_l_art_v7.pdf).
 
 ## Limites et travaux restants
 
+- Un nom de médicament ou une dose mal transcrits sont recopiés sans alerte. Le programme n'a pas de connaissance médicale : il ne relie pas l'amoxicilline à une allergie à la pénicilline et ne signale pas une dose anormale. Une dictée sans ponctuation peut perdre une information. Voir [les limites mesurées](docs/limites_modele.md).
 - La qualité de Whisper et de l'extraction dépend de la dictée. Les relations entre phrases autres que les prescriptions peuvent encore être manquées ou mal classées. Un praticien doit relire les informations proposées et les absences.
 - L'audio et la transcription relue ne sont pas encore enregistrés en `DocumentReference`. Le moteur SDC est utilisé pour les prescriptions. Les autres rubriques sont relues dans la maquette. La recherche de codes dépend des libellés disponibles sur le serveur.
-- La lettre (24) a été retrouvée dans HAPI local avec ses 12 entrées. Le nouveau scénario libre a passé les contrôles HDR sans erreur, avec des avertissements. Le test automatisé ne réalise aucun dépôt. Le POC ne revendique pas une conformité complète FR Core, HDR ou EHDS.
+- Cinq lettres fictives ont été déposées depuis la maquette les 16 et 17 décembre. La dernière, relue dans HAPI, est identique au fichier téléchargé (15 entrées). Les tests automatisés ne réalisent aucun dépôt. Le POC ne revendique pas une conformité complète FR Core, HDR ou EHDS.
 - Il manque une évaluation indépendante sur des dictées nouvelles, idéalement relues par un médecin : erreurs de transcription, précision et rappel par champ, valeurs sans source, négations, corrections et temps de relecture. Le POC utilise des cas fictifs ou anonymisés et ne remplace pas une décision médicale.
 
-Ces points correspondent au périmètre et aux critères de réussite de la [note de cadrage, §4 et §12](00_note_de_cadrage_v4.pdf) et au parcours cible du [document technique, §5 à §9](03_document_technique_v6.pdf).
+Ces points correspondent au périmètre et aux critères de réussite de la [note de cadrage, §4 et §12](00_note_de_cadrage_v5.pdf) et à la liste du [document technique, §13](03_document_technique_v7.pdf).
 
 ## Dépannage
 
@@ -137,4 +176,4 @@ Si la maquette affiche `No profile found for definition: http://hl7.org/fhir/Str
 .\infra\lancer-maquette.ps1 -Projet "$PWD" -VerifierSeulement
 ```
 
-Si le contrôle échoue, consulter `docker logs --tail 80 ptut-fhir`. Si le modèle est introuvable, lancer `ollama pull qwen2.5:7b`, puis redémarrer le serveur audio.
+Si le contrôle échoue, consulter `docker compose -f infra/compose.yaml logs --tail 80 hapi`. Si le modèle est introuvable, lancer `ollama pull qwen2.5:7b`, puis redémarrer le serveur audio.

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 20,
+  "entree": "c9cbe4da808fe8054b487dd63884a1fd27ff7e0650d418f8a1acd10a697617f7",
+  "secondes": 7.145,
+  "appels": [
+    4.051,
+    3.092
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, la patiente présentant des constantes stables ainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nDevant cette bonne évolution, nous autorisons Mme Marchal à regagner son domicile le 02/10. Ses ordonnances de sortie ainsi que les consignes de reconsultation en urgence lui sont confiées lors de son départ.\nHospitalisation en gynécologie pour plastie mammaire d'agrandissement avec pose de prothèse dans un contexte d'atrophie mammaire bilatérale.\nRAD à J3.",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g par 6h",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "plastie d'agrandissement mammaire",
+        "Atrophie mammaire avec gêne esthétique, demande d'augmentation mammaire par pose de prothèse. Mammographie à jour, ACR2 bilatérale."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Actes et examens": [
+        "A son arrivée dans le service, Mme Marchal ne présente aucune plainte, ses constantes sont stables et satisfaisantes. Elle est donc transférée au bloc opératoire pour son intervention.",
+        "Les drains de redon donnent une quantité non inquiétante de liquide sérosanglant, ils seront retirés lorsque leur production sera inférieur à 20cc par 24h."
+      ],
+      "Planification des soins": [
+        "Le pansement compressif est retiré à 48h, laissant apparaître deux seins d'aspect non inflammatoire, sans collection ni hématome. Mme Marchal portera durant 2 mois une brassière Z-Bra.",
+        "Soins infirmiers à domicile",
+        "Consultation post-opératoire le 03/11/2025."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Micheline Marchal, 44 ans, est hospitalisée dans le service de Gynécologie du 29/09 au 02/10/2025.",
+      "Médico-chirurgicaux : aucun",
+      "Gynéco-obstétricaux : G0, sous contraception microprogestative, frottis à jour OK",
+      "Mode de vie : infirmière libérale, vit seule à domicile",
+      "Signataire : Dr Sloann Gallut."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ]
+  }
+}

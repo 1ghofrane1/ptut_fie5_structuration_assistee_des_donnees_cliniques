@@ -1,0 +1,111 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 182,
+  "entree": "441974cb61ee4abcf860ab5a6d1ae149bfd482907ef608f9a0676488738891de",
+  "secondes": 11.034,
+  "appels": [
+    6.644,
+    4.385
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Mise en place d'un drain et d'un pansement compressif.\nHémodynamique stable, apyréxie pendant toute la durée du séjour\nAblation du pansement compressif le 11/11/2025\nSurveillance du débit du drain sans particularité\nCicatrices saines.\nSortie autorisée le 12/11/2025 à J2.\nmastectomie totale droite avec conservation de l'étui cutané et de la plaque aréolo-mamelonnaire et reconstruction mammaire immédiate et procédure du ganglion sentinelle homolatérale. Absence de complication per-opératoire et suites opératoires simples permettant un retour à domicile à J2.",
+    "allergies": [
+      "Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "Antalgie simple par PARACETAMOL et ACUPAN si besoin.",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Antalgie simple par PARACETAMOL et ACUPAN si besoin.",
+        "produit": "ACUPAN",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 41 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation. Il s'agit d'un carcinome canalaire de type non spécifique, grade 3, récepteurs hormonaux positifs, Her2 non surexprimé et Ki67 à 15% avec une composante in situ associée de 3,5 cm, sans adénopathie associé (axillaire et sus-claviculaire)."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Actes et examens": [
+        "Indication de prise en charge chirurgicale par mastectomie totale droite avec conservation de l'étui cutané et de la plaque aréolo-mamelonnaire et reconstruction mammaire immédiate et procédure du ganglion sentinelle homolatérale.",
+        "Echographie : masse de 3,5 cm spiculé et irrégulière avec atténuation du faisceau postérieur, N0",
+        "Mammographie : masse de 3,5 cm associé à des microcalcifications s'étendant dans le prolongement axillaire, N0",
+        "TEP-TDM : absence de lésion à distance .",
+        "Cliniquement :",
+        "Palpation d'une masse du quadrant supéro-externe droit de 4 cm du prolongement axillaire. Il n'y pas de rétraction cutanée et la masse se trouve à distance de la plaque aréolo-mamelonnaire.",
+        "Absence d'adénopathie axillaire. Absence d'adénopathie sus-claviculaire.",
+        "Anatomopathologie : carcinome canalaire infiltrant, grade 3, récepteurs hormonaux positifs, Her2 non surexprimé et Ki67 à 15% avec une composante in situ associée.",
+        "Chirurgie programmée le 10/11/2025 sous anesthésie générale : mastectomie totale droite avec conservation de l'étui cutané et de la plaque aréolo-mamelonnaire et reconstruction mammaire immédiate et procédure du ganglion sentinelle homolatérale."
+      ],
+      "Planification des soins": [
+        "Soins quotidiens de surveillance du drain et de réfection de pansement par IDE à domicile avec ablation du drain lorsque débit < 50 cc sur deux jours ou maximum à J10"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Maryse Provendier, 41 ans, est hospitalisée dans le service de Gynécologie du 10/11/2025 au 12/11/2025.",
+      "aucun, 2 AVB en 2010 et 2012",
+      "Antécédents familiaux : aucun",
+      "Travaille dans une maison de retraite, vit avec son mari et ses 2 enfants.",
+      "Elle ne fume pas et ne consomme pas d'alcool sauf de façon très occasionnelle.",
+      "Signataire : Dr Mikhail Altman jaichenco.",
+      "Antalgie simple par PARACETAMOL et ACUPAN si besoin."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : non connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": "Domicile",
+        "frequence": "quotidiens",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins quotidiens de surveillance du drain et de réfection de pansement par IDE à domicile avec ablation du drain lorsque débit < 50 cc sur deux jours ou maximum à J10"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "10/11/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-11-10",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

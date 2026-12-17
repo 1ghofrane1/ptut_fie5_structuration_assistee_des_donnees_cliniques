@@ -1,0 +1,84 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 312,
+  "entree": "8b9e98bcd1718784e4b279d6c7f3a45c1156f18adac821a118e235eab5995a47",
+  "secondes": 7.387,
+  "appels": [
+    6.525,
+    0.86
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Les suites opératoires sont simples, Mme Bonot présentant des constantes stables\nainsi que des douleurs modérées bien soulagées par des antalgiques de palier adapté.\nLe retrait du pansement compressif à J2 retrouve une paroi thoracique ainsi qu'un creux axillaire souples, sans collection ni hématome en regard.\nLes cicatrices sont fines et non inflammatoires.\nLes drains de redon donnent une quantité non inquiétante de liquide sérosanglant, ils seront retirés lorsque leur production sera inférieure à 20cc par 24h.\nDevant cette bonne évolution, nous autorisons Mme Bonot à regagner son domicile\nle 05/01, soit à J3 de son intervention.\nmastectomie et curage axillaire gauches, RAD à J3, suites simples.",
+    "allergies": [
+      "Aucune allergie connue"
+    ],
+    "prescriptions": [],
+    "champs": {
+      "Motif": [
+        "mastectomie et curage axillaire gauches",
+        "Découverte de deux masses du sein gauche, CINS de grade 2, RH dissociés, Ki67 à 20%, HER2-, avec atteinte ganglionnaire homolatérale."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : 0"
+      ],
+      "Actes et examens": [
+        "Discussion RCP du 15/12/2025 : mastectomie et curage axillaire."
+      ],
+      "Planification des soins": [
+        "Soins locaux par IDE à domicile"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Anne-marie Bonot, 63 ans, est hospitalisée dans le service de Gynécologie du 02/01/2026 au 05/01/2026 .",
+      "Médicaux : dyslipidémie, trouble bipolaire",
+      "Chirurgicaux : ovariopexie pour torsion ovarienne",
+      "Gynéco-obstétricaux : G1P0 (1 IVG)",
+      "Mode de vie : vit en appartement, seule, ancienne avocate",
+      "Signataire : Dr Chaymaa Favet.",
+      "Antalgiques de palier 1"
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Aucune allergie connue"
+      }
+    ],
+    "suivi": [
+      {
+        "type": "soin",
+        "libelle": "Soins locaux",
+        "intervenant": "IDE",
+        "lieu": "Domicile",
+        "frequence": null,
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Soins locaux par IDE à domicile"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "gauche",
+      "acte": null,
+      "coherente": null,
+      "opere": "gauche"
+    },
+    "date_acte": {
+      "texte": "15/12/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-12-15",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

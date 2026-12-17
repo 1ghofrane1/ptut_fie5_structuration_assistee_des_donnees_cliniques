@@ -1,0 +1,104 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "a92fc93bc4d189e2b35ea012e5c0a1bbd47f75b5bd7d80a4ea1881d7e3aeac58"
+  },
+  "document": 27,
+  "entree": "146bc017eef0297c929665c383437524544336f083776519db3add8928e44836",
+  "secondes": 10.36,
+  "appels": [
+    7.543,
+    2.807
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Cette hypertrophie mammaire est responsable de douleurs dorsales chroniques d'une gêne fonctionnelle.\nSuites opératoires simples\nPas de complications hémorragique ou infectieuse\nPansement propres\nSortie d'hospitalisation à J2 post opératoire devant bon état clinique.\nMastoplastie bilatérale de réduction pour hypertrophie mammaire bilatérale symptomatique\nSuites simples\nRAD à J2",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL",
+        "produit": "PARACETAMOL",
+        "dose": null,
+        "rythme": null,
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Hypertrophie mammaire bilatérale",
+        "Patiente prise en charge pour une hypertrophie mammaire bilatérale rendant accessible une mammoplastie bilatérale de réduction prise en charge par la sécurité sociale."
+      ],
+      "Traitement habituel": [
+        "Aucun"
+      ],
+      "Actes et examens": [
+        "Indication à une prise en charge chirurgicale.",
+        "Prise en charge chirurgicale : Mastoplastie bilatérale de réduction"
+      ],
+      "Planification des soins": [
+        "Consultation post-opératoire prévue le 28/09/2025",
+        "Réfection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+      ],
+      "Surveillance et contacts": [
+        "Consignes de reconsultation aux UGO"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Anne-sophie Raveau, 19 ans, est hospitalisée dans le service de Gynécologie du 10/08/2025 au 12/08/2025",
+      "G0P0",
+      "Obésité morbide avec IMC à 34",
+      "une appendicectomie en 2024 par voie coelioscopique",
+      "ablation des dents de sagesse en 2021.",
+      "Pas d'antécédent familial notable",
+      "Etudiante en commerce, vit en appartement seule.",
+      "Pas de toxique, pas de notion de violence",
+      "Signataire : Dr Loukian Dartigues."
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": [],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "28/09/2025",
+          "valeur": null,
+          "unite": null,
+          "date": "2025-09-28",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Consultation post-opératoire prévue le 28/09/2025"
+      },
+      {
+        "type": "soin",
+        "libelle": "Pansement",
+        "intervenant": "IDE",
+        "lieu": null,
+        "frequence": "1 jour sur 2 jusqu'à cicatrisation complète",
+        "echeance": null,
+        "statut": "Prévu",
+        "source": "Réfection de pansement par IDE 1 jour sur 2 jusqu'à cicatrisation complète"
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "bilatéral",
+      "acte": "bilatéral",
+      "coherente": true,
+      "opere": "bilatéral"
+    },
+    "date_acte": null
+  }
+}

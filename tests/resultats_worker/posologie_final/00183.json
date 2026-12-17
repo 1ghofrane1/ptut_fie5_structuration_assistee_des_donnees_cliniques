@@ -1,0 +1,150 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "e38e29b0dc120cfb78512704e84b5838c6f645907dd1caea5ca3da2c15da9bd1"
+  },
+  "document": 183,
+  "entree": "92abd82fdcd3a2d3cc2f13404f23fcf41040b6f7a5fef0ad79856174f0553795",
+  "secondes": 21.19,
+  "appels": [
+    10.683,
+    5.417,
+    5.083
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Arrivée dans le service.\nTransfert en salle de réveil puis retour en service stable.\nDouleurs modérées bien contrôlées par paracétamol + tramadol en PRN.\nDrainage séro-hématique modéré : 50 cc en pré-pectoralis, 30 cc en axillaire.\nMobilisation douce du membre supérieur droit initiée avec kinésithérapeute.\nApport d'informations concernant la prévention du lymphœdème.\nSortie\nPansement propre, absence de signe d'infection.\nAutonomie satisfaisante pour le retour à domicile.\nCarcinome canalaire infiltrant du QSE du sein droit T2N1 traité par mastectomie totale et curage axillaire.",
+    "allergies": [
+      "Allergies : Aucun antécédent allergique connu."
+    ],
+    "prescriptions": [
+      {
+        "source": "Paracétamol 1 g × 3/j",
+        "produit": "Paracétamol",
+        "dose": "1 g",
+        "quantite": null,
+        "rythme": "× 3/j",
+        "voie": null,
+        "condition": null,
+        "duree_jours": null
+      },
+      {
+        "source": "Tramadol 50 mg si douleurs intenses, maximum 3/j",
+        "produit": "Tramadol",
+        "dose": "50 mg",
+        "quantite": null,
+        "rythme": "maximum 3/j",
+        "voie": null,
+        "condition": "si douleurs intenses",
+        "duree_jours": null
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Prise en charge chirurgicale d'un carcinome du quadrant supéro-externe du sein droit, nécessitant mastectomie totale avec conservation des pectoraux et curage axillaire",
+        "Voir courrier de consultation pour le détail du diagnostic.",
+        "Hospitalisation réalisée pour la mise en œuvre de l'indication validée en RCP : mastectomie totale droite + curage axillaire dans le cadre d'un cancer infiltrant du QSE droit T2N1 (RH+, HER2-, Ki67 20 %)."
+      ],
+      "Traitement habituel": [
+        "Losartan 50 mg/j",
+        "Atorvastatine 20 mg/j",
+        "Vitamine D mensuelle",
+        "Paracétamol 1 g si douleurs"
+      ],
+      "Actes et examens": [
+        "TA 136/74 mmHg, FC 72 bpm, SpO₂ 98 % à l'air ambiant",
+        "Température 36.7 °C",
+        "Poids 63 kg (IMC 24.3)",
+        "Inspection des seins : nodule du QSE droit palpable, non inflammatoire.",
+        "> Aire axillaire droite sensible, ganglion palpable.",
+        "> Pas de détresse respiratoire. Mobilité des MS conservée.",
+        "Bilan préopératoire du 02/02/2026 : NFS normale, ionogramme normal, DFG 54 mL/min, bilan hépatique normal, crase normale.",
+        "Passage de l'équipe mobile de gériatrie : bilan satisfaisant.",
+        "Intervention",
+        "Mastectomie totale droite avec conservation des pectoraux et curage axillaire niveau I-II (QEFA020) sous AG.",
+        "Mise en place d'un drain aspiratif axillaire et d'un drain pré-pectoralis.",
+        "Peropératoire sans incident.",
+        "Drain axillaire retiré (débit <20 cc/24 h)."
+      ],
+      "Planification des soins": [
+        "Rendez-vous postopératoire fixé à J10 pour contrôle de cicatrice et résultats anatomo-pathologiques définitifs.",
+        "Rendez-vous post-opératoire prévu le 03/03/2026."
+      ],
+      "Surveillance et contacts": [
+        "Immobilisation relative du membre supérieur droit 48 h",
+        "Pas de port de charge pendant 3 semaines",
+        "Surveillance du pansement",
+        "Prévention du lymphœdème"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Dehlia Franzone, 84 ans, est hospitalisée dans le service de Gynécologie du 05/02/2026 au 08/02/2026.",
+      "Médicaux : hypertension essentielle, hypercholestérolémie, ostéopénie, arthrose évolutive, pneumopathie ancienne résolue.",
+      "Chirurgicaux : appendicectomie, cholécystectomie, chirurgie de la cataracte bilatérale.",
+      "Gynéco-obstétricaux : G3P3, ménopause naturelle à 49 ans, pas de THM.",
+      "Vit seule, aidée ponctuellement par sa fille pour les courses.",
+      "Non fumeuse, ne consomme pas d'alcool.",
+      "Pas d'activité physique structurée.",
+      "Retraitée (ancienne employée administrative).",
+      "Signataire : Dr Jacky Pourtoyan.",
+      "Maintien des traitements habituels."
+    ],
+    "alertes": [],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : Aucun antécédent allergique connu."
+      }
+    ],
+    "suivi": [
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "J10",
+          "valeur": 10,
+          "unite": "jours",
+          "date": null,
+          "heure": null,
+          "repere": "intervention",
+          "au_plus_tard": false
+        },
+        "statut": "Rendez-vous confirmé",
+        "source": "Rendez-vous postopératoire fixé à J10 pour contrôle de cicatrice et résultats anatomo-pathologiques définitifs."
+      },
+      {
+        "type": "consultation",
+        "libelle": "Consultation postopératoire",
+        "intervenant": null,
+        "lieu": null,
+        "frequence": null,
+        "echeance": {
+          "texte": "03/03/2026",
+          "valeur": null,
+          "unite": null,
+          "date": "2026-03-03",
+          "heure": null,
+          "repere": null,
+          "au_plus_tard": false
+        },
+        "statut": "Prévue",
+        "source": "Rendez-vous post-opératoire prévu le 03/03/2026."
+      }
+    ],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": null
+  }
+}

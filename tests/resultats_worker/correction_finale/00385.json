@@ -1,0 +1,106 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "229e1645b92ad1a7e4acd8666c51f56528c5bc3b8596e9f26f975edb4d89a599"
+  },
+  "document": 385,
+  "entree": "1fdc776fd730f7eb55093d15a298f5b91fd5072cb2180d7ac7e333b608bc8e83",
+  "secondes": 11.644,
+  "appels": [
+    6.584,
+    5.052
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Gestion antalgique sans particularité.\nCicatrices sans particularités à J1.\nSortie autorisée à J2.\nMastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication. Séjour marqué par une crise d'asthme résolutive après administration d'aérosol.",
+    "allergies": [
+      "Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g x 4 / jour si douleur pendant 10 jours,",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "quantite": null,
+        "rythme": "x 4 / jour",
+        "voie": null,
+        "condition": "si douleur",
+        "duree_jours": 10
+      },
+      {
+        "source": "ACUPAN 30 mg x 3 / jour si douleurs persistantes pendant 5 jours.",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "quantite": null,
+        "rythme": "x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs persistantes",
+        "duree_jours": 5
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 44 ans suivie dans le cadre d'un cancer du sein droit."
+      ],
+      "Traitement habituel": [
+        "INNOVAIR 2 bouffées / jour"
+      ],
+      "Actes et examens": [
+        "Indication à la réalisation d'une mastectomie partielle droite selon une technique d'oncoplasie en T inversé associée à un curage lymphonodal axillaire.",
+        "Chirurgie programmée le 24/11/2025 sous anesthésie générale : mastectomie partielle droite selon une technique d'oncoplastie en T inversé avec curage lymphonodal axillaire sans complication."
+      ],
+      "Événement indésirable": [
+        "Crise d'asthme à J1 ayant nécessité l'administration d'aérosols : BRICANYL et ATROVENT. Évolution favorable au décours. Reprise du traitement habituel à J2."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Emiline Poniewira, 44 ans, est hospitalisée dans le service de Gynécologie du 24/11/2025 au 26/11/2025.",
+      "Asthme",
+      "Cholécystectomie 1999",
+      "Appendicectomie 1998",
+      "G3P3 - 3 AVB, non ménopausée",
+      "non connu",
+      "Mode de vie : enseignante, vit avec son mari et ses enfants",
+      "Pour rappel, masse du quadrant inféro-interne du sein droit de 3 cm environ. Le bilan radiologique retrouve une lésion de 3,5 cm de grand axe classé ACR 5 associée à des adénopathies axillaires. L'analyse anatomopathologique retrouve un carcinome canalaire infiltrant, récepteurs hormonaux positifs, Her2 négatif, Ki67 15% et la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome. Il existe une composante in situ associée. Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance.",
+      "Signataire : Dr Gilbert Grillat.",
+      "Antalgie usuelle :"
+    ],
+    "alertes": [
+      {
+        "type": "incertain",
+        "sources": [
+          "Pour rappel, masse du quadrant inféro-interne du sein droit de 3 cm environ. Le bilan radiologique retrouve une lésion de 3,5 cm de grand axe classé ACR 5 associée à des adénopathies axillaires. L'analyse anatomopathologique retrouve un carcinome canalaire infiltrant, récepteurs hormonaux positifs, Her2 négatif, Ki67 15% et la cytoponction des deux adénopathies suspectes est positive en faveur d'un adénocarcinome. Il existe une composante in situ associée. Le bilan d'extension par TEP-TDM ne retrouve pas de lésion à distance."
+        ],
+        "message": "Contexte, négation ou incertitude à vérifier avant classement."
+      }
+    ],
+    "statut_allergies": "absence explicite",
+    "allergies_detail": [
+      {
+        "statut": "absence explicite",
+        "citation": "Allergies : non connue"
+      }
+    ],
+    "suivi": [],
+    "lateralite": {
+      "diagnostic": "droite",
+      "acte": "droite",
+      "coherente": true,
+      "opere": "droite"
+    },
+    "date_acte": {
+      "texte": "24/11/2025",
+      "valeur": null,
+      "unite": null,
+      "date": "2025-11-24",
+      "heure": null,
+      "repere": null,
+      "au_plus_tard": false
+    }
+  }
+}

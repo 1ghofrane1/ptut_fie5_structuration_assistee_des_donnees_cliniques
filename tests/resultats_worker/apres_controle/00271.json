@@ -1,0 +1,71 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b3bf25857357179ddb7cd4babc28b946312f7d8ec22e575de944adc12bf45b67"
+  },
+  "document": 271,
+  "entree": "c0a439acf953d77c3cf8a7cc51733d8682888eb898ce204894fc94cc12998c53",
+  "secondes": 9.155,
+  "appels": [
+    4.891,
+    4.263
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Nausées et vomissements à J1 de l'intervention gênant la reprise de l'alimentation. Introduction d'un traitement symptomatique.\nAntalgie satisfaisante sous Paracetamol + AINS.\nCicatrices saines.\nSortie autorisée le 05/12/2025.\nmastoplastie bilatérale de réduction sans complication.",
+    "allergies": [],
+    "prescriptions": [
+      {
+        "source": "PARACETAMOL 1g : 1 cp x 4 / jour pendant 10 jours si douleurs",
+        "produit": "PARACETAMOL",
+        "dose": "1g",
+        "rythme": "1 cp x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs",
+        "duree_jours": 10
+      },
+      {
+        "source": "ACUPAN 30 mg : 1 cp x 3 / jour pendant 5 jours si douleurs persistantes.",
+        "produit": "ACUPAN",
+        "dose": "30 mg",
+        "rythme": "1 cp x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs persistantes",
+        "duree_jours": 5
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "chirurgie programmée",
+        "Patiente âgée de 32 ans suivie dans le cadre d'une hypertrophie mammaire bilatérale symptomatique éligible à une prise en charge chirurgicale de type mastoplastie bilatérale de réduction."
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Actes et examens": [
+        "Chirurgie programmée le 03/12/2025 sous anesthésie générale : mastoplastie bilatérale de réduction, sans complication."
+      ],
+      "Planification des soins": [
+        "Soins de réfection de pansement tous les 2 jours par IDE à domicile jusqu'à cicatrisation complète.",
+        "Consultation post-opératoire prévue le 05/01/2026."
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Marie-marthe Peyrichout, 32 ans, est hospitalisée dans le service de Gynécologie du 03/12/2025 au 05/12/2025.",
+      "Médicaux : obésité",
+      "Chirurgicaux : amygdalectomie",
+      "Gynéco-obstétricaux : G0P0, sous OPTIMIZETTE. Test HPV récent en 09/2025 : négatif",
+      "Mode de vie : en couple, enseignante.",
+      "Hb de contrôle : 11,8 g/dL (vs 12,5 g/dL en préopératoire)",
+      "Signataire : Dr Dominique Beurdouche.",
+      "Antalgie simple :"
+    ],
+    "alertes": [],
+    "statut_allergies": "non renseignée",
+    "allergies_detail": []
+  }
+}

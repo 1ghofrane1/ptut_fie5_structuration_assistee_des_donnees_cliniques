@@ -1,0 +1,135 @@
+{
+  "config": {
+    "modele": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "archive": "1bed89e97af8377d4ed1f6c047eb7f95db3f3e02de640fdcb8d7b619dd53e496",
+    "ollama": "0.40.22",
+    "worker": "b2a472d87db9bd367c3ad5960b5444b0bd406470876f88e38f7f27865d9d3dce"
+  },
+  "document": 198,
+  "entree": "101490345f325192f521f72f1e2a487bc514ba6ac9bceb8cec0cdb00dce8122c",
+  "secondes": 124.263,
+  "appels": [
+    0.636,
+    0.898,
+    0.475,
+    0.655,
+    0.474,
+    0.657,
+    0.443,
+    0.707,
+    0.818,
+    0.804,
+    3.731,
+    0.981,
+    1.931,
+    0.786,
+    0.511,
+    0.841,
+    3.676,
+    0.988,
+    2.545,
+    0.744,
+    0.51,
+    0.755,
+    3.44,
+    0.612,
+    4.213,
+    0.636,
+    6.543,
+    3.855,
+    3.867,
+    0.46,
+    0.802,
+    3.663,
+    0.633,
+    2.691,
+    0.904,
+    2.795,
+    0.926,
+    3.73,
+    16.876,
+    2.014,
+    0.64,
+    4.011,
+    0.996,
+    10.386,
+    4.085,
+    0.935,
+    10.382,
+    3.559,
+    0.938,
+    3.881,
+    0.458,
+    0.759
+  ],
+  "erreur": null,
+  "sortie": {
+    "synthese": "Cicatrices saines, laissées à l'air.\nAntalgie correcte pendant toute la durée du séjour.\nRetour à domicile autorisée le 11/11/2025, à J4.",
+    "allergies": [
+      "- Allergies : non connue"
+    ],
+    "prescriptions": [
+      {
+        "source": "- PARACETAMOL 1g : 1cp x 4 / jour si douleurs pendant 10 jours",
+        "produit": "PARACETAMOL",
+        "duree_jours": 10,
+        "dose": "1g",
+        "rythme": "1cp x 4 / jour",
+        "voie": null,
+        "condition": "si douleurs pendant 10 jours"
+      },
+      {
+        "source": "- ACUPAN 30mg : 1cp x 3 / jour si douleurs intenses pendant 2 jours.",
+        "produit": "ACUPAN",
+        "duree_jours": 2,
+        "dose": "30mg",
+        "rythme": "1cp x 3 / jour",
+        "voie": null,
+        "condition": "si douleurs intenses"
+      }
+    ],
+    "champs": {
+      "Motif": [
+        "Motif d'hospitalisation : chirurgie programmée",
+        "- Gynéco-obstétricaux : G0P0, non ménopausée",
+        "Activité physique 3 fois par semaine pendant 30 min (footing ou natation)",
+        "Le bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.",
+        "Indication de mastectomie totale droite et lymphadenectomie axillaire homolatérale",
+        "Antalgie simple :"
+      ],
+      "Traitement habituel": [
+        "Traitement à l'entrée : aucun"
+      ],
+      "Actes et examens": [
+        "Le bilan radiologique retrouve une masse de 55 mm de grande axe associée à des microcalcifications ainsi que 3 adénopathies axillaires suspectes.",
+        "L'analyse anatomopathologique retrouve un carcinome canalaire de type non spécifique, récepteurs hormonaux positifs, Her 2 non surexprimé, Ki67 10% associée à une composante in situ et la cytoponction ganglionnaire est positive.",
+        "Le bilan d'extension par TDM TAP et scintigraphie osseuse est négatif pour la recherche de lésion à distance.",
+        "Indication de mastectomie totale droite et lymphadenectomie axillaire homolatérale",
+        "Conclusion : mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication dans un contexte de cancer du sein."
+      ],
+      "Planification des soins": [
+        "Chirurgie programmée le 08/11/2025 sous anesthésie générale : mastectomie totale droite et lymphadenectomie axillaire homolatérale, sans complication.",
+        "Ablation du pansement compressif le 10/11/2025.",
+        "Ablation du dispositif de drainage le 11/11/2025 devant débit < 50 cc.",
+        "Inscription en RCP pour le 29/11/2025",
+        "Consultation post-opératoire le 30/11/2025"
+      ]
+    },
+    "a_relire": [
+      "Compte rendu d'hospitalisation de Gynécologie",
+      "Madame Sophiane Perrotin, 33 ans, est hospitalisée dans le service de Gynécologie du 08/11/2205 au 11/11/2025.",
+      "Antécédents",
+      "- Médicaux: aucun",
+      "- Chirurgicaux: aucun",
+      "- Familiaux : non connu",
+      "Mode de vie : enseignante, vit seule.",
+      "Histoire de la maladie",
+      "Patiente âgée de 33 ans suivie dans le cadre d'un cancer du sein droit découvert à l'autopalpation.",
+      "Evolution dans le service",
+      "Traitement de sortie",
+      "Signataire : Dr Joel Barbera sales."
+    ],
+    "alertes": []
+  }
+}

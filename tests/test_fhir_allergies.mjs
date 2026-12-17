@@ -70,7 +70,7 @@ contexte.propositions = {
 };
 const controle = vm.runInContext(`
   stay = initialStay(); transcript = '';
-  buildRows(); repartirPropositions('', propositions);
+  buildRows(); repartirPropositions([...propositions.allergies,...propositions.prescriptions.map(p=>p.source)].join(' '), propositions);
   const a = rows.find(r => r.name === 'Allergies');
   a.meaning = unsure(a.value) ? 'Information incertaine' : 'Présence confirmée';
   ({ allergie: a.value, statut: a.meaning,
@@ -95,4 +95,10 @@ assert.equal(ressources.filter(r => r.resourceType === 'MedicationRequest').leng
 assert.equal(vm.runInContext("validationBloquante({resourceType:'OperationOutcome',issue:[{severity:'error',code:'processing'}]})", contexte), true);
 assert.equal(vm.runInContext("validationBloquante({resourceType:'OperationOutcome',issue:[{severity:'warning',code:'processing'}]})", contexte), false);
 
-console.log('Allergies FHIR et relecture : 6 cas validés');
+const multiples=allergie(generer("Allergies : pénicilline et latex.", "Présence confirmée"));
+assert.equal(multiples.length,2);
+assert.equal(multiples[0].code.text,'pénicilline');
+assert.equal(multiples[1].code.text,'latex');
+assert.ok(vm.runInContext("blockers({name:'Allergies',value:'Aucune allergie sauf au latex',meaning:'Absence explicite'}).length",contexte));
+assert.ok(vm.runInContext("blockers({name:'Actes et examens',value:'Biopsie prévue demain'}).length",contexte));
+console.log('Allergies multiples, négations, relecture et actes futurs vérifiés.');
